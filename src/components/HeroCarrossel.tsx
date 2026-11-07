@@ -80,7 +80,7 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
           {s.claro ? (
             <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-black/45 to-transparent" />
           ) : (
-            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-mata/85 via-mata/35 to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-mata/90 via-mata/55 to-mata/20 sm:bg-gradient-to-r sm:from-mata/85 sm:via-mata/35 sm:to-transparent" />
           )}
           <div className="container-site w-full">{s.conteudo}</div>
         </div>
@@ -100,7 +100,7 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
               />
             ))}
           </div>
-          <div className="flex gap-2">
+          <div className="hidden gap-2 sm:flex">
             <button type="button" onClick={() => ir(atual - 1)} aria-label="Slide anterior" className={`grid size-11 place-items-center rounded-full border transition ${claro ? "border-mata/25 text-mata hover:bg-mata/10" : "border-white/30 text-white hover:bg-white/15"}`}>
               <Icone nome="seta" className="size-4 rotate-180" />
             </button>

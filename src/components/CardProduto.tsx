@@ -7,7 +7,7 @@ import { categorias, type Produto } from "@/lib/produtos";
 export function CardProduto({ produto: p }: { produto: Produto }) {
   const azul = p.divisao === "multigraos";
   return (
-    <article className="group flex flex-col overflow-hidden rounded-3xl border border-mata/10 bg-white transition hover:-translate-y-1 hover:shadow-xl hover:shadow-mata/10">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-mata/10 bg-white text-tinta transition hover:-translate-y-1 hover:shadow-xl hover:shadow-mata/10">
       <Link href={`/produtos/${p.slug}/`} className="relative block aspect-[4/3] overflow-hidden" tabIndex={-1} aria-hidden="true">
         {p.imagem?.endsWith(".png") ? (
           // .png = foto oficial recortada (fundo transparente): vitrine escura, produto inteiro
