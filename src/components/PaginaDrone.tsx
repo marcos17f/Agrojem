@@ -20,19 +20,21 @@ export function PaginaDrone({ p }: { p: Produto }) {
   return (
     <div className="bg-black text-white">
       {/* ───── HERO ───── */}
-      <section className="relative isolate flex min-h-[100svh] items-end justify-center overflow-hidden px-4 pt-24 pb-14 text-center">
-        {p.video ? (
-          <>
-            <video src={p.video.src} poster={p.video.poster} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden" />
-            <Image src={p.video.poster} alt="" fill priority sizes="100vw" className="-z-10 hidden object-cover motion-reduce:block" />
-          </>
-        ) : (
-          fundo ? <Image src={fundo} alt={`${p.nome} – ${p.marca}`} fill priority sizes="100vw" className="-z-10 object-cover object-[65%_center]" />
-            : <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-folha),transparent_60%)] opacity-60" />
-        )}
-        {/* vídeo/foto à mostra: só escurece o topo (menu) e o rodapé (texto) */}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/50 via-transparent via-25% to-black/85" />
-        <div className="max-w-3xl space-y-6">
+      <section className="relative isolate flex min-h-[100svh] items-end justify-center overflow-hidden px-4 pt-24 pb-14 text-center portrait:min-h-0 portrait:flex-col portrait:items-stretch portrait:px-0 portrait:pt-18 portrait:pb-12">
+        <div className="absolute inset-0 -z-10 portrait:relative portrait:z-0 portrait:aspect-video portrait:w-full">
+          {p.video ? (
+            <>
+              <video src={p.video.src} poster={p.video.poster} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 size-full object-cover motion-reduce:hidden" />
+              <Image src={p.video.poster} alt="" fill priority sizes="100vw" className="hidden object-cover motion-reduce:block" />
+            </>
+          ) : (
+            fundo ? <Image src={fundo} alt={`${p.nome} – ${p.marca}`} fill priority sizes="100vw" className="object-cover object-[65%_center]" />
+              : <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-folha),transparent_60%)] opacity-60" />
+          )}
+          {/* vídeo/foto à mostra: só escurece o topo (menu) e o rodapé (texto) */}
+          <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-transparent via-25% to-black/85 portrait:from-transparent portrait:via-transparent portrait:via-60% portrait:to-black" />
+        </div>
+        <div className="mx-auto max-w-3xl space-y-6 portrait:px-4 portrait:pt-8">
           <h1 className="sr-only">{p.nome} – {p.marca}</h1>
           <p className="mx-auto max-w-xl text-lg text-white/90 drop-shadow sm:text-xl">{p.resumo}</p>
           <div className="flex flex-wrap justify-center gap-3">

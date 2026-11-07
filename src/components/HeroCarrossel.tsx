@@ -44,7 +44,7 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
 
   return (
     <section
-      className="relative isolate min-h-[100svh] overflow-hidden bg-mata"
+      className="relative isolate grid overflow-hidden bg-mata landscape:min-h-[100svh]"
       aria-roledescription="carrossel"
       aria-label="Destaques"
       onMouseEnter={() => setPausado(true)}
@@ -60,7 +60,7 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
           aria-label={`${i + 1} de ${slides.length}: ${s.nome}`}
           aria-hidden={i !== atual}
           inert={i !== atual}
-          className={`absolute inset-0 flex items-end pt-32 pb-28 transition-opacity duration-700 sm:pb-32 ${i === atual ? "z-10 opacity-100" : "opacity-0"} ${s.claro ? "bg-white text-mata" : "text-white"}`}
+          className={`relative isolate flex items-end pt-32 pb-28 transition-opacity duration-700 [grid-area:1/1] sm:pb-32 portrait:flex-col portrait:items-stretch portrait:pt-18 portrait:pb-20 ${i === atual ? "z-10 opacity-100" : "pointer-events-none opacity-0"} ${s.claro ? "bg-white text-mata" : "text-white"}`}
         >
           {s.midia.tipo === "video" ? (
             <video
@@ -75,19 +75,23 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
               className={`absolute -z-10 ${s.claro ? "inset-x-0 top-20 h-[42%] w-full object-contain md:inset-y-0 md:top-0 md:right-0 md:left-auto md:h-full md:w-[50%]" : "inset-0 size-full object-cover"}`}
             />
           ) : (
-            <Image src={s.midia.src} alt={s.midia.alt} fill priority={i === 0} sizes="100vw" className="-z-10 object-cover object-[65%_center]" />
+            // tela deitada: foto de fundo alinhada à direita (drone inteiro); tela em pé: foto larga no topo e texto embaixo
+            <div className="absolute inset-0 -z-10 portrait:relative portrait:z-0 portrait:aspect-[2/1] portrait:w-full">
+              <Image src={s.midia.src} alt={s.midia.alt} fill priority={i === 0} sizes="100vw" className="object-cover object-right portrait:object-[75%_center]" />
+              <div className="absolute inset-0 hidden bg-gradient-to-t from-mata to-transparent to-35% portrait:block" />
+            </div>
           )}
           {s.claro ? (
             <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-black/45 to-transparent" />
           ) : (
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-mata/90 via-mata/55 to-mata/20 sm:bg-gradient-to-r sm:from-mata/85 sm:via-mata/35 sm:to-transparent" />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-mata/85 via-mata/35 to-transparent portrait:hidden" />
           )}
-          <div className="container-site w-full">{s.conteudo}</div>
+          <div className="container-site w-full portrait:pt-6">{s.conteudo}</div>
         </div>
       ))}
 
       <div className="absolute inset-x-0 bottom-6 z-20">
-        <div className="container-site flex items-center justify-between gap-4">
+        <div className="container-site flex items-center gap-6">
           <div className="flex gap-2">
             {slides.map((s, i) => (
               <button

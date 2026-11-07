@@ -99,7 +99,7 @@ export default function Home() {
           </Link>
         </div>
       </div>
-      <div className="animate-subir grid grid-cols-2 gap-3 [animation-delay:320ms]">
+      <div className="animate-subir hidden grid-cols-2 gap-3 [animation-delay:320ms] sm:grid">
         <Link href="/drones/" className="group rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur transition hover:bg-white/20">
           <Icone nome="drone" className="size-8 text-broto" />
           <p className="mt-4 font-display text-2xl uppercase">Agrojem Drones</p>
