@@ -4,6 +4,7 @@ import { CardProduto } from "@/components/CardProduto";
 import { CarrosselIrrigacao } from "@/components/CarrosselIrrigacao";
 import { DronesEmAcao } from "@/components/DronesEmAcao";
 import { HeroCarrossel } from "@/components/HeroCarrossel";
+import { VideoAuto } from "@/components/VideoAuto";
 import { Faq } from "@/components/Faq";
 import { FormProjeto } from "@/components/FormProjeto";
 import { Icone } from "@/components/Icone";
@@ -100,12 +101,12 @@ export default function Home() {
         </div>
       </div>
       <div className="animate-subir hidden grid-cols-2 gap-3 [animation-delay:320ms] sm:grid">
-        <Link href="/drones/" className="group rounded-3xl border border-white/15 bg-white/10 p-5 backdrop-blur transition hover:bg-white/20">
+        <Link href="/drones/" className="group rounded-3xl border border-white/15 bg-white/10 p-5 transition hover:bg-white/20">
           <Icone nome="drone" className="size-8 text-broto" />
           <p className="mt-4 font-display text-2xl uppercase">Agrojem Drones</p>
           <p className="text-sm text-white/70">Linha DJI Agras</p>
         </Link>
-        <Link href="/irrigacao/" className="group rounded-3xl border border-white/15 bg-anil/40 p-5 backdrop-blur transition hover:bg-anil/60">
+        <Link href="/irrigacao/" className="group rounded-3xl border border-white/15 bg-anil/40 p-5 transition hover:bg-anil/60">
           <Icone nome="gota" className="size-8 text-sky-300" />
           <p className="mt-4 font-display text-2xl uppercase">Multigrãos</p>
           <p className="text-sm text-white/70">Irrigação completa</p>
@@ -221,8 +222,7 @@ export default function Home() {
       <section id="sobre" className="scroll-mt-20 bg-white py-24">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
           <div className="relative pb-16 sm:pb-20">
-            <video src="/video/agras-t55.mp4" poster="/video/agras-t55-poster.webp" autoPlay muted loop playsInline aria-label="Operador montando e pilotando o drone DJI Agras T55 no campo" className="aspect-video w-full rounded-[2rem] bg-mata object-cover motion-reduce:hidden" />
-            <img src="/video/agras-t55-poster.webp" alt="Operador pilotando o drone DJI Agras T55 no campo" className="hidden aspect-video w-full rounded-[2rem] object-cover motion-reduce:block" />
+            <VideoAuto src="/video/agras-t55.mp4" poster="/video/agras-t55-poster.webp" rotulo="Operador montando e pilotando o drone DJI Agras T55 no campo" className="aspect-video w-full rounded-[2rem] bg-mata object-cover" />
             <div className="absolute right-4 bottom-0 aspect-[4/3] w-1/2 overflow-hidden rounded-3xl border-4 border-white shadow-xl sm:right-8">
               <Image src="/img/loja-agrojem-multigraos-bom-jesus.webp" alt="Fachada da loja Agrojem e Multigrãos Irrigação na Av. Ademar Diógenes, Bom Jesus (PI)" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
             </div>

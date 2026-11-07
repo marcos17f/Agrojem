@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BotaoAdicionar } from "./BotaoAdicionar";
 import { Icone } from "./Icone";
+import { VideoAuto } from "./VideoAuto";
 import { VitrineClara } from "./VitrineClara";
 import type { Produto } from "@/lib/produtos";
 import { linkProduto } from "@/lib/whatsapp";
@@ -23,10 +24,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
       <section className="relative isolate flex min-h-[100svh] items-end justify-center overflow-hidden px-4 pt-24 pb-14 text-center portrait:min-h-0 portrait:flex-col portrait:items-stretch portrait:px-0 portrait:pt-18 portrait:pb-12">
         <div className="absolute inset-0 -z-10 portrait:relative portrait:z-0 portrait:aspect-video portrait:w-full">
           {p.video ? (
-            <>
-              <video src={p.video.src} poster={p.video.poster} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 size-full object-cover motion-reduce:hidden" />
-              <Image src={p.video.poster} alt="" fill priority sizes="100vw" className="hidden object-cover motion-reduce:block" />
-            </>
+            <VideoAuto src={p.video.src} poster={p.video.poster} className="absolute inset-0 size-full object-cover" />
           ) : (
             fundo ? <Image src={fundo} alt={`${p.nome} – ${p.marca}`} fill priority sizes="100vw" className="object-cover object-[65%_center]" />
               : <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-folha),transparent_60%)] opacity-60" />
@@ -47,7 +45,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
       </section>
 
       {/* ───── BARRA DO MODELO (gruda abaixo do cabeçalho) ───── */}
-      <nav aria-label={`Seções do ${p.nome}`} className="sticky top-18 z-40 border-y border-white/10 bg-[#111]/95 backdrop-blur">
+      <nav aria-label={`Seções do ${p.nome}`} className="sticky top-18 z-40 border-y border-white/10 bg-[#111]/95">
         <div className="container-site flex h-14 items-center justify-between gap-4">
           <p className="font-display text-xl tracking-wide uppercase">{p.nome}</p>
           <div className="flex items-center gap-1 overflow-x-auto text-sm text-white/70 [scrollbar-width:none]">

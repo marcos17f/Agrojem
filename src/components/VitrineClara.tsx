@@ -1,15 +1,11 @@
 import Image from "next/image";
 import type { Midia, Vitrine } from "@/lib/produtos";
+import { VideoAuto } from "./VideoAuto";
 
 /** Foto ou vídeo (toca sozinho, sem som, em loop; com "reduzir movimento" mostra o poster). */
 function MidiaVitrine({ m, sizes }: { m: Midia; sizes: string }) {
   if ("video" in m) {
-    return (
-      <>
-        <video src={m.video} poster={m.poster} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 size-full object-cover motion-reduce:hidden" />
-        <Image src={m.poster} alt="" fill sizes={sizes} className="hidden object-cover motion-reduce:block" />
-      </>
-    );
+    return <VideoAuto src={m.video} poster={m.poster} className="absolute inset-0 size-full object-cover" />;
   }
   return <Image src={m.imagem} alt={m.alt} fill sizes={sizes} className="object-cover" />;
 }

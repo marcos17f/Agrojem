@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/imagens.mjs",
     "dev": "next dev",
+    "prebuild": "node scripts/imagens.mjs",
     "build": "next build",
     "start": "npx serve out",
     "lint": "next lint"
@@ -21,6 +23,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "postcss": "^8.5.32",
+    "sharp": "^0.35.5",
     "tailwindcss": "^4.3.5",
     "typescript": "^5.9.3"
   }

@@ -105,7 +105,7 @@ export default function DronesPage() {
           <TituloSecao claro rotulo="5 motivos" titulo="Para ter um drone na sua fazenda" />
           <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {motivos.map((m, i) => (
-              <li key={m.t} className="rounded-3xl bg-white/10 p-6 backdrop-blur">
+              <li key={m.t} className="rounded-3xl bg-white/10 p-6">
                 <span className="font-display text-5xl text-broto">{i + 1}</span>
                 <h3 className="mt-3 font-extrabold">{m.t}</h3>
                 <p className="mt-1 text-sm text-white/70">{m.d}</p>
