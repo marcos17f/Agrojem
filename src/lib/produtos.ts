@@ -8,6 +8,17 @@ export type Categoria = "drones" | "drones-profissionais" | "pecas-drone" | "ger
 export type Divisao = "agrojem" | "multigraos";
 export type Icone = "drone" | "bateria" | "helice" | "bico" | "controle" | "aspersor" | "cano" | "gota" | "relogio" | "gado" | "bomba" | "semente" | "tora" | "folha" | "software";
 
+/** Foto ou vídeo (vídeo toca sozinho, sem som, em loop). */
+export type Midia = { video: string; poster: string } | { imagem: string; alt: string };
+
+/** Conteúdo da página "vitrine" no modelo das páginas de produto da DJI. */
+export interface Vitrine {
+  intro: string;
+  cartoes: { titulo: string; subtitulo?: string; midia: Midia; largo?: boolean }[];
+  faixa?: { rotulo: string; titulo: string; imagem: string };
+  blocos: { titulo: string; texto: string; midia: Midia }[];
+}
+
 export interface Especificacao {
   rotulo: string;
   valor: string;
@@ -29,6 +40,7 @@ export interface Produto {
   /** Página "vitrine" dos drones: foto larga para o topo e vídeo de produto. */
   heroImagem?: string;
   video?: { src: string; poster: string };
+  vitrine?: Vitrine;
   icone: Icone;
   selo?: string;
 }
@@ -65,6 +77,7 @@ export const produtos: Produto[] = [
     ],
     imagem: "/img/dji-agras-t100.webp",
     heroImagem: "/img/hero-agras-t100.webp",
+    video: { src: "/video/agras-t100.mp4", poster: "/video/agras-t100-poster.webp" },
     icone: "drone",
   },
   {
@@ -85,6 +98,8 @@ export const produtos: Produto[] = [
       { rotulo: "Vazão de pulverização", valor: "até 40 L/min" },
     ],
     imagem: "/img/dji-agras-t70p.webp",
+    heroImagem: "/img/hero-agras-t70p.webp",
+    video: { src: "/video/agras-t70p.mp4", poster: "/video/agras-t70p-poster.webp" },
     icone: "drone",
   },
   {
@@ -100,8 +115,26 @@ export const produtos: Produto[] = [
     destaques: ["Pulverização e espalhamento", "Nova geração DJI Agras", "Treinamento e pós-venda Agrojem"],
     especificacoes: [
       { rotulo: "Tanque de pulverização", valor: "50 L" },
+      { rotulo: "Vazão de pulverização", valor: "até 50 L/min" },
       { rotulo: "Espalhamento", valor: "55 kg" },
+      { rotulo: "Vazão de espalhamento", valor: "até 400 kg/min" },
     ],
+    vitrine: {
+      intro:
+        "Leve, intuitivo e pronto para o dia a dia da fazenda: o Agras T55 pulveriza com alta vazão, espalha sólidos com precisão e ainda transporta carga. Mais segurança em cada voo e um conjunto que cabe no planejamento do produtor.",
+      cartoes: [
+        { titulo: "Tanque de 50 L", subtitulo: "Vazão de até 50 L/min", largo: true, midia: { video: "/video/agras-t55-pulverizacao.mp4", poster: "/video/agras-t55-pulverizacao-poster.webp" } },
+        { titulo: "55 kg de espalhamento", subtitulo: "Até 400 kg/min", midia: { imagem: "/img/hero-agras-t55.webp", alt: "DJI Agras T55 pousado ao lado da lavoura" } },
+        { titulo: "Operação automática", subtitulo: "Planeja, voa e volta sozinho", midia: { video: "/video/agras-t55-automatico.mp4", poster: "/video/agras-t55-automatico-poster.webp" } },
+        { titulo: "Estrutura leve", subtitulo: "Uma pessoa carrega e monta", largo: true, midia: { imagem: "/img/t55-transporte.webp", alt: "Operador tirando o DJI Agras T55 da caminhonete" } },
+      ],
+      faixa: { rotulo: "Fácil de usar", titulo: "Do primeiro voo à rotina da safra", imagem: "/img/t55-operador.webp" },
+      blocos: [
+        { titulo: "Facilita o transporte", texto: "Estrutura leve e prática: uma pessoa só tira o drone da caminhonete, monta e começa a operar, sem precisar de ajuda.", midia: { video: "/video/agras-t55.mp4", poster: "/video/agras-t55-poster.webp" } },
+        { titulo: "Planejamento direto no controle", texto: "Defina a área, a dose e o tipo de aplicação na tela do controle. Com um toque o T55 segue a rota e volta sozinho quando o tanque ou a bateria acabam.", midia: { imagem: "/img/t55-controle.webp", alt: "Operador configurando a aplicação na tela do controle DJI" } },
+        { titulo: "Aplicação uniforme no talhão", texto: "Alta vazão e faixa de aplicação estável para cobrir a lavoura por igual, do milho à soja, com menos retrabalho.", midia: { imagem: "/video/agras-t55-automatico-poster.webp", alt: "DJI Agras T55 aplicando sobre arrozal" } },
+      ],
+    },
     imagem: "/img/dji-agras-t55.webp",
     heroImagem: "/img/hero-agras-t55.webp",
     video: { src: "/video/agras-t55.mp4", poster: "/video/agras-t55-poster.webp" },

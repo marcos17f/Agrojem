@@ -48,7 +48,7 @@ export default function Home() {
         slides={[
           {
             nome: "DJI Agras T55",
-            midia: { tipo: "video", src: "/video/agras-t55.mp4", poster: "/video/agras-t55-poster.webp" },
+            midia: { tipo: "imagem", src: "/img/hero-agras-t55.webp", alt: "Drone agrícola DJI Agras T55" },
             conteudo: (
               <SlideDrone rotulo="Lançamento DJI Agriculture" titulo="DJI Agras T55" texto="A nova geração Agras chegou à Agrojem: pulverização e espalhamento, com treinamento e pós-venda aqui em Bom Jesus." href="/produtos/dji-agras-t55/" />
             ),
@@ -61,16 +61,22 @@ export default function Home() {
             ),
           },
           {
-            nome: "DJI Agras T25",
-            claro: true,
-            midia: { tipo: "video", src: "/video/agras-t25.mp4", poster: "/video/agras-t25-poster.webp" },
+            nome: "DJI Agras T70P",
+            midia: { tipo: "imagem", src: "/img/hero-agras-t70p.webp", alt: "Drone agrícola DJI Agras T70P" },
             conteudo: (
-              <SlideDrone claro rotulo="Linha compacta" titulo="DJI Agras T25" texto="Dobrável e leve: uma pessoa monta, transporta e opera. Ideal para áreas menores e talhões recortados." href="/produtos/dji-agras-t25p/" />
+              <SlideDrone rotulo="Custo-benefício" titulo="DJI Agras T70P" texto="Capacidade de gente grande num corpo mais prático: o equilíbrio certo para médias e grandes propriedades." href="/produtos/dji-agras-t70p/" />
+            ),
+          },
+          {
+            nome: "DJI Agras T25",
+            midia: { tipo: "imagem", src: "/img/hero-agras-t25.webp", alt: "Drone agrícola DJI Agras T25" },
+            conteudo: (
+              <SlideDrone rotulo="Linha compacta" titulo="DJI Agras T25" texto="Dobrável e leve: uma pessoa monta, transporta e opera. Ideal para áreas menores e talhões recortados." href="/produtos/dji-agras-t25p/" />
             ),
           },
           {
             nome: "Agrojem e Multigrãos",
-            midia: { tipo: "imagem", src: "/img/drone-pulverizando.webp", alt: "Drone agrícola DJI Agras pulverizando lavoura" },
+            midia: { tipo: "imagem", src: "/img/hero-marca-pulverizando.webp", alt: "Drone agrícola DJI Agras pulverizando lavoura de milho" },
             conteudo: (
     <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-7">
@@ -214,8 +220,12 @@ export default function Home() {
       {/* ───────── A LOJA ───────── */}
       <section id="sobre" className="scroll-mt-20 bg-white py-24">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem]">
-            <Image src="/img/loja-agrojem-multigraos-bom-jesus.webp" alt="Fachada da loja Agrojem e Multigrãos Irrigação na Av. Ademar Diógenes, Bom Jesus (PI)" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
+          <div className="relative pb-16 sm:pb-20">
+            <video src="/video/agras-t55.mp4" poster="/video/agras-t55-poster.webp" autoPlay muted loop playsInline aria-label="Operador montando e pilotando o drone DJI Agras T55 no campo" className="aspect-video w-full rounded-[2rem] bg-mata object-cover motion-reduce:hidden" />
+            <img src="/video/agras-t55-poster.webp" alt="Operador pilotando o drone DJI Agras T55 no campo" className="hidden aspect-video w-full rounded-[2rem] object-cover motion-reduce:block" />
+            <div className="absolute right-4 bottom-0 aspect-[4/3] w-1/2 overflow-hidden rounded-3xl border-4 border-white shadow-xl sm:right-8">
+              <Image src="/img/loja-agrojem-multigraos-bom-jesus.webp" alt="Fachada da loja Agrojem e Multigrãos Irrigação na Av. Ademar Diógenes, Bom Jesus (PI)" fill sizes="(min-width:1024px) 25vw, 50vw" className="object-cover" />
+            </div>
           </div>
           <div className="space-y-6">
             <TituloSecao rotulo="Venha nos visitar" titulo={<>Mais que uma loja, <span className="text-folha">uma base forte para o agro</span></>} texto="Insumos agrícolas, materiais de irrigação e drones de pulverização no mesmo balcão, com estacionamento e equipe técnica para atender você." />

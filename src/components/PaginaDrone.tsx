@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { BotaoAdicionar } from "./BotaoAdicionar";
 import { Icone } from "./Icone";
+import { VitrineClara } from "./VitrineClara";
 import type { Produto } from "@/lib/produtos";
 import { linkProduto } from "@/lib/whatsapp";
 
@@ -14,27 +15,30 @@ const suporte = [
 /** Página de produto estilo "vitrine" (fundo escuro, hero de tela cheia, mosaico de destaques) para os drones agrícolas. */
 export function PaginaDrone({ p }: { p: Produto }) {
   const fundo = p.heroImagem;
-  const links = [["destaques", "Destaques"], ...(p.video ? [["video", "Vídeo"]] : []), ["especificacoes", "Especificações"], ["suporte", "Suporte"]];
+  const links = [["destaques", "Destaques"], ["especificacoes", "Especificações"], ["suporte", "Suporte"]];
 
   return (
     <div className="bg-black text-white">
       {/* ───── HERO ───── */}
-      <section className="relative isolate grid min-h-[100svh] place-items-center overflow-hidden px-4 pt-24 pb-16 text-center">
-        {p.video && !p.heroImagem ? (
-          <video src={p.video.src} poster={p.video.poster} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover opacity-70" />
+      <section className="relative isolate flex min-h-[100svh] items-end justify-center overflow-hidden px-4 pt-24 pb-14 text-center">
+        {p.video ? (
+          <>
+            <video src={p.video.src} poster={p.video.poster} autoPlay muted loop playsInline aria-hidden="true" className="absolute inset-0 -z-10 size-full object-cover motion-reduce:hidden" />
+            <Image src={p.video.poster} alt="" fill priority sizes="100vw" className="-z-10 hidden object-cover motion-reduce:block" />
+          </>
         ) : (
           fundo ? <Image src={fundo} alt={`${p.nome} – ${p.marca}`} fill priority sizes="100vw" className="-z-10 object-cover object-[65%_center]" />
             : <div className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_40%,var(--color-folha),transparent_60%)] opacity-60" />
         )}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/70 via-black/20 to-black" />
+        {/* vídeo/foto à mostra: só escurece o topo (menu) e o rodapé (texto) */}
+        <div className="absolute inset-0 -z-10 bg-gradient-to-b from-black/50 via-transparent via-25% to-black/85" />
         <div className="max-w-3xl space-y-6">
-          <p className="rotulo justify-center text-broto"><span className="h-px w-8 bg-current" /> {p.marca}{p.selo && ` · ${p.selo}`}</p>
-          <h1 className="titulo text-6xl sm:text-8xl lg:text-9xl">{p.nome}</h1>
-          <p className="mx-auto max-w-xl text-lg text-white/80 sm:text-xl">{p.resumo}</p>
+          <h1 className="sr-only">{p.nome} – {p.marca}</h1>
+          <p className="mx-auto max-w-xl text-lg text-white/90 drop-shadow sm:text-xl">{p.resumo}</p>
           <div className="flex flex-wrap justify-center gap-3">
             <a href={linkProduto(p.nome)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Pedir orçamento</a>
-            <a href={p.video ? "#video" : "#especificacoes"} className="btn-claro !px-7 !py-4 text-base">
-              {p.video ? "Assista ao vídeo" : "Ver especificações"} <Icone nome="seta" className="size-4" />
+            <a href="#especificacoes" className="btn-claro !px-7 !py-4 text-base">
+              Ver especificações <Icone nome="seta" className="size-4" />
             </a>
           </div>
         </div>
@@ -53,6 +57,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
         </div>
       </nav>
 
+      {p.vitrine ? <VitrineClara v={p.vitrine} /> : <>
       {/* ───── DESTAQUES (mosaico) ───── */}
       <section id="destaques" className="container-site scroll-mt-36 py-24">
         <p className="rotulo justify-center text-broto">Destaques</p>
@@ -90,14 +95,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
         </div>
       </section>
 
-      {/* ───── VÍDEO ───── */}
-      {p.video && (
-        <section id="video" className="container-site scroll-mt-36 pb-24">
-          <video src={p.video.src} poster={p.video.poster} controls muted playsInline preload="none" className="aspect-video w-full rounded-[2rem] bg-[#111] object-cover">
-            Seu navegador não reproduz vídeo.
-          </video>
-        </section>
-      )}
+      </>}
 
       {/* ───── ESPECIFICAÇÕES ───── */}
       <section id="especificacoes" className="scroll-mt-36 bg-[#0c0c0c] py-24">
