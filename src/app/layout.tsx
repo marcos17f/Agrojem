@@ -1,0 +1,72 @@
+import type { Metadata, Viewport } from "next";
+// Fontes servidas pelo próprio site (arquivos .woff2 no bundle), sem chamar o Google Fonts.
+import "@fontsource/anton/400.css";
+import "@fontsource-variable/manrope";
+import "./globals.css";
+import { Cabecalho } from "@/components/Cabecalho";
+import { Rodape } from "@/components/Rodape";
+import { BotaoWhatsFlutuante } from "@/components/BotaoWhatsFlutuante";
+import { OrcamentoProvider } from "@/components/OrcamentoProvider";
+import { JsonLd } from "@/components/JsonLd";
+import { jsonLdLoja } from "@/lib/seo";
+import { site } from "@/lib/site";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+  title: {
+    default: `${site.nome} | Drones DJI e Irrigação em Bom Jesus – PI`,
+    template: `%s | ${site.nome}`,
+  },
+  description: site.descricao,
+  applicationName: site.nome,
+  keywords: [
+    "drone agrícola Bom Jesus PI",
+    "DJI Agras T100",
+    "DJI Agras T70P",
+    "DJI Agras T25P",
+    "peças drone DJI Piauí",
+    "irrigação Bom Jesus Piauí",
+    "aspersor Senninger",
+    "projeto de irrigação sul do Piauí",
+    "insumos agrícolas Bom Jesus",
+    "eucalipto tratado Piauí",
+  ],
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "pt_BR",
+    siteName: site.nome,
+    url: "/",
+    title: `${site.nome} | Drones DJI e Irrigação em Bom Jesus – PI`,
+    description: site.descricao,
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "Fachada da loja Agrojem e Multigrãos Irrigação em Bom Jesus (PI)" }],
+  },
+  twitter: { card: "summary_large_image" },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
+  formatDetection: { telephone: false },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0b2a19",
+  width: "device-width",
+  initialScale: 1,
+};
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="pt-BR">
+      <body>
+        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
+          Pular para o conteúdo
+        </a>
+        <OrcamentoProvider>
+          <Cabecalho />
+          <main id="conteudo">{children}</main>
+          <Rodape />
+          <BotaoWhatsFlutuante />
+        </OrcamentoProvider>
+        <JsonLd dados={jsonLdLoja()} />
+      </body>
+    </html>
+  );
+}

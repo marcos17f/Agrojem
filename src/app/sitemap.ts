@@ -1,0 +1,21 @@
+import type { MetadataRoute } from "next";
+import { produtos } from "@/lib/produtos";
+import { site } from "@/lib/site";
+
+export const dynamic = "force-static";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const agora = new Date();
+  const fixas = [
+    { url: "/", prioridade: 1 },
+    { url: "/drones/", prioridade: 0.9 },
+    { url: "/irrigacao/", prioridade: 0.9 },
+    { url: "/produtos/", prioridade: 0.8 },
+    { url: "/marcas/", prioridade: 0.6 },
+    { url: "/contato/", prioridade: 0.7 },
+  ];
+  return [
+    ...fixas.map((f) => ({ url: `${site.url}${f.url}`, lastModified: agora, changeFrequency: "weekly" as const, priority: f.prioridade })),
+    ...produtos.map((p) => ({ url: `${site.url}/produtos/${p.slug}/`, lastModified: agora, changeFrequency: "monthly" as const, priority: 0.6 })),
+  ];
+}

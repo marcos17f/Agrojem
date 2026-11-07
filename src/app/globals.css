@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/*
+ * Paleta unificada das duas marcas:
+ *  - verdes "mata/folha/broto" vêm da Agrojem (drones e insumos)
+ *  - azuis "anil/água" vêm da Multigrãos Irrigação
+ */
+@theme {
+  --color-mata: #0b2a19;
+  --color-mata-2: #12391f;
+  --color-folha: #1f6b3a;
+  --color-broto: #8bdc4a;
+  --color-broto-2: #b6f07a;
+  --color-anil: #1b3c8f;
+  --color-agua: #2f7de1;
+  --color-areia: #f6f4ee;
+  --color-palha: #ece7da;
+  --color-tinta: #142019;
+  --color-zap: #25d366;
+
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --font-sans: "Manrope Variable", "Manrope", system-ui, sans-serif;
+
+  --animate-subir: subir 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-pulso: pulso 2.4s ease-in-out infinite;
+  --animate-rolar: rolar 30s linear infinite;
+
+  @keyframes rolar {
+    to { transform: translateX(-33.333%); }
+  }
+  @keyframes subir {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulso {
+    0%, 100% { box-shadow: 0 0 0 0 rgb(37 211 102 / 0.55); }
+    50% { box-shadow: 0 0 0 14px rgb(37 211 102 / 0); }
+  }
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-areia text-tinta font-sans antialiased;
+  }
+  ::selection { @apply bg-broto text-mata; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-agua; }
+}
+
+/* Classes utilitárias próprias (no Tailwind v4 usamos @utility para poder reaproveitar com @apply e variantes) */
+@utility titulo { @apply font-display uppercase leading-[0.95] tracking-[0.01em]; }
+@utility container-site { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3.5 text-sm font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-zap { @apply btn bg-zap text-mata hover:brightness-105; }
+@utility btn-broto { @apply btn bg-broto text-mata hover:bg-broto-2; }
+@utility btn-claro { @apply btn border border-white/30 text-white hover:bg-white/10; }
+@utility btn-escuro { @apply btn bg-mata text-white hover:bg-folha; }
+@utility rotulo { @apply inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.22em]; }
+@utility campo {
+  @apply w-full rounded-xl border border-mata/15 bg-white px-4 py-3 text-sm outline-none transition focus:border-folha focus:ring-4 focus:ring-broto/30;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
