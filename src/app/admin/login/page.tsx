@@ -24,7 +24,7 @@ function Formulario() {
     try {
       await api("/auth/login", { metodo: "POST", corpo: dados.data });
       // só aceita voltar para dentro do painel (evita redirecionar para outro site)
-      router.replace(volta?.startsWith("/admin/") ? volta : "/admin/produtos/");
+      router.replace(volta?.startsWith("/admin/") ? volta : "/admin/");
     } catch (err) {
       setErro(mensagemDe(err));
       setEnviando(false);

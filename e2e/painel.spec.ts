@@ -86,7 +86,10 @@ test("promoção criada no painel aparece no site e some ao desativar", async ({
   await page.getByLabel("E-mail").fill(EMAIL);
   await page.getByLabel("Senha").fill(SENHA);
   await page.getByRole("button", { name: "Entrar" }).click();
-  await expect(page.getByRole("heading", { name: "Produtos" })).toBeVisible();
+  // sem "volta", o login cai na tela inicial (resumo)
+  await expect(page.getByRole("heading", { level: 1, name: /^Olá/ })).toBeVisible();
+  await expect(page.getByText("Produtos no site")).toBeVisible();
+  await expect(page.getByText("Cliques no WhatsApp · 30 dias")).toBeVisible();
 
   await page.goto("/admin/promocoes/nova/");
   await page.getByLabel("Título").fill(titulo);

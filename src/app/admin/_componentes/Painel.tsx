@@ -25,6 +25,7 @@ export function usePainel(): Ctx {
 }
 
 const menu = [
+  { href: "/admin/", rotulo: "Início", icone: "software" },
   { href: "/admin/produtos/", rotulo: "Produtos", icone: "lista" },
   { href: "/admin/categorias/", rotulo: "Categorias", icone: "folha" },
   { href: "/admin/promocoes/", rotulo: "Promoções", icone: "check" },
@@ -89,19 +90,23 @@ export function Painel({ children }: { children: ReactNode }) {
           <div className="lg:grid lg:min-h-full lg:grid-cols-[16rem_1fr]">
             <aside className="bg-mata text-white lg:sticky lg:top-0 lg:h-screen">
               <div className="flex items-center justify-between px-5 py-4">
-                <Link href="/admin/produtos/" aria-label="Painel"><Logo /></Link>
+                <Link href="/admin/" aria-label="Painel"><Logo /></Link>
                 <button type="button" className="rounded-full p-2 hover:bg-white/10 lg:hidden" aria-label="Abrir menu" aria-expanded={menuAberto} onClick={() => setMenuAberto((v) => !v)}>
                   <Icone nome={menuAberto ? "fechar" : "menu"} className="size-6" />
                 </button>
               </div>
               <nav className={`${menuAberto ? "block" : "hidden"} px-3 pb-4 lg:block`} aria-label="Painel">
                 <p className="rotulo px-3 pb-2 text-broto">Painel</p>
-                {menu.filter((m) => !("soAdmin" in m) || sessao?.perfil === "ADMIN").map((m) => (
-                  <Link key={m.href} href={m.href} aria-current={caminho.startsWith(m.href) ? "page" : undefined}
-                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${caminho.startsWith(m.href) ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
-                    <Icone nome={m.icone} className="size-5" /> {m.rotulo}
-                  </Link>
-                ))}
+                {menu.filter((m) => !("soAdmin" in m) || sessao?.perfil === "ADMIN").map((m) => {
+                  // "Início" (/admin/) é prefixo de tudo: só fica ativo na própria página
+                  const ativo = m.href === "/admin/" ? caminho.replace(/\/$/, "") === "/admin" : caminho.startsWith(m.href);
+                  return (
+                    <Link key={m.href} href={m.href} aria-current={ativo ? "page" : undefined}
+                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${ativo ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
+                      <Icone nome={m.icone} className="size-5" /> {m.rotulo}
+                    </Link>
+                  );
+                })}
                 <div className="mt-6 border-t border-white/10 px-3 pt-4 text-sm">
                   {sessao && <p className="font-semibold">{sessao.nome}<span className="block text-xs text-white/60">{sessao.perfil === "ADMIN" ? "Administrador" : "Editor"}</span></p>}
                   <div className="mt-3 flex flex-wrap gap-2">
