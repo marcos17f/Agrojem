@@ -1,0 +1,90 @@
+package br.com.agrojem.api.usuario;
+
+import br.com.agrojem.api.comum.NaoEncontradoException;
+import br.com.agrojem.api.comum.RegraException;
+import br.com.agrojem.api.usuario.Usuario.Perfil;
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.time.Instant;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+/** Só ADMIN (regra no SegurancaConfig). Sem DELETE: usuário é desativado. */
+@RestController
+@Transactional
+public class UsuarioController {
+    public record UsuarioDto(Long id, String nome, String email, Perfil perfil, boolean ativo, Instant criadoEm) {
+        static UsuarioDto de(Usuario u) {
+            return new UsuarioDto(u.getId(), u.getNome(), u.getEmail(), u.getPerfil(), u.isAtivo(), u.getCriadoEm());
+        }
+    }
+
+    /** Senha obrigatória na criação; na edição, vazia = mantém a atual. */
+    public record UsuarioForm(
+            @NotBlank(message = "informe o nome") @Size(max = 100) String nome,
+            @NotBlank(message = "informe o e-mail") @Email(message = "e-mail inválido") @Size(max = 160) String email,
+            @Size(max = 72, message = "no máximo 72 caracteres") String senha,
+            @NotNull(message = "escolha o perfil") Perfil perfil,
+            boolean ativo) {}
+
+    private final UsuarioRepository usuarios;
+    private final PasswordEncoder senhas;
+
+    UsuarioController(UsuarioRepository usuarios, PasswordEncoder senhas) {
+        this.usuarios = usuarios;
+        this.senhas = senhas;
+    }
+
+    @GetMapping("/v1/admin/usuarios")
+    @Transactional(readOnly = true)
+    public List<UsuarioDto> listar() {
+        return usuarios.findAllByOrderByNomeAsc().stream().map(UsuarioDto::de).toList();
+    }
+
+    @PostMapping("/v1/admin/usuarios")
+    @ResponseStatus(HttpStatus.CREATED)
+    public UsuarioDto criar(@Valid @RequestBody UsuarioForm form) {
+        if (form.senha() == null || form.senha().length() < 10) throw new RegraException(HttpStatus.BAD_REQUEST, "A senha precisa ter pelo menos 10 caracteres.");
+        if (usuarios.existsByEmailIgnoreCase(form.email())) throw new RegraException(HttpStatus.CONFLICT, "Já existe um usuário com esse e-mail.");
+        Usuario u = new Usuario();
+        preencher(u, form);
+        return UsuarioDto.de(usuarios.save(u));
+    }
+
+    @PutMapping("/v1/admin/usuarios/{id}")
+    public UsuarioDto editar(@PathVariable long id, @Valid @RequestBody UsuarioForm form) {
+        Usuario u = usuarios.findById(id).orElseThrow(() -> new NaoEncontradoException("Usuário não encontrado."));
+        if (!u.getEmail().equalsIgnoreCase(form.email()) && usuarios.existsByEmailIgnoreCase(form.email())) {
+            throw new RegraException(HttpStatus.CONFLICT, "Já existe um usuário com esse e-mail.");
+        }
+        boolean deixaDeSerAdminAtivo = u.getPerfil() == Perfil.ADMIN && u.isAtivo() && (form.perfil() != Perfil.ADMIN || !form.ativo());
+        if (deixaDeSerAdminAtivo && usuarios.countByPerfilAndAtivoTrue(Perfil.ADMIN) <= 1) {
+            throw new RegraException(HttpStatus.CONFLICT, "Precisa existir pelo menos um administrador ativo.");
+        }
+        if (form.senha() != null && !form.senha().isEmpty() && form.senha().length() < 10) {
+            throw new RegraException(HttpStatus.BAD_REQUEST, "A senha precisa ter pelo menos 10 caracteres.");
+        }
+        preencher(u, form);
+        return UsuarioDto.de(u);
+    }
+
+    private void preencher(Usuario u, UsuarioForm f) {
+        u.setNome(f.nome().trim());
+        u.setEmail(f.email().trim().toLowerCase());
+        u.setPerfil(f.perfil());
+        u.setAtivo(f.ativo());
+        if (f.senha() != null && !f.senha().isEmpty()) u.setSenhaHash(senhas.encode(f.senha()));
+    }
+}

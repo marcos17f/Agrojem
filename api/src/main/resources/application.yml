@@ -1,0 +1,44 @@
+spring:
+  application.name: agrojem-api
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/agrojem}
+    username: ${DATABASE_USER:agrojem}
+    password: ${DATABASE_PASSWORD:agrojem}
+  jpa:
+    open-in-view: false
+    hibernate.ddl-auto: validate
+  servlet.multipart:
+    max-file-size: ${IMAGEM_TAMANHO_MAXIMO:8MB}
+    max-request-size: ${IMAGEM_TAMANHO_MAXIMO:8MB}
+  web.locale: pt_BR
+  web.locale-resolver: fixed
+  threads.virtual.enabled: true
+  jackson.default-property-inclusion: non_null # campo nulo some do JSON (= opcional no TypeScript)
+
+server:
+  forward-headers-strategy: framework # IP real do cliente atrás do proxy (Next/Vercel)
+  error.include-stacktrace: never
+
+management.endpoints.web.exposure.include: health
+
+springdoc.swagger-ui.path: /docs
+
+app:
+  site-url: ${SITE_URL:http://localhost:3000}
+  revalidate-secret: ${REVALIDATE_SECRET:troque-em-producao}
+  cors-origens: ${CORS_ORIGENS:http://localhost:3000,http://localhost:3001}
+  jwt-segredo: ${JWT_SEGREDO:dev-segredo-com-pelo-menos-32-caracteres!!}
+  jwt-horas: 8
+  ip-segredo: ${IP_SEGREDO:dev-segredo-do-hash-de-ip}
+  admin-inicial:
+    email: ${ADMIN_EMAIL:}
+    senha: ${ADMIN_SENHA:}
+  imagens:
+    armazenamento: ${IMAGENS_ARMAZENAMENTO:local} # local | r2
+    pasta-local: ${IMAGENS_PASTA:./uploads}
+    url-publica: ${IMAGENS_URL_PUBLICA:/imagens} # dev: o site repassa /imagens/* para a API; produção: domínio público do R2
+    r2:
+      endpoint: ${R2_ENDPOINT:}
+      bucket: ${R2_BUCKET:}
+      access-key: ${R2_ACCESS_KEY:}
+      secret-key: ${R2_SECRET_KEY:}

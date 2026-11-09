@@ -1,0 +1,30 @@
+# Desenvolvimento local: API + PostgreSQL 16. Uso: docker compose up -d  (variáveis em .env, ver .env.example)
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: agrojem
+      POSTGRES_USER: agrojem
+      POSTGRES_PASSWORD: ${DATABASE_PASSWORD:-agrojem}
+    ports: ["${POSTGRES_PORTA:-5432}:5432"] # mude se a 5432 já estiver em uso
+    volumes: [dados:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agrojem"]
+      interval: 5s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      postgres: { condition: service_healthy }
+    env_file: [{ path: .env, required: false }]
+    environment:
+      DATABASE_URL: jdbc:postgresql://postgres:5432/agrojem
+      SITE_URL: ${SITE_URL:-http://host.docker.internal:3000}
+      IMAGENS_PASTA: /app/uploads
+    ports: ["8080:8080"]
+    volumes: [uploads:/app/uploads]
+
+volumes:
+  dados:
+  uploads:
