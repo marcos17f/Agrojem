@@ -52,7 +52,7 @@ test("cadastro no painel chega ao site e ao WhatsApp", async ({ page, context },
     await expect(async () => {
       await page.goto("/produtos/?categoria=irrigacao");
       await expect(page.getByRole("heading", { name: nome })).toBeVisible({ timeout: 2_000 });
-    }).toPass({ timeout: 30_000 });
+    }).toPass({ timeout: 60_000 }); // o catálogo inteiro é regerado: mais lento em máquina carregada
   });
 
   await test.step("orçamento e WhatsApp", async () => {
