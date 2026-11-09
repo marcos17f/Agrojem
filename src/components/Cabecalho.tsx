@@ -7,7 +7,7 @@ import { Icone } from "./Icone";
 import { Logo } from "./Logo";
 import { useOrcamento } from "./OrcamentoProvider";
 import { linkSetor } from "@/lib/whatsapp";
-import { useWhatsApp } from "./LojaProvider";
+import { useTemPromocao, useWhatsApp } from "./LojaProvider";
 
 const menu = [
   { href: "/drones/", rotulo: "Drones DJI" },
@@ -23,6 +23,8 @@ export function Cabecalho() {
   const [rolou, setRolou] = useState(false);
   const { total } = useOrcamento();
   const whatsapp = useWhatsApp();
+  // "Promoções" só entra no menu quando há promoção ativa (sem promoção, o cabeçalho fica como sempre foi)
+  const itens = useTemPromocao() ? [...menu.slice(0, 3), { href: "/promocoes/", rotulo: "Promoções" }, ...menu.slice(3)] : menu;
   const rota = usePathname();
 
   useEffect(() => {
@@ -46,7 +48,7 @@ export function Cabecalho() {
         </Link>
 
         <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
-          {menu.map((m) => (
+          {itens.map((m) => (
             <Link
               key={m.href}
               href={m.href}
@@ -90,7 +92,7 @@ export function Cabecalho() {
 
       {aberto && (
         <nav id="menu-mobile" aria-label="Menu mobile" className="container-site flex flex-col gap-1 pb-6 lg:hidden">
-          {menu.map((m) => (
+          {itens.map((m) => (
             <Link key={m.href} href={m.href} className="rounded-xl px-4 py-3 text-lg font-semibold text-white hover:bg-white/10">
               {m.rotulo}
             </Link>

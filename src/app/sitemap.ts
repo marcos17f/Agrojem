@@ -12,6 +12,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: "/irrigacao/", prioridade: 0.9 },
     { url: "/produtos/", prioridade: 0.8 },
     { url: "/marcas/", prioridade: 0.6 },
+    { url: "/promocoes/", prioridade: 0.7 },
     { url: "/contato/", prioridade: 0.7 },
   ];
   return [

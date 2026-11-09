@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CardProduto } from "@/components/CardProduto";
 import { CarrosselIrrigacao } from "@/components/CarrosselIrrigacao";
 import { DronesEmAcao } from "@/components/DronesEmAcao";
+import { FaixaPromocao } from "@/components/FaixaPromocao";
 import { HeroCarrossel } from "@/components/HeroCarrossel";
 import { VideoAuto } from "@/components/VideoAuto";
 import { Faq } from "@/components/Faq";
@@ -118,6 +119,9 @@ export default async function Home() {
           },
         ]}
       />
+
+      {/* faixa só aparece com promoção ativa */}
+      <FaixaPromocao />
 
       {/* ───────── MARCAS ───────── */}
       <section aria-label="Marcas que trabalhamos" className="overflow-hidden border-b border-mata/10 bg-white py-6">

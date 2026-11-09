@@ -67,3 +67,54 @@ test("cadastro no painel chega ao site e ao WhatsApp", async ({ page, context },
     expect(texto).toContain(`1x ${nome}`);
   });
 });
+
+test("promoção criada no painel aparece no site e some ao desativar", async ({ page, context }, info) => {
+  test.skip(info.project.name !== "desktop", "um navegador basta: o fluxo grava no banco");
+  test.setTimeout(180_000);
+  const titulo = `Oferta E2E ${Date.now()}`;
+  await context.route("https://wa.me/**", (r) => r.fulfill({ body: "ok" }));
+
+  await page.goto("/admin/login/");
+  await page.getByLabel("E-mail").fill(EMAIL);
+  await page.getByLabel("Senha").fill(SENHA);
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Produtos" })).toBeVisible();
+
+  await page.goto("/admin/promocoes/nova/");
+  await page.getByLabel("Título").fill(titulo);
+  await page.getByLabel("Condição").fill("Kit com R$ 9.000 de desconto");
+  await page.getByLabel("Descrição").fill("Promoção criada pelo teste automatizado.");
+  await page.getByLabel("Filtrar produtos").fill("t100");
+  await page.getByRole("checkbox", { name: /DJI Agras T100/ }).check();
+  await page.getByRole("button", { name: "Criar promoção" }).click();
+  await expect(page.getByText("Promoção salva e no ar.")).toBeVisible();
+
+  await test.step("página /promocoes, faixa da home, selo e menu", async () => {
+    await expect(async () => {
+      await page.goto("/promocoes/");
+      await expect(page.getByRole("heading", { name: titulo })).toBeVisible({ timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+    await expect(page.getByText(/Válida até \d{2}\/\d{2}/).first()).toBeVisible();
+    const [whats] = await Promise.all([page.waitForEvent("popup"), page.getByRole("link", { name: "Quero essa oferta" }).first().click()]);
+    expect(decodeURIComponent(new URL(whats.url()).searchParams.get("text") ?? "")).toContain(titulo);
+    await whats.close();
+
+    await page.goto("/");
+    await expect(page.getByRole("region", { name: "Promoção" })).toBeVisible();
+    await expect(page.getByRole("navigation").getByRole("link", { name: "Promoções" }).first()).toBeAttached();
+    await page.goto("/drones/");
+    await expect(page.getByText("Promoção", { exact: true }).first()).toBeVisible(); // selo no card do T100
+  });
+
+  await test.step("desativar tira do site", async () => {
+    await page.goto("/admin/promocoes/");
+    page.once("dialog", () => {}); // (o painel usa <dialog> próprio, não o confirm do navegador)
+    await page.getByRole("listitem").filter({ hasText: titulo }).getByRole("button", { name: "Desativar" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Desativar" }).click();
+    await expect(page.getByText("Promoção desativada.")).toBeVisible();
+    await expect(async () => {
+      await page.goto("/promocoes/");
+      await expect(page.getByRole("heading", { name: titulo })).toHaveCount(0, { timeout: 2_000 });
+    }).toPass({ timeout: 30_000 });
+  });
+});

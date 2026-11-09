@@ -12,6 +12,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { jsonLdLoja } from "@/lib/seo";
 import { site } from "@/lib/site";
 import { carregarSite } from "@/lib/loja";
+import { promocoesAtivas } from "@/lib/promocoes";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -55,14 +56,14 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  const { site: loja } = await carregarSite();
+  const [{ site: loja }, promocoes] = await Promise.all([carregarSite(), promocoesAtivas()]);
   return (
     <html lang="pt-BR">
       <body>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
           Pular para o conteúdo
         </a>
-        <LojaProvider whatsapp={loja.whatsapp}>
+        <LojaProvider whatsapp={loja.whatsapp} temPromocao={promocoes.length > 0}>
         <OrcamentoProvider>
           <Cabecalho />
           <main id="conteudo">{children}</main>

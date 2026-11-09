@@ -31,7 +31,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 public class EventoController {
     public record CliqueForm(
-            @NotBlank @Pattern(regexp = "botao_flutuante|produto|orcamento|form_projeto|promocao|cabecalho", message = "origem inválida") String origem,
+            @NotBlank @Pattern(regexp = "botao_flutuante|produto|orcamento|form_projeto|promocao|cabecalho|pagina", message = "origem inválida") String origem,
             @Pattern(regexp = "drones|irrigacao|geral", message = "setor inválido") String setor,
             @Size(max = 50) List<@Pattern(regexp = "^[a-z0-9]+(-[a-z0-9]+)*$") @Size(max = 120) String> produtos) {}
 
