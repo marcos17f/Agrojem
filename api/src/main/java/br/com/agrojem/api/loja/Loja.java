@@ -5,6 +5,7 @@ import br.com.agrojem.api.loja.LojaDtos.Instagram;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Version;
 import java.time.Instant;
 import java.util.List;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -36,6 +37,9 @@ public class Loja {
     Instagram instagram;
 
     Instant atualizadoEm;
+
+    @Version
+    long versao;
 
     @PreUpdate
     void carimbar() {

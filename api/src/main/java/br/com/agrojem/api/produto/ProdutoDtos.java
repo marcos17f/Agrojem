@@ -28,7 +28,7 @@ public final class ProdutoDtos {
             String descricao, List<String> destaques, List<Especificacao> especificacoes, String imagem,
             Credito credito, String heroImagem, Video video, Map<String, Object> vitrine, String icone, String selo,
             List<Foto> fotos, String metaTitulo, String metaDescricao, boolean ativo, boolean destaque, int ordem,
-            Instant atualizadoEm) {
+            Instant atualizadoEm, long versao) {
 
         static ProdutoDto de(Produto p) {
             List<Foto> fotos = List.copyOf(p.getFotos());
@@ -36,7 +36,7 @@ public final class ProdutoDtos {
                     p.getResumo(), p.getDescricao(), p.getDestaques(), p.getEspecificacoes(),
                     fotos.isEmpty() ? null : fotos.getFirst().url(), p.getCredito(), p.getHeroImagem(), p.getVideo(),
                     p.getVitrine(), p.getIcone(), p.getSelo(), fotos, p.getMetaTitulo(), p.getMetaDescricao(),
-                    p.isAtivo(), p.isDestaque(), p.getOrdem(), p.getAtualizadoEm());
+                    p.isAtivo(), p.isDestaque(), p.getOrdem(), p.getAtualizadoEm(), p.getVersao());
         }
     }
 
@@ -56,7 +56,9 @@ public final class ProdutoDtos {
             @Size(max = 70, message = "no máximo 70 caracteres") String metaTitulo,
             @Size(max = 170, message = "no máximo 170 caracteres") String metaDescricao,
             @NotNull @Size(max = 6, message = "no máximo 6 fotos") List<@Valid Foto> fotos,
-            boolean destaque) {}
+            boolean destaque,
+            /** Versão que o painel abriu (trava otimista); nula = sem conferência. */
+            Long versao) {}
 
     public record AtivoForm(boolean ativo) {}
 

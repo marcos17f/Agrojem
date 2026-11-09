@@ -41,12 +41,14 @@ public final class LojaDtos {
             @NotNull @Valid Geo geo,
             @NotEmpty(message = "informe ao menos um horário") @Size(max = 7) List<@Valid Horario> horario,
             @NotEmpty(message = "informe ao menos uma cidade") @Size(max = 30) List<@NotBlank @Size(max = 60) String> regiaoAtendida,
-            @NotNull @Valid Instagram instagram) {
+            @NotNull @Valid Instagram instagram,
+            /** Trava otimista (só o painel usa). */
+            Long versao) {
 
         static LojaDto de(Loja l) {
             return new LojaDto(l.whatsapp, l.telefoneExibicao,
                     new Endereco(l.rua, l.bairro, l.cidade, l.uf, l.cep, "BR"),
-                    new Geo(l.latitude, l.longitude), l.horario, l.regiaoAtendida, l.instagram);
+                    new Geo(l.latitude, l.longitude), l.horario, l.regiaoAtendida, l.instagram, l.versao);
         }
     }
 }

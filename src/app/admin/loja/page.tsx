@@ -38,7 +38,7 @@ export default function LojaAdminPage() {
     setErros({});
     setSalvando(true);
     try {
-      await api("/admin/loja", { metodo: "PUT", corpo: dados.data });
+      setForm(await api<LojaAdmin>("/admin/loja", { metodo: "PUT", corpo: dados.data })); // guarda a versão nova
       avisar("Dados da loja salvos. O site atualiza em instantes.");
     } catch (err) {
       if (err instanceof ErroApi) setErros(err.campos);

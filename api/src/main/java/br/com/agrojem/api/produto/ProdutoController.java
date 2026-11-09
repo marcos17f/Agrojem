@@ -6,6 +6,7 @@ import br.com.agrojem.api.produto.ProdutoDtos.ProdutoDto;
 import br.com.agrojem.api.produto.ProdutoDtos.ProdutoForm;
 import jakarta.validation.Valid;
 import java.util.List;
+import java.util.Map;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -34,6 +35,11 @@ public class ProdutoController {
     @GetMapping("/v1/produtos/{slug}")
     public ProdutoDto porSlug(@PathVariable String slug) {
         return servico.ativoPorSlug(slug);
+    }
+
+    @GetMapping("/v1/redirecionamentos/produtos")
+    public Map<String, String> redirecionamentos() {
+        return servico.redirecionamentos();
     }
 
     @GetMapping("/v1/admin/produtos")

@@ -1,12 +1,12 @@
 import Image from "next/image";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { BotaoAdicionar } from "@/components/BotaoAdicionar";
 import { CardProduto } from "@/components/CardProduto";
 import { Icone } from "@/components/Icone";
 import { JsonLd } from "@/components/JsonLd";
 import { PaginaDrone } from "@/components/PaginaDrone";
-import { buscarProduto, categorias, produtos, produtosDaCategoria } from "@/lib/produtos";
+import { buscarProduto, categorias, produtos, produtosDaCategoria, slugAtual } from "@/lib/produtos";
 import { carregarSite } from "@/lib/loja";
 import { jsonLdBreadcrumb, jsonLdProduto, meta } from "@/lib/seo";
 import { dadosClique, linkProduto, setorDoProduto } from "@/lib/whatsapp";
@@ -34,8 +34,13 @@ export async function generateMetadata({ params }: Props) {
 }
 
 export default async function ProdutoPage({ params }: Props) {
-  const p = await buscarProduto((await params).slug);
-  if (!p) notFound();
+  const { slug } = await params;
+  const p = await buscarProduto(slug);
+  if (!p) {
+    const atual = await slugAtual(slug);
+    if (atual) permanentRedirect(`/produtos/${atual}/`);
+    notFound();
+  }
   const [{ site }, cats] = await Promise.all([carregarSite(), categorias()]);
 
   const azul = p.divisao === "multigraos";

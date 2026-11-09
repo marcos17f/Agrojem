@@ -28,6 +28,9 @@ public class Usuario {
 
     private boolean ativo = true;
 
+    /** Tokens emitidos antes disso não valem mais (troca de senha/perfil, desativação). */
+    private Instant sessaoDesde = agoraEmSegundos();
+
     @Column(updatable = false)
     private Instant criadoEm;
 
@@ -48,4 +51,10 @@ public class Usuario {
     public boolean isAtivo() { return ativo; }
     public void setAtivo(boolean ativo) { this.ativo = ativo; }
     public Instant getCriadoEm() { return criadoEm; }
+    public Instant getSessaoDesde() { return sessaoDesde; }
+
+    /** Derruba todas as sessões abertas deste usuário (o JWT guarda o "iat" em segundos). */
+    public void encerrarSessoes() { sessaoDesde = agoraEmSegundos(); }
+
+    private static Instant agoraEmSegundos() { return Instant.now().truncatedTo(java.time.temporal.ChronoUnit.SECONDS); }
 }

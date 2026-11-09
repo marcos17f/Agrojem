@@ -11,8 +11,11 @@ import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
+import java.util.stream.Collectors;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.http.HttpStatus;
+import org.springframework.jdbc.core.simple.JdbcClient;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,8 +25,10 @@ public class ProdutoService {
     private final ProdutoRepository produtos;
     private final CategoriaRepository categorias;
     private final ApplicationEventPublisher eventos;
+    private final JdbcClient jdbc;
 
-    public ProdutoService(ProdutoRepository produtos, CategoriaRepository categorias, ApplicationEventPublisher eventos) {
+    public ProdutoService(ProdutoRepository produtos, CategoriaRepository categorias, ApplicationEventPublisher eventos, JdbcClient jdbc) {
+        this.jdbc = jdbc;
         this.produtos = produtos;
         this.categorias = categorias;
         this.eventos = eventos;
@@ -56,9 +61,18 @@ public class ProdutoService {
         return ProdutoDto.de(buscar(id));
     }
 
+    /** Endereços antigos → atuais, só de produtos ativos. O site usa para redirecionar 308 (não perde o Google). */
+    @Transactional(readOnly = true)
+    public Map<String, String> redirecionamentos() {
+        return jdbc.sql("SELECT a.slug AS antigo, p.slug AS atual FROM produto_slug_antigo a JOIN produto p ON p.id = a.produto_id WHERE p.ativo")
+                .query((rs, i) -> Map.entry(rs.getString("antigo"), rs.getString("atual"))).list().stream()
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue));
+    }
+
     public ProdutoDto criar(ProdutoForm form) {
         Produto p = new Produto();
         p.setSlug(slugLivre(form.slug(), form.nome(), null));
+        liberarSlugAntigo(p.getSlug());
         p.setOrdem(produtos.proximaOrdem());
         preencher(p, form);
         return salvar(p);
@@ -66,11 +80,21 @@ public class ProdutoService {
 
     public ProdutoDto editar(long id, ProdutoForm form) {
         Produto p = buscar(id);
+        RegraException.conferirVersao(form.versao(), p.getVersao());
         if (form.slug() != null && !form.slug().isBlank() && !form.slug().equals(p.getSlug())) {
-            p.setSlug(slugLivre(form.slug(), form.nome(), p.getSlug()));
+            String antigo = p.getSlug();
+            p.setSlug(slugLivre(form.slug(), form.nome(), antigo));
+            jdbc.sql("INSERT INTO produto_slug_antigo (slug, produto_id) VALUES (?, ?) ON CONFLICT (slug) DO UPDATE SET produto_id = EXCLUDED.produto_id")
+                    .params(antigo, id).update();
+            liberarSlugAntigo(p.getSlug());
         }
         preencher(p, form);
         return salvar(p);
+    }
+
+    /** Slug que voltou a ser de um produto deixa de ser redirecionamento (o produto atual vence). */
+    private void liberarSlugAntigo(String slug) {
+        jdbc.sql("DELETE FROM produto_slug_antigo WHERE slug = ?").param(slug).update();
     }
 
     public ProdutoDto alterarAtivo(long id, boolean ativo) {
@@ -91,7 +115,7 @@ public class ProdutoService {
     }
 
     private ProdutoDto salvar(Produto p) {
-        Produto salvo = produtos.save(p);
+        Produto salvo = produtos.saveAndFlush(p); // flush já incrementa a versão que volta para o painel
         eventos.publishEvent(ConteudoAlterado.de("produtos"));
         return ProdutoDto.de(salvo);
     }

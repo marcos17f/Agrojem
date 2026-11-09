@@ -14,12 +14,12 @@ public final class PromocaoDtos {
     /** "produtos" leva só os slugs: o site já tem os dados dos produtos. */
     public record PromocaoDto(
             Long id, String slug, String titulo, String descricao, String banner, String condicao,
-            LocalDate inicio, LocalDate fim, boolean ativa, String status, List<String> produtos) {
+            LocalDate inicio, LocalDate fim, boolean ativa, String status, List<String> produtos, long versao) {
 
         static PromocaoDto de(Promocao p, LocalDate hoje) {
             return new PromocaoDto(p.getId(), p.getSlug(), p.getTitulo(), p.getDescricao(), p.getBanner(), p.getCondicao(),
                     p.getInicio(), p.getFim(), p.isAtiva(), p.status(hoje),
-                    p.getProdutos().stream().map(Produto::getSlug).toList());
+                    p.getProdutos().stream().map(Produto::getSlug).toList(), p.getVersao());
         }
     }
 
@@ -32,7 +32,8 @@ public final class PromocaoDtos {
             @NotNull(message = "informe o início") LocalDate inicio,
             @NotNull(message = "informe o fim") LocalDate fim,
             boolean ativa,
-            @NotNull @Size(max = 50, message = "no máximo 50 produtos") List<String> produtos) {}
+            @NotNull @Size(max = 50, message = "no máximo 50 produtos") List<String> produtos,
+            Long versao) {}
 
     public record AtivaForm(boolean ativa) {}
 }

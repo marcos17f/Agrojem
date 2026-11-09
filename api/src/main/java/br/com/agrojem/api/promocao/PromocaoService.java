@@ -66,6 +66,7 @@ public class PromocaoService {
 
     public PromocaoDto editar(long id, PromocaoForm form) {
         Promocao p = buscar(id);
+        RegraException.conferirVersao(form.versao(), p.getVersao());
         if (form.slug() != null && !form.slug().isBlank() && !form.slug().equals(p.getSlug())) p.setSlug(slugLivre(form.slug(), form.titulo()));
         preencher(p, form);
         return salvar(p);
@@ -86,7 +87,7 @@ public class PromocaoService {
     }
 
     private PromocaoDto salvar(Promocao p) {
-        Promocao salva = promocoes.save(p);
+        Promocao salva = promocoes.saveAndFlush(p); // versão atualizada volta para o painel
         eventos.publishEvent(ConteudoAlterado.de("promocoes", "produtos"));
         return PromocaoDto.de(salva, hoje());
     }

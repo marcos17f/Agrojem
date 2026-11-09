@@ -12,6 +12,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.OrderColumn;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Version;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
@@ -43,6 +44,10 @@ public class Produto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    /** Trava otimista (Angular: o "etag" que o back confere antes de gravar). */
+    @Version
+    private long versao;
 
     private String slug;
     private String nome;
@@ -163,4 +168,5 @@ public class Produto {
     public void setOrdem(int ordem) { this.ordem = ordem; }
     public List<Foto> getFotos() { return fotos; }
     public Instant getAtualizadoEm() { return atualizadoEm; }
+    public long getVersao() { return versao; }
 }

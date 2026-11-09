@@ -53,7 +53,7 @@ public class SegurancaConfig {
                 .sessionManagement(s -> s.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .headers(h -> h.referrerPolicy(r -> r.policy(ReferrerPolicy.NO_REFERRER)))
                 .authorizeHttpRequests(a -> a
-                        .requestMatchers(HttpMethod.GET, "/v1/produtos/**", "/v1/categorias", "/v1/promocoes/ativas", "/v1/loja", "/imagens/**").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/v1/produtos/**", "/v1/categorias", "/v1/promocoes/ativas", "/v1/loja", "/v1/redirecionamentos/**", "/imagens/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/v1/eventos/clique-whatsapp", "/v1/auth/login", "/v1/auth/logout").permitAll()
                         .requestMatchers("/actuator/health", "/v3/api-docs/**", "/docs", "/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/v1/admin/loja").hasAnyRole("ADMIN", "EDITOR") // EDITOR também lê (formulários usam o WhatsApp)
@@ -66,7 +66,9 @@ public class SegurancaConfig {
                             // perfil e "ativo" vêm do banco a cada requisição: desativar alguém vale na hora
                             Usuario u = usuarios.findById(Long.valueOf(jwt.getSubject()))
                                     .filter(Usuario::isAtivo)
-                                    .orElseThrow(() -> new DisabledException("Usuário desativado."));
+                                    // token anterior à última troca de senha não vale mais
+                                    .filter(x -> jwt.getIssuedAt() != null && !jwt.getIssuedAt().isBefore(x.getSessaoDesde()))
+                                    .orElseThrow(() -> new DisabledException("Sessão encerrada."));
                             return new JwtAuthenticationToken(jwt, List.of(new SimpleGrantedAuthority("ROLE_" + u.getPerfil())), jwt.getSubject());
                         }))
                         .authenticationEntryPoint((req, res, e) -> erro(res, 401, "Faça login para continuar."))

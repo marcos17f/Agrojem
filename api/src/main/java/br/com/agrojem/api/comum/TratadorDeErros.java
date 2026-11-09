@@ -8,6 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ProblemDetail;
 import org.springframework.http.ResponseEntity;
+import org.springframework.orm.ObjectOptimisticLockingFailureException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
@@ -27,6 +28,11 @@ public class TratadorDeErros extends ResponseEntityExceptionHandler {
     @ExceptionHandler(RegraException.class)
     ProblemDetail regra(RegraException e) {
         return problema(e.status(), "Requisição recusada", e.getMessage());
+    }
+
+    @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
+    ProblemDetail editadoPorOutro(ObjectOptimisticLockingFailureException e) {
+        return problema(HttpStatus.CONFLICT, "Conflito", RegraException.EDITADO_POR_OUTRO);
     }
 
     @ExceptionHandler(DataIntegrityViolationException.class)

@@ -11,6 +11,7 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
+import jakarta.persistence.Version;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.util.LinkedHashSet;
@@ -21,6 +22,10 @@ public class Promocao {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
+    /** Trava otimista (Angular: o "etag" que o back confere antes de gravar). */
+    @Version
+    private long versao;
 
     private String slug;
     private String titulo;
@@ -62,6 +67,7 @@ public class Promocao {
     }
 
     public Long getId() { return id; }
+    public long getVersao() { return versao; }
     public String getSlug() { return slug; }
     public void setSlug(String slug) { this.slug = slug; }
     public String getTitulo() { return titulo; }

@@ -2,6 +2,7 @@ package br.com.agrojem.api.loja;
 
 import br.com.agrojem.api.comum.ConteudoAlterado;
 import br.com.agrojem.api.comum.NaoEncontradoException;
+import br.com.agrojem.api.comum.RegraException;
 import br.com.agrojem.api.loja.LojaDtos.LojaDto;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -33,6 +34,7 @@ public class LojaController {
     @PutMapping("/v1/admin/loja")
     public LojaDto salvar(@Valid @RequestBody LojaDto dto) {
         Loja l = buscar();
+        RegraException.conferirVersao(dto.versao(), l.versao);
         l.whatsapp = dto.whatsapp();
         l.telefoneExibicao = dto.telefoneExibicao().trim();
         l.rua = dto.endereco().rua().trim();
@@ -45,6 +47,7 @@ public class LojaController {
         l.horario = List.copyOf(dto.horario());
         l.regiaoAtendida = dto.regiaoAtendida().stream().map(String::trim).toList();
         l.instagram = dto.instagram();
+        l = lojas.saveAndFlush(l); // flush já incrementa a versão que volta para o painel
         eventos.publishEvent(ConteudoAlterado.de("loja"));
         return LojaDto.de(l);
     }

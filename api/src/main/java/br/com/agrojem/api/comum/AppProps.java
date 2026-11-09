@@ -15,6 +15,17 @@ public record AppProps(
         AdminInicial adminInicial,
         Imagens imagens) {
 
+    /** Em produção (site em https) a API não sobe com os segredos de exemplo do application.yml. */
+    public AppProps {
+        if (siteUrl != null && siteUrl.startsWith("https://")) {
+            for (String s : new String[] {jwtSegredo, revalidateSecret, ipSegredo}) {
+                if (s == null || s.length() < 32 || s.startsWith("dev-") || s.startsWith("troque") || s.startsWith("PENDENTE")) {
+                    throw new IllegalStateException("Defina JWT_SEGREDO, REVALIDATE_SECRET e IP_SEGREDO com valores próprios (32+ caracteres) em produção.");
+                }
+            }
+        }
+    }
+
     public record AdminInicial(String email, String senha) {}
 
     public record Imagens(String armazenamento, String pastaLocal, String urlPublica, R2 r2) {}

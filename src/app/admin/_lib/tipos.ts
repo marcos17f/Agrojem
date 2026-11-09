@@ -12,7 +12,7 @@ export interface Sessao {
   perfil: Perfil;
 }
 
-export type ProdutoAdmin = Produto & { id: number; ativo: boolean; destaque: boolean; ordem: number; fotos: Foto[] };
+export type ProdutoAdmin = Produto & { id: number; ativo: boolean; destaque: boolean; ordem: number; fotos: Foto[]; versao: number };
 
 export interface Foto {
   url: string;
@@ -39,6 +39,7 @@ export interface PromocaoAdmin {
   ativa: boolean;
   status: "agendada" | "vigente" | "encerrada" | "inativa";
   produtos: string[];
+  versao: number;
 }
 
 export interface UsuarioAdmin {
@@ -50,7 +51,7 @@ export interface UsuarioAdmin {
   criadoEm: string;
 }
 
-export type LojaAdmin = Omit<Loja, "horario" | "regiaoAtendida"> & { horario: { dias: string; horas: string }[]; regiaoAtendida: string[] };
+export type LojaAdmin = Omit<Loja, "horario" | "regiaoAtendida"> & { horario: { dias: string; horas: string }[]; regiaoAtendida: string[]; versao: number };
 
 export interface Metricas {
   dias: number;

@@ -5,6 +5,9 @@ export const API_URL = process.env.API_URL?.replace(/\/$/, "");
 
 export type TagCache = "produtos" | "promocoes" | "loja";
 
+/** Se o aviso da API (webhook) falhar nas 3 tentativas, a página se atualiza sozinha em até 1 hora. */
+const REDE_DE_SEGURANCA = 3600;
+
 /**
  * Busca na API com cache por tag (ISR): a página fica estática até a API chamar /api/revalidar com a tag.
  * Paralelo Angular: é como um HttpClient com cache que só é invalidado quando o back avisa.
@@ -15,7 +18,7 @@ export type TagCache = "produtos" | "promocoes" | "loja";
 export async function buscarApi<T>(caminho: string, tag: TagCache, reserva: T): Promise<T> {
   if (!API_URL) return reserva;
   try {
-    const r = await fetch(`${API_URL}${caminho}`, { cache: "force-cache", next: { tags: [tag] } });
+    const r = await fetch(`${API_URL}${caminho}`, { cache: "force-cache", next: { tags: [tag], revalidate: REDE_DE_SEGURANCA } });
     if (!r.ok) throw new Error(`API respondeu ${r.status} em ${caminho}`);
     return (await r.json()) as T;
   } catch (erro) {

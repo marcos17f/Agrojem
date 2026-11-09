@@ -18,7 +18,7 @@ function doProduto(p: ProdutoAdmin): ProdutoForm {
   return {
     slug: p.slug, nome: p.nome, categoria: p.categoria, divisao: p.divisao, marca: p.marca, resumo: p.resumo, descricao: p.descricao,
     destaques: p.destaques, especificacoes: p.especificacoes ?? [], icone: p.icone, selo: p.selo ?? "",
-    metaTitulo: p.metaTitulo ?? "", metaDescricao: p.metaDescricao ?? "", fotos: p.fotos, destaque: p.destaque,
+    metaTitulo: p.metaTitulo ?? "", metaDescricao: p.metaDescricao ?? "", fotos: p.fotos, destaque: p.destaque, versao: p.versao,
   };
 }
 

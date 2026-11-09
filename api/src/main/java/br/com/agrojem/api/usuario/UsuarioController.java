@@ -70,7 +70,7 @@ public class UsuarioController {
             throw new RegraException(HttpStatus.CONFLICT, "Já existe um usuário com esse e-mail.");
         }
         boolean deixaDeSerAdminAtivo = u.getPerfil() == Perfil.ADMIN && u.isAtivo() && (form.perfil() != Perfil.ADMIN || !form.ativo());
-        if (deixaDeSerAdminAtivo && usuarios.countByPerfilAndAtivoTrue(Perfil.ADMIN) <= 1) {
+        if (deixaDeSerAdminAtivo && usuarios.travarAdminsAtivos().size() <= 1) {
             throw new RegraException(HttpStatus.CONFLICT, "Precisa existir pelo menos um administrador ativo.");
         }
         if (form.senha() != null && !form.senha().isEmpty() && form.senha().length() < 10) {
@@ -85,6 +85,9 @@ public class UsuarioController {
         u.setEmail(f.email().trim().toLowerCase());
         u.setPerfil(f.perfil());
         u.setAtivo(f.ativo());
-        if (f.senha() != null && !f.senha().isEmpty()) u.setSenhaHash(senhas.encode(f.senha()));
+        if (f.senha() != null && !f.senha().isEmpty()) {
+            u.setSenhaHash(senhas.encode(f.senha()));
+            u.encerrarSessoes(); // senha nova derruba quem estava logado com a antiga (ex.: senha vazada)
+        }
     }
 }

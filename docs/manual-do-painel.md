@@ -156,4 +156,7 @@ O painel não deixa ficar sem nenhum administrador ativo.
 | Mudei algo e o site não mudou | Espere 1 minuto e recarregue a página. Se continuar, avise o suporte técnico |
 | "A foto passou de 8 MB" | Diminua a foto (ex.: mande pelo WhatsApp para você mesmo e baixe de novo) |
 | "Envie uma foto JPG, PNG ou WebP" | Prints em HEIC (iPhone) precisam ser convertidos para JPG |
+| "Outra pessoa salvou este registro enquanto você editava" | Alguém alterou o mesmo item antes de você. Copie o que você escreveu, recarregue a página, confira a versão atual e refaça a alteração |
+| Troquei o endereço da página de um produto | Pode trocar: quem acessar o endereço antigo (ou vier do Google) é levado automaticamente para o novo |
+| Troquei a senha de alguém e a pessoa caiu do painel | É de propósito: senha nova encerra os logins abertos com a senha antiga. A pessoa entra de novo com a senha nova |
 | Caiu na tela de login no meio do trabalho | A sessão expirou (8 h). Entre de novo: o que já foi salvo não se perde |

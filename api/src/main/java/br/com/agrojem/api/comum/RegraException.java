@@ -14,4 +14,11 @@ public class RegraException extends RuntimeException {
     public HttpStatus status() {
         return status;
     }
+
+    public static final String EDITADO_POR_OUTRO = "Outra pessoa salvou este registro enquanto você editava. Recarregue a página para ver a versão atual e refaça a alteração.";
+
+    /** Trava otimista: o painel manda a versão que abriu; se o registro mudou desde então, recusa (409). */
+    public static void conferirVersao(Long enviada, long atual) {
+        if (enviada != null && enviada != atual) throw new RegraException(HttpStatus.CONFLICT, EDITADO_POR_OUTRO);
+    }
 }

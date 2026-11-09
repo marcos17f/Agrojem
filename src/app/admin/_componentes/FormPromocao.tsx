@@ -16,7 +16,7 @@ const hoje = () => new Date().toLocaleDateString("sv-SE", { timeZone: "America/F
 const vazio = (): PromocaoForm => ({ slug: "", titulo: "", descricao: "", banner: "", condicao: "", inicio: hoje(), fim: hoje(), ativa: true, produtos: [] });
 
 function daPromocao(p: PromocaoAdmin): PromocaoForm {
-  return { slug: p.slug, titulo: p.titulo, descricao: p.descricao, banner: p.banner ?? "", condicao: p.condicao, inicio: p.inicio, fim: p.fim, ativa: p.ativa, produtos: p.produtos };
+  return { slug: p.slug, titulo: p.titulo, descricao: p.descricao, banner: p.banner ?? "", condicao: p.condicao, inicio: p.inicio, fim: p.fim, ativa: p.ativa, produtos: p.produtos, versao: p.versao };
 }
 
 export function FormPromocao({ id }: { id?: string }) {
@@ -53,6 +53,7 @@ export function FormPromocao({ id }: { id?: string }) {
       const salva = await api<PromocaoAdmin>(id ? `/admin/promocoes/${id}` : "/admin/promocoes", { metodo: id ? "PUT" : "POST", corpo: dados.data });
       avisar(salva.status === "vigente" ? "Promoção salva e no ar." : `Promoção salva (${salva.status}).`);
       if (!id) router.replace(`/admin/promocoes/${salva.id}/`);
+      else setForm(daPromocao(salva)); // guarda a versão nova para o próximo salvar
     } catch (err) {
       if (err instanceof ErroApi) setErros(err.campos);
       avisar(mensagemDe(err), "erro");

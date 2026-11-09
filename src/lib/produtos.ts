@@ -582,6 +582,12 @@ export async function buscarProduto(slug: string): Promise<Produto | undefined> 
   return (await produtos()).find((p) => p.slug === slug);
 }
 
+/** Slug atual de um produto cujo endereço mudou no painel (redirecionamento 308: o Google não perde a página). */
+export async function slugAtual(slugAntigo: string): Promise<string | undefined> {
+  const mapa = await buscarApi<Record<string, string>>("/v1/redirecionamentos/produtos", "produtos", {}).catch(() => ({}) as Record<string, string>);
+  return mapa[slugAntigo];
+}
+
 export async function produtosDaCategoria(categoria: Categoria): Promise<Produto[]> {
   return (await produtos()).filter((p) => p.categoria === categoria);
 }

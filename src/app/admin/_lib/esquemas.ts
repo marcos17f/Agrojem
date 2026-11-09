@@ -32,6 +32,7 @@ export const esquemaProduto = z.object({
   metaDescricao: opcional(170),
   fotos: z.array(z.object({ url: urlFoto, alt: texto("o texto alternativo da foto", 200) })).max(6, "no máximo 6 fotos"),
   destaque: z.boolean(),
+  versao: z.number().int().optional(), // trava otimista: a API recusa (409) se outra pessoa salvou antes
 });
 export type ProdutoForm = z.infer<typeof esquemaProduto>;
 
@@ -54,6 +55,7 @@ export const esquemaPromocao = z
     fim: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "informe o fim"),
     ativa: z.boolean(),
     produtos: z.array(z.string()).max(50, "no máximo 50 produtos"),
+    versao: z.number().int().optional(),
   })
   .refine((p) => p.fim >= p.inicio, { path: ["fim"], message: "o fim não pode ser antes do início" });
 export type PromocaoForm = z.infer<typeof esquemaPromocao>;
@@ -74,6 +76,7 @@ export const esquemaLoja = z.object({
   horario: z.array(z.object({ dias: texto("os dias", 40), horas: texto("o horário", 40) })).min(1, "informe ao menos um horário").max(7),
   regiaoAtendida: z.array(texto("a cidade", 60)).min(1, "informe ao menos uma cidade").max(30),
   instagram: z.object({ agrojem: linkInstagram, multigraos: linkInstagram }),
+  versao: z.number().int().optional(),
 });
 export type LojaForm = z.infer<typeof esquemaLoja>;
 
