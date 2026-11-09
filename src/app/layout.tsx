@@ -8,6 +8,8 @@ import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsFlutuante } from "@/components/BotaoWhatsFlutuante";
 import { OrcamentoProvider } from "@/components/OrcamentoProvider";
 import { LojaProvider } from "@/components/LojaProvider";
+import { BannerCookies } from "@/components/BannerCookies";
+import { RastreioWhatsApp } from "@/components/RastreioWhatsApp";
 import { JsonLd } from "@/components/JsonLd";
 import { jsonLdLoja } from "@/lib/seo";
 import { site } from "@/lib/site";
@@ -72,6 +74,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </OrcamentoProvider>
         </LojaProvider>
         <JsonLd dados={jsonLdLoja(loja)} />
+        {/* LGPD: GA4 só depois do "Aceitar"; contagem própria de cliques no WhatsApp sem dado pessoal */}
+        <BannerCookies />
+        <RastreioWhatsApp />
       </body>
     </html>
   );

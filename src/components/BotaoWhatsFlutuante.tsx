@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Icone } from "./Icone";
-import { linkSetor } from "@/lib/whatsapp";
+import { dadosClique, linkSetor } from "@/lib/whatsapp";
 import { useWhatsApp } from "./LojaProvider";
 
 /** Botão flutuante que pergunta o setor antes de abrir o WhatsApp (o atendente já recebe o lead filtrado). */
@@ -18,13 +18,13 @@ export function BotaoWhatsFlutuante() {
             <p className="text-xs text-white/70">Respondemos no horário comercial.</p>
           </div>
           <div className="flex flex-col p-2">
-            <a href={linkSetor("drones", whatsapp)} target="_blank" rel="noopener" className="rounded-xl px-4 py-3 text-sm font-semibold hover:bg-areia">
+            <a href={linkSetor("drones", whatsapp)} {...dadosClique({ origem: "botao_flutuante", setor: "drones" })} target="_blank" rel="noopener" className="rounded-xl px-4 py-3 text-sm font-semibold hover:bg-areia">
               🚁 Drones, peças e assistência
             </a>
-            <a href={linkSetor("irrigacao", whatsapp)} target="_blank" rel="noopener" className="rounded-xl px-4 py-3 text-sm font-semibold hover:bg-areia">
+            <a href={linkSetor("irrigacao", whatsapp)} {...dadosClique({ origem: "botao_flutuante", setor: "irrigacao" })} target="_blank" rel="noopener" className="rounded-xl px-4 py-3 text-sm font-semibold hover:bg-areia">
               💧 Irrigação e projetos
             </a>
-            <a href={linkSetor("geral", whatsapp)} target="_blank" rel="noopener" className="rounded-xl px-4 py-3 text-sm font-semibold hover:bg-areia">
+            <a href={linkSetor("geral", whatsapp)} {...dadosClique({ origem: "botao_flutuante", setor: "geral" })} target="_blank" rel="noopener" className="rounded-xl px-4 py-3 text-sm font-semibold hover:bg-areia">
               🌱 Insumos, eucalipto e outros
             </a>
           </div>

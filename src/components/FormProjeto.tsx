@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Icone } from "./Icone";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { registrarClique } from "@/lib/metricas";
 import { useWhatsApp } from "./LojaProvider";
 
 type Interesse = "irrigacao" | "drone" | "ambos";
@@ -43,6 +44,7 @@ export function FormProjeto({ inicial = "irrigacao" }: { inicial?: Interesse }) 
       interesse !== "drone" && v("agua") && `*Fonte de água:* ${v("agua")}`,
       v("obs") && `*Observações:* ${v("obs")}`,
     ].filter(Boolean);
+    registrarClique({ origem: "form_projeto", setor: interesse === "irrigacao" ? "irrigacao" : interesse === "drone" ? "drones" : "geral" });
     window.open(linkWhatsApp(linhas.join("\n"), whatsapp), "_blank", "noopener");
   }
 

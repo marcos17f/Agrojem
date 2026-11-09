@@ -38,7 +38,7 @@ test("cadastro no painel chega ao site e ao WhatsApp", async ({ page, context },
     await page.getByLabel("Resumo (aparece no card)").fill("Produto criado pelo teste automatizado.");
     await page.getByLabel("Descrição completa").fill("Descrição do produto de teste.");
     await page.locator('input[type="file"]').setInputFiles({ name: "foto.png", mimeType: "image/png", buffer: PNG });
-    await expect(page.getByText("CAPA", { exact: true })).toBeVisible();
+    await expect(page.getByText("CAPA", { exact: true })).toBeVisible({ timeout: 20_000 }); // conversão WebP pode demorar em máquina lenta
     await page.getByRole("button", { name: "Criar produto" }).click();
     await expect(page.getByText("Produto criado e publicado no site.")).toBeVisible();
   });
@@ -65,6 +65,14 @@ test("cadastro no painel chega ao site e ao WhatsApp", async ({ page, context },
     const texto = decodeURIComponent(new URL(whats.url()).searchParams.get("text") ?? "");
     expect(whats.url()).toContain("https://wa.me/");
     expect(texto).toContain(`1x ${nome}`);
+  });
+
+  await test.step("limpeza: desativa o produto de teste (não pode sobrar no catálogo)", async () => {
+    await page.goto("/admin/produtos/");
+    await page.getByLabel("Buscar produto").fill(nome);
+    await page.getByRole("listitem").filter({ hasText: nome }).getByRole("button", { name: "Desativar" }).click();
+    await page.getByRole("dialog").getByRole("button", { name: "Desativar" }).click();
+    await expect(page.getByText("Produto desativado.")).toBeVisible();
   });
 });
 
@@ -132,4 +140,37 @@ test("dados da loja e usuários (ADMIN) abrem e salvam", async ({ page }, info) 
 
   await page.goto("/admin/usuarios/");
   await expect(page.getByText(EMAIL)).toBeVisible();
+});
+
+test("banner LGPD guarda a escolha e o clique no WhatsApp entra nas métricas", async ({ page, context }, info) => {
+  test.skip(info.project.name !== "desktop", "um navegador basta");
+  await context.route("https://wa.me/**", (r) => r.fulfill({ body: "ok" }));
+  await context.route("https://www.googletagmanager.com/**", (r) => r.abort()); // GA nunca deve ser pedido sem aceite
+
+  const pedidosGa: string[] = [];
+  page.on("request", (r) => r.url().includes("googletagmanager") && pedidosGa.push(r.url()));
+
+  await page.goto("/");
+  const banner = page.getByRole("region", { name: "Aviso de cookies" });
+  await expect(banner).toBeVisible();
+  await banner.getByRole("button", { name: "Recusar" }).click();
+  await expect(banner).toBeHidden();
+  await page.reload();
+  await expect(page.getByRole("region", { name: "Aviso de cookies" })).toBeHidden();
+  expect(pedidosGa).toHaveLength(0);
+
+  const clique = page.waitForRequest((r) => r.url().includes("/api/v1/eventos/clique-whatsapp") && r.method() === "POST");
+  await page.getByRole("button", { name: "Atendimento pelo WhatsApp" }).click();
+  const [whats] = await Promise.all([page.waitForEvent("popup"), page.getByRole("dialog", { name: "Escolha o setor" }).getByRole("link", { name: /Irrigação e projetos/ }).click()]);
+  await whats.close();
+  expect(JSON.parse((await clique).postData() ?? "{}")).toEqual({ origem: "botao_flutuante", setor: "irrigacao" });
+
+  await page.goto("/admin/login/?volta=/admin/metricas/");
+  await page.getByLabel("E-mail").fill(EMAIL);
+  await page.getByLabel("Senha").fill(SENHA);
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Métricas" })).toBeVisible();
+  await expect(page.getByText("Botão flutuante")).toBeVisible();
+  const [csv] = await Promise.all([page.waitForEvent("download"), page.getByRole("link", { name: "Exportar CSV" }).click()]);
+  expect(csv.suggestedFilename()).toBe("cliques-whatsapp-30-dias.csv");
 });

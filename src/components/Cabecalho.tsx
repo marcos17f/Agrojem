@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Icone } from "./Icone";
 import { Logo } from "./Logo";
 import { useOrcamento } from "./OrcamentoProvider";
-import { linkSetor } from "@/lib/whatsapp";
+import { dadosClique, linkSetor } from "@/lib/whatsapp";
 import { useTemPromocao, useWhatsApp } from "./LojaProvider";
 
 const menu = [
@@ -74,7 +74,7 @@ export function Cabecalho() {
               </span>
             )}
           </Link>
-          <a href={linkSetor("geral", whatsapp)} target="_blank" rel="noopener" className="btn-zap hidden !py-2.5 md:inline-flex">
+          <a href={linkSetor("geral", whatsapp)} {...dadosClique({ origem: "cabecalho", setor: "geral" })} target="_blank" rel="noopener" className="btn-zap hidden !py-2.5 md:inline-flex">
             <Icone nome="zap" className="size-4" /> WhatsApp
           </a>
           <button
@@ -97,7 +97,7 @@ export function Cabecalho() {
               {m.rotulo}
             </Link>
           ))}
-          <a href={linkSetor("geral", whatsapp)} target="_blank" rel="noopener" className="btn-zap mt-3">
+          <a href={linkSetor("geral", whatsapp)} {...dadosClique({ origem: "cabecalho", setor: "geral" })} target="_blank" rel="noopener" className="btn-zap mt-3">
             <Icone nome="zap" className="size-5" /> Falar no WhatsApp
           </a>
         </nav>

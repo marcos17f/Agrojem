@@ -5,6 +5,7 @@ import { useState, type FormEvent } from "react";
 import { Icone } from "./Icone";
 import { useOrcamento } from "./OrcamentoProvider";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { registrarClique } from "@/lib/metricas";
 import { useWhatsApp } from "./LojaProvider";
 
 export function ListaOrcamento() {
@@ -29,6 +30,7 @@ export function ListaOrcamento() {
       `*Cidade:* ${cidade}`,
       ...(obs ? [`*Obs.:* ${obs}`] : []),
     ];
+    registrarClique({ origem: "orcamento", produtos: itens.map((i) => i.slug) });
     window.open(linkWhatsApp(linhas.join("\n"), whatsapp), "_blank", "noopener");
   }
 

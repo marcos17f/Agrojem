@@ -1,4 +1,5 @@
 import { site } from "./site";
+import type { Produto } from "./produtos";
 
 /** Monta o link wa.me com a mensagem já codificada. `numero` vem do painel (padrão: o de site.ts). */
 export function linkWhatsApp(mensagem: string, numero: string = site.whatsapp): string {
@@ -41,4 +42,10 @@ export function dadosClique({ origem, setor, produtos }: CliqueWhatsApp) {
 export function setorDoLink(href: string): Setor | undefined {
   const texto = decodeURIComponent(href.split("?text=")[1] ?? "");
   return (Object.keys(saudacoes) as Setor[]).find((s) => saudacoes[s] === texto);
+}
+
+/** Setor de atendimento de um produto: irrigação (Multigrãos), drones/peças ou geral (insumos, madeira). */
+export function setorDoProduto(p: Pick<Produto, "divisao" | "categoria">): Setor {
+  if (p.divisao === "multigraos") return "irrigacao";
+  return p.categoria === "insumos" || p.categoria === "madeira" ? "geral" : "drones";
 }

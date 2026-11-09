@@ -9,7 +9,7 @@ import { PaginaDrone } from "@/components/PaginaDrone";
 import { buscarProduto, categorias, produtos, produtosDaCategoria } from "@/lib/produtos";
 import { carregarSite } from "@/lib/loja";
 import { jsonLdBreadcrumb, jsonLdProduto, meta } from "@/lib/seo";
-import { linkProduto } from "@/lib/whatsapp";
+import { dadosClique, linkProduto, setorDoProduto } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> }; // Next 15: params é uma Promise
 
@@ -96,7 +96,7 @@ export default async function ProdutoPage({ params }: Props) {
           )}
 
           <div className="flex flex-wrap gap-3 border-t border-mata/10 pt-6">
-            <a href={linkProduto(p.nome, site.whatsapp)} target="_blank" rel="noopener" className="btn-zap !py-4"><Icone nome="zap" className="size-5" /> Consultar preço no WhatsApp</a>
+            <a href={linkProduto(p.nome, site.whatsapp)} {...dadosClique({ origem: "produto", setor: setorDoProduto(p), produtos: [p.slug] })} target="_blank" rel="noopener" className="btn-zap !py-4"><Icone nome="zap" className="size-5" /> Consultar preço no WhatsApp</a>
             <BotaoAdicionar slug={p.slug} nome={p.nome} grande />
           </div>
           <p className="text-xs text-tinta/50">Preços e disponibilidade sob consulta.</p>

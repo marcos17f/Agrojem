@@ -4,6 +4,8 @@ import { expect, test, type Page } from "@playwright/test";
 const paginas = ["/", "/drones/", "/irrigacao/", "/produtos/", "/marcas/", "/contato/", "/orcamento/", "/produtos/dji-agras-t100/", "/produtos/dji-agras-t55/", "/produtos/aspersores-senninger/", "/nao-existe/"];
 
 async function abrir(page: Page, caminho: string) {
+  // banner de cookies (novo) já respondido: o print compara só o conteúdo que existia antes
+  await page.addInitScript(() => localStorage.setItem("agrojem_cookies", "recusado"));
   await page.clock.install({ time: new Date("2026-01-01T12:00:00") }); // congela carrosséis e datas
   await page.clock.pauseAt(new Date("2026-01-01T12:00:01")); // timers parados: carrosséis não giram
   await page.goto(caminho); // sem "networkidle": os vídeos ficam baixando
