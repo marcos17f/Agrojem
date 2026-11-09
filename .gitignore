@@ -6,3 +6,7 @@ next-env.d.ts
 # versões menores geradas no build (scripts/imagens.mjs)
 public/img/_w*
 public/video/_w*
+
+# Playwright
+test-results/
+playwright-report/

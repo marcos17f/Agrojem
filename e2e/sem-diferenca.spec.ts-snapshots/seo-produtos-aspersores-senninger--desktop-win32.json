@@ -1,0 +1,197 @@
+{
+  "title": "Aspersores Senninger em Bom Jesus (PI) | Agrojem & Multigrãos",
+  "metas": [
+    "<meta charset=\"utf-8\">",
+    "<meta name=\"application-name\" content=\"Agrojem &amp; Multigrãos\">",
+    "<meta name=\"description\" content=\"Aspersores de baixa pressão e alto desempenho para lavoura e pivô. Senninger. Orçamento rápido pelo WhatsApp na Agrojem &amp; Multigrãos.\">",
+    "<meta name=\"format-detection\" content=\"telephone=no\">",
+    "<meta name=\"googlebot\" content=\"index, follow, max-image-preview:large\">",
+    "<meta name=\"keywords\" content=\"drone agrícola Bom Jesus PI,DJI Agras T100,DJI Agras T70P,DJI Agras T25P,peças drone DJI Piauí,irrigação Bom Jesus Piauí,aspersor Senninger,projeto de irrigação sul do Piauí,insumos agrícolas Bom Jesus,eucalipto tratado Piauí\">",
+    "<meta name=\"robots\" content=\"index, follow\">",
+    "<meta name=\"theme-color\" content=\"#0b2a19\">",
+    "<meta name=\"twitter:card\" content=\"summary_large_image\">",
+    "<meta name=\"twitter:description\" content=\"Aspersores de baixa pressão e alto desempenho para lavoura e pivô. Senninger. Orçamento rápido pelo WhatsApp na Agrojem &amp; Multigrãos.\">",
+    "<meta name=\"twitter:image\" content=\"https://www.agrojemmultigraos.com.br/img/aspersores-senninger.webp\">",
+    "<meta name=\"twitter:title\" content=\"Aspersores Senninger em Bom Jesus (PI)\">",
+    "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
+    "<meta property=\"og:description\" content=\"Aspersores de baixa pressão e alto desempenho para lavoura e pivô. Senninger. Orçamento rápido pelo WhatsApp na Agrojem &amp; Multigrãos.\">",
+    "<meta property=\"og:image\" content=\"https://www.agrojemmultigraos.com.br/img/aspersores-senninger.webp\">",
+    "<meta property=\"og:image:alt\" content=\"Aspersores Senninger em Bom Jesus (PI)\">",
+    "<meta property=\"og:image:height\" content=\"630\">",
+    "<meta property=\"og:image:width\" content=\"1200\">",
+    "<meta property=\"og:locale\" content=\"pt_BR\">",
+    "<meta property=\"og:site_name\" content=\"Agrojem &amp; Multigrãos\">",
+    "<meta property=\"og:title\" content=\"Aspersores Senninger em Bom Jesus (PI) | Agrojem &amp; Multigrãos\">",
+    "<meta property=\"og:type\" content=\"website\">",
+    "<meta property=\"og:url\" content=\"https://www.agrojemmultigraos.com.br/produtos/aspersores-senninger/\">"
+  ],
+  "links": [
+    "<link rel=\"canonical\" href=\"https://www.agrojemmultigraos.com.br/produtos/aspersores-senninger/\">",
+    "<link rel=\"icon\" href=\"/icon.svg?fcd8a5db654f3019\" type=\"image/svg+xml\" sizes=\"any\">",
+    "<link rel=\"manifest\" href=\"/manifest.webmanifest\">"
+  ],
+  "jsonLd": [
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "name": "Aspersores Senninger",
+      "description": "Somos revenda autorizada Senninger. Aspersores de baixa pressão que distribuem a água de forma uniforme, gastam menos energia e duram mais.",
+      "brand": {
+        "@type": "Brand",
+        "name": "Senninger"
+      },
+      "category": "irrigacao",
+      "image": "https://www.agrojemmultigraos.com.br/img/aspersores-senninger.webp",
+      "url": "https://www.agrojemmultigraos.com.br/produtos/aspersores-senninger/",
+      "seller": {
+        "@id": "https://www.agrojemmultigraos.com.br/#loja"
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Início",
+          "item": "https://www.agrojemmultigraos.com.br/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Produtos",
+          "item": "https://www.agrojemmultigraos.com.br/produtos/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Aspersores Senninger",
+          "item": "https://www.agrojemmultigraos.com.br/produtos/aspersores-senninger/"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": [
+        "Store",
+        "LocalBusiness"
+      ],
+      "@id": "https://www.agrojemmultigraos.com.br/#loja",
+      "name": "Agrojem Gurguéia Vale & Multigrãos Irrigação",
+      "alternateName": [
+        "Agrojem Gurguéia Vale",
+        "Agrojem Drones",
+        "Multigrãos Irrigação"
+      ],
+      "description": "Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos agrícolas e eucalipto tratado em Bom Jesus (PI). Revenda autorizada DJI Agriculture e Senninger.",
+      "url": "https://www.agrojemmultigraos.com.br",
+      "image": "https://www.agrojemmultigraos.com.br/img/loja-agrojem-multigraos-bom-jesus.webp",
+      "logo": "https://www.agrojemmultigraos.com.br/icon.svg",
+      "telephone": "+5586981640402",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Ademar Diógenes, 864 – Edifício Ferrari",
+        "addressLocality": "Bom Jesus",
+        "addressRegion": "PI",
+        "postalCode": "64900-000",
+        "addressCountry": "BR"
+      },
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": -9.0743,
+        "longitude": -44.3587
+      },
+      "areaServed": [
+        {
+          "@type": "Place",
+          "name": "Bom Jesus"
+        },
+        {
+          "@type": "Place",
+          "name": "Currais"
+        },
+        {
+          "@type": "Place",
+          "name": "Santa Filomena"
+        },
+        {
+          "@type": "Place",
+          "name": "Baixa Grande do Ribeiro"
+        },
+        {
+          "@type": "Place",
+          "name": "Uruçuí"
+        },
+        {
+          "@type": "Place",
+          "name": "Cristino Castro"
+        },
+        {
+          "@type": "Place",
+          "name": "Redenção do Gurguéia"
+        },
+        {
+          "@type": "Place",
+          "name": "Sul do Piauí (MATOPIBA)"
+        }
+      ],
+      "sameAs": [
+        "https://www.instagram.com/agrojemgv/",
+        "https://www.instagram.com/multigraosirrigacaopiaui/"
+      ],
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Venda de drones agrícolas DJI Agras"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Peças e assistência técnica de drones"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Treinamento de pilotos de drone"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Projeto e instalação de sistemas de irrigação"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Materiais de irrigação"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Insumos agrícolas"
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Eucalipto tratado"
+          }
+        }
+      ]
+    }
+  ]
+}
