@@ -118,3 +118,18 @@ test("promoção criada no painel aparece no site e some ao desativar", async ({
     }).toPass({ timeout: 30_000 });
   });
 });
+
+test("dados da loja e usuários (ADMIN) abrem e salvam", async ({ page }, info) => {
+  test.skip(info.project.name !== "desktop", "um navegador basta");
+  await page.goto("/admin/login/?volta=/admin/loja/");
+  await page.getByLabel("E-mail").fill(EMAIL);
+  await page.getByLabel("Senha").fill(SENHA);
+  await page.getByRole("button", { name: "Entrar" }).click();
+  await expect(page.getByRole("heading", { name: "Dados da loja" })).toBeVisible();
+  await expect(page.getByLabel("Número (só dígitos, com 55 e DDD)")).toHaveValue(/^55\d{10,11}$/);
+  await page.getByRole("button", { name: "Salvar dados da loja" }).click(); // salvar sem mudar: os dados atuais passam na validação
+  await expect(page.getByText("Dados da loja salvos.")).toBeVisible();
+
+  await page.goto("/admin/usuarios/");
+  await expect(page.getByText(EMAIL)).toBeVisible();
+});
