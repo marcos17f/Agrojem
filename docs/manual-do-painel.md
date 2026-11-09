@@ -9,7 +9,7 @@ Este manual explica, passo a passo, como cuidar do site sozinho: cadastrar produ
 ## 1. Entrar no painel
 
 1. Abra o navegador (no computador ou no celular) e acesse **www.agrojemmultigraos.com.br/admin** (`PENDENTE:` confirmar o domínio final).
-2. Digite seu **e-mail** e sua **senha** e toque em **Entrar**.
+2. Digite seu **e-mail** (ou nome de usuário) e sua **senha** e toque em **Entrar**. O painel abre na tela **Início**.
 3. Se errar a senha 5 vezes seguidas, o painel bloqueia novas tentativas por 15 minutos. É uma proteção contra invasão. Espere e tente de novo.
 
 [PRINT: tela de login]
@@ -22,6 +22,22 @@ Este manual explica, passo a passo, como cuidar do site sozinho: cadastrar produ
 | **Editor** | Produtos, categorias, promoções e métricas |
 
 Para sair, use o botão **Sair** no menu. Depois de 8 horas, o painel pede o login de novo.
+
+---
+
+## 1.1 Tela Início (resumo)
+
+É a primeira tela depois do login e mostra, num relance, como o site está indo:
+
+- **WhatsApp · últimos 7 dias:** quantas vezes alguém tocou num botão de WhatsApp do site. A seta mostra se subiu (▲ verde) ou caiu (▼ vermelho) em relação à semana anterior.
+- **Produtos no site:** quantos estão aparecendo e quantos estão desativados.
+- **Promoções no ar:** fica vermelho quando alguma termina nos próximos 3 dias.
+- **Gráfico de 30 dias** e **Mais pedidos no WhatsApp:** os 5 produtos que mais aparecem nos pedidos.
+- **Precisa de atenção:** produto no site sem foto, promoção vencendo e dados da loja pendentes. Toque no item para ir direto à tela que resolve.
+
+Os cartões são clicáveis. Use os botões **+ Novo produto** e **+ Nova promoção** do topo como atalhos.
+
+[PRINT: tela Início]
 
 ---
 

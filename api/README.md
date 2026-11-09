@@ -29,7 +29,7 @@ BASE_URL=http://localhost:3000 npx playwright test e2e/sem-diferenca.spec.ts   #
 
 ## Endpoints
 
-- Públicos: `GET /v1/produtos`, `/v1/produtos/{slug}`, `/v1/categorias`, `/v1/promocoes/ativas`, `/v1/loja` · `POST /v1/eventos/clique-whatsapp`
+- Públicos: `GET /v1/produtos`, `/v1/produtos/{slug}`, `/v1/categorias`, `/v1/promocoes/ativas`, `/v1/loja`, `/v1/redirecionamentos/produtos` · `POST /v1/eventos/clique-whatsapp`
 - Sessão: `POST /v1/auth/login`, `/v1/auth/logout` · `GET /v1/auth/eu`
 - Painel (`/v1/admin/**`, cookie de sessão): produtos, categorias, promoções, imagens, métricas (+ `.csv`); loja e usuários só ADMIN
 
