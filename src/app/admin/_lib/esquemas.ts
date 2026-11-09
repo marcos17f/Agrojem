@@ -12,7 +12,7 @@ const urlFoto = z.string().regex(/^(\/|https:\/\/).+/, "endereço de foto invál
 export const ICONES = ["drone", "bateria", "helice", "bico", "controle", "aspersor", "cano", "gota", "relogio", "gado", "bomba", "semente", "tora", "folha", "software"] as const;
 
 export const esquemaLogin = z.object({
-  email: z.string().trim().min(1, "informe o e-mail").email("e-mail inválido"),
+  email: z.string().trim().min(1, "informe o e-mail ou usuário").max(160), // aceita usuário simples (ex.: "teste")
   senha: z.string().min(1, "informe a senha"),
 });
 

@@ -38,8 +38,8 @@ function Formulario() {
         <h1 className="titulo text-4xl text-mata">Entrar no painel</h1>
         <p className="mt-1 text-sm text-tinta/60">Produtos, promoções e métricas do site.</p>
       </div>
-      <Campo rotulo="E-mail" erro={erros.email}>
-        <input name="email" type="email" autoComplete="username" className="campo" aria-invalid={!!erros.email} />
+      <Campo rotulo="E-mail ou usuário" erro={erros.email}>
+        <input name="email" type="text" autoCapitalize="none" autoComplete="username" className="campo" aria-invalid={!!erros.email} />
       </Campo>
       <Campo rotulo="Senha" erro={erros.senha}>
         <input name="senha" type="password" autoComplete="current-password" className="campo" aria-invalid={!!erros.senha} />

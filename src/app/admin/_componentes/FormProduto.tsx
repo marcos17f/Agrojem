@@ -171,7 +171,8 @@ export function Bloco({ titulo, children }: { titulo: string; children: React.Re
   return (
     <fieldset className="space-y-4 rounded-3xl bg-white p-5 ring-1 ring-mata/10 sm:p-7">
       <legend className="rotulo float-left mb-2 w-full text-folha">{titulo}</legend>
-      {children}
+      {/* clear-both: sem isso o 1º grid/flex fica espremido ao lado da legenda flutuante */}
+      <div className="clear-both space-y-4">{children}</div>
     </fieldset>
   );
 }
