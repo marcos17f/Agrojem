@@ -29,7 +29,7 @@ public class Revalidacao {
     public void aoAlterar(ConteudoAlterado evento) {
         for (int tentativa = 1; tentativa <= 3; tentativa++) {
             try {
-                http.post().uri("/api/revalidar")
+                http.post().uri("/api/revalidar/") // barra final: o site usa trailingSlash
                         .header("x-revalidate-secret", segredo)
                         .body(Map.of("tags", evento.tags()))
                         .retrieve().toBodilessEntity();

@@ -3,14 +3,14 @@
 import { useMemo, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { CardProduto } from "./CardProduto";
-import { categorias, produtos, type Categoria } from "@/lib/produtos";
-
-const todas = Object.keys(categorias) as Categoria[];
+import type { Categoria, Produto } from "@/lib/produtos";
 
 /** Remove acentos para "aspersao" achar "aspersão". */
 const normalizar = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-export function Catalogo() {
+/** Os dados chegam por props da página (servidor), já vindos da API. Paralelo Angular: @Input() do componente pai. */
+export function Catalogo({ produtos, categorias }: { produtos: Produto[]; categorias: Record<Categoria, { nome: string }> }) {
+  const todas = Object.keys(categorias);
   const params = useSearchParams();
   const router = useRouter();
   const inicial = params.get("categoria");
@@ -24,7 +24,7 @@ export function Catalogo() {
         (cat === "todas" || p.categoria === cat) &&
         (!q || normalizar(`${p.nome} ${p.marca} ${p.resumo}`).includes(q)),
     );
-  }, [cat, busca]);
+  }, [cat, busca, produtos]);
 
   function escolher(c: Categoria | "todas") {
     setCat(c);
@@ -47,7 +47,7 @@ export function Catalogo() {
                 cat === c ? "bg-mata text-white" : "bg-white text-tinta/70 ring-1 ring-mata/10 hover:ring-mata/30"
               }`}
             >
-              {c === "todas" ? "Todos" : categorias[c].nome}
+              {c === "todas" ? "Todos" : categorias[c]?.nome}
             </button>
           ))}
         </div>
@@ -59,7 +59,7 @@ export function Catalogo() {
 
       <p className="text-sm text-tinta/60" aria-live="polite">
         {lista.length} {lista.length === 1 ? "produto encontrado" : "produtos encontrados"}
-        {cat !== "todas" && ` em ${categorias[cat].nome}`}
+        {cat !== "todas" && ` em ${categorias[cat]?.nome}`}
       </p>
 
       {lista.length > 0 ? (

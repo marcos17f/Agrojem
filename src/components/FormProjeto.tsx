@@ -3,6 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Icone } from "./Icone";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { useWhatsApp } from "./LojaProvider";
 
 type Interesse = "irrigacao" | "drone" | "ambos";
 
@@ -19,6 +20,7 @@ const opcoes: { valor: Interesse; rotulo: string; desc: string }[] = [
 export function FormProjeto({ inicial = "irrigacao" }: { inicial?: Interesse }) {
   const [interesse, setInteresse] = useState<Interesse>(inicial);
   const [erro, setErro] = useState("");
+  const whatsapp = useWhatsApp();
 
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -41,7 +43,7 @@ export function FormProjeto({ inicial = "irrigacao" }: { inicial?: Interesse }) 
       interesse !== "drone" && v("agua") && `*Fonte de água:* ${v("agua")}`,
       v("obs") && `*Observações:* ${v("obs")}`,
     ].filter(Boolean);
-    window.open(linkWhatsApp(linhas.join("\n")), "_blank", "noopener");
+    window.open(linkWhatsApp(linhas.join("\n"), whatsapp), "_blank", "noopener");
   }
 
   return (

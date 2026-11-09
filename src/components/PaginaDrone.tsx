@@ -5,6 +5,7 @@ import { VideoAuto } from "./VideoAuto";
 import { VitrineClara } from "./VitrineClara";
 import type { Produto } from "@/lib/produtos";
 import { linkProduto } from "@/lib/whatsapp";
+import { carregarSite } from "@/lib/loja";
 
 const suporte = [
   { i: "controle" as const, t: "Treinamento completo", d: "Montagem, planejamento de voo, calibração e segurança para o seu operador." },
@@ -14,7 +15,8 @@ const suporte = [
 ];
 
 /** Página de produto estilo "vitrine" (fundo escuro, hero de tela cheia, mosaico de destaques) para os drones agrícolas. */
-export function PaginaDrone({ p }: { p: Produto }) {
+export async function PaginaDrone({ p }: { p: Produto }) {
+  const { site } = await carregarSite();
   const fundo = p.heroImagem;
   const links = [["destaques", "Destaques"], ["especificacoes", "Especificações"], ["suporte", "Suporte"]];
 
@@ -36,7 +38,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
           <h1 className="sr-only">{p.nome} – {p.marca}</h1>
           <p className="mx-auto max-w-xl text-lg text-white/90 drop-shadow sm:text-xl">{p.resumo}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href={linkProduto(p.nome)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Pedir orçamento</a>
+            <a href={linkProduto(p.nome, site.whatsapp)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Pedir orçamento</a>
             <a href="#especificacoes" className="btn-claro !px-7 !py-4 text-base">
               Ver especificações <Icone nome="seta" className="size-4" />
             </a>
@@ -52,7 +54,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
             {links.map(([id, rotulo]) => (
               <a key={id} href={`#${id}`} className="hidden rounded-full px-3 py-1.5 whitespace-nowrap hover:bg-white/10 hover:text-white sm:block">{rotulo}</a>
             ))}
-            <a href={linkProduto(p.nome)} target="_blank" rel="noopener" className="ml-2 rounded-full bg-broto px-4 py-1.5 font-bold whitespace-nowrap text-mata hover:bg-broto-2">Fale conosco</a>
+            <a href={linkProduto(p.nome, site.whatsapp)} target="_blank" rel="noopener" className="ml-2 rounded-full bg-broto px-4 py-1.5 font-bold whitespace-nowrap text-mata hover:bg-broto-2">Fale conosco</a>
           </div>
         </div>
       </nav>
@@ -137,7 +139,7 @@ export function PaginaDrone({ p }: { p: Produto }) {
           <h2 className="titulo text-5xl sm:text-6xl">Leve o {p.nome} para a sua fazenda</h2>
           <p className="text-white/70">Preço e disponibilidade sob consulta. Respondemos rápido no WhatsApp.</p>
           <div className="flex flex-wrap justify-center gap-3">
-            <a href={linkProduto(p.nome)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Consultar preço no WhatsApp</a>
+            <a href={linkProduto(p.nome, site.whatsapp)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Consultar preço no WhatsApp</a>
             <BotaoAdicionar slug={p.slug} nome={p.nome} grande />
           </div>
         </div>

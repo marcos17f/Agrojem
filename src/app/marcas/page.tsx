@@ -11,11 +11,11 @@ export const metadata = meta({
 
 // Marcas saem do próprio catálogo: produto novo com marca nova aparece aqui sozinho.
 const ignorar = new Set(["Diversas", "Projeto Multigrãos"]);
-const marcas = Object.entries(
-  Object.groupBy(produtos.filter((p) => !ignorar.has(p.marca)), (p) => p.marca),
-).sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
 
-export default function MarcasPage() {
+export default async function MarcasPage() {
+  const marcas = Object.entries(
+    Object.groupBy((await produtos()).filter((p) => !ignorar.has(p.marca)), (p) => p.marca),
+  ).sort(([a], [b]) => a.localeCompare(b, "pt-BR"));
   return (
     <>
       <HeroInterno rotulo="Marcas" titulo={<>Marcas que <span className="text-broto">confiamos</span></>} texto="Trabalhamos com fabricantes reconhecidos em drones, irrigação, insumos e madeira tratada." />

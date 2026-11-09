@@ -5,10 +5,12 @@ import { useState, type FormEvent } from "react";
 import { Icone } from "./Icone";
 import { useOrcamento } from "./OrcamentoProvider";
 import { linkWhatsApp } from "@/lib/whatsapp";
+import { useWhatsApp } from "./LojaProvider";
 
 export function ListaOrcamento() {
   const { itens, alterarQtd, remover, limpar, total } = useOrcamento();
   const [erro, setErro] = useState("");
+  const whatsapp = useWhatsApp();
 
   function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -27,7 +29,7 @@ export function ListaOrcamento() {
       `*Cidade:* ${cidade}`,
       ...(obs ? [`*Obs.:* ${obs}`] : []),
     ];
-    window.open(linkWhatsApp(linhas.join("\n")), "_blank", "noopener");
+    window.open(linkWhatsApp(linhas.join("\n"), whatsapp), "_blank", "noopener");
   }
 
   if (itens.length === 0) {

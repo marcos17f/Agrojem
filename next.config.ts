@@ -1,11 +1,28 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Gera um site 100% estático (pasta /out): hospeda em qualquer lugar (Vercel, Netlify, Hostinger)
-  output: "export",
+  // Servidor Node (Vercel ou similar): páginas estáticas com ISR, revalidadas pela API quando o painel altera algo.
   trailingSlash: true,
-  // site estático não tem servidor de imagens: as versões 640/1080/1920 saem de scripts/imagens.mjs
+  // as versões 640/1080/1920 saem de scripts/imagens.mjs (fotos do site) e da API (fotos enviadas pelo painel)
   images: { loader: "custom", loaderFile: "./src/lib/imagem-loader.ts", deviceSizes: [640, 1080, 1920], imageSizes: [320] },
+  // em desenvolvimento as fotos enviadas ficam na API (armazenamento local); em produção vêm direto do R2
+  async rewrites() {
+    return [{ source: "/imagens/:caminho*", destination: `${process.env.API_URL ?? "http://localhost:8080"}/imagens/:caminho*` }];
+  },
+  async headers() {
+    return [
+      {
+        source: "/:caminho*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+          { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains" },
+        ],
+      },
+    ];
+  },
 };
 
 export default nextConfig;

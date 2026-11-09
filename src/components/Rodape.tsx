@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { Icone } from "./Icone";
 import { Logo } from "./Logo";
-import { enderecoCompleto, mapaLinkUrl, site } from "@/lib/site";
+import { carregarSite } from "@/lib/loja";
 import { linkSetor } from "@/lib/whatsapp";
 
-export function Rodape() {
+export async function Rodape() {
+  const { site, enderecoCompleto, mapaLinkUrl } = await carregarSite();
   return (
     <footer className="bg-mata text-white/80">
       <div className="container-site grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-4">
@@ -46,10 +47,10 @@ export function Rodape() {
         <div>
           <h2 className="rotulo mb-4 text-broto">Fale com a gente</h2>
           <div className="flex flex-col gap-3 text-sm">
-            <a href={linkSetor("drones")} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-white">
+            <a href={linkSetor("drones", site.whatsapp)} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-white">
               <Icone nome="zap" className="size-4 text-zap" /> Setor de drones
             </a>
-            <a href={linkSetor("irrigacao")} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-white">
+            <a href={linkSetor("irrigacao", site.whatsapp)} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-white">
               <Icone nome="zap" className="size-4 text-zap" /> Setor de irrigação
             </a>
             <a href={site.instagram.agrojem} target="_blank" rel="noopener" className="flex items-center gap-2 hover:text-white">

@@ -9,6 +9,7 @@ import { HeroInterno, TituloSecao } from "@/components/Secao";
 import { produtosDaCategoria } from "@/lib/produtos";
 import { jsonLdBreadcrumb, meta } from "@/lib/seo";
 import { linkSetor } from "@/lib/whatsapp";
+import { carregarSite } from "@/lib/loja";
 
 export const metadata = meta({
   titulo: "Drones agrícolas DJI Agras em Bom Jesus (PI)",
@@ -45,17 +46,18 @@ const perguntas = [
   { p: "Tem peça de reposição aqui na região?", r: "Sim, trabalhamos com peças e acessórios da linha Agras na loja de Bom Jesus." },
 ];
 
-export default function DronesPage() {
-  const drones = produtosDaCategoria("drones");
-  const pecas = produtosDaCategoria("pecas-drone");
-  const extras = [...produtosDaCategoria("drones-profissionais"), ...produtosDaCategoria("geradores"), ...produtosDaCategoria("softwares")];
+export default async function DronesPage() {
+  const { site } = await carregarSite();
+  const drones = await produtosDaCategoria("drones");
+  const pecas = await produtosDaCategoria("pecas-drone");
+  const extras = [...(await produtosDaCategoria("drones-profissionais")), ...(await produtosDaCategoria("geradores")), ...(await produtosDaCategoria("softwares"))];
   const linhas = ["Tanque de pulverização", "Tanque de espalhamento", "Içamento de carga", "Vazão de pulverização"];
 
   return (
     <>
       <HeroInterno rotulo="Agrojem Drones · Revenda DJI Agriculture" titulo={<>O futuro da sua lavoura <span className="text-broto">já começou</span></>} texto="Com um drone agrícola você reduz desperdício, otimiza aplicações e toma decisões mais inteligentes no campo. Do treinamento ao pós-venda, a Agrojem está do seu lado.">
         <div className="flex flex-wrap gap-3 pt-2">
-          <a href={linkSetor("drones")} target="_blank" rel="noopener" className="btn-zap"><Icone nome="zap" className="size-4" /> Quero uma demonstração</a>
+          <a href={linkSetor("drones", site.whatsapp)} target="_blank" rel="noopener" className="btn-zap"><Icone nome="zap" className="size-4" /> Quero uma demonstração</a>
           <a href="#comparar" className="btn-claro">Comparar modelos</a>
         </div>
       </HeroInterno>

@@ -1,10 +1,14 @@
 /**
- * Catálogo do protótipo. Na versão final isto sai de um painel/CMS ou de uma API
- * (ex.: Spring Boot + PostgreSQL), mas o formato do tipo continua o mesmo.
+ * Catálogo: vem da API (Spring Boot + PostgreSQL, editado no painel /admin), no mesmo formato de sempre.
+ * Os dados abaixo ficam como reserva (build sem API) e foram a origem do seed do banco.
  * Sem preço de propósito: produto agro de ticket alto fecha no WhatsApp.
  */
+import { buscarApi } from "./api";
+import { promocoesAtivas } from "./promocoes";
 
-export type Categoria = "drones" | "drones-profissionais" | "pecas-drone" | "geradores" | "softwares" | "irrigacao" | "insumos" | "madeira";
+
+/** Slug da categoria. Era uma lista fixa; agora as categorias são cadastradas no painel. */
+export type Categoria = string;
 export type Divisao = "agrojem" | "multigraos";
 export type Icone = "drone" | "bateria" | "helice" | "bico" | "controle" | "aspersor" | "cano" | "gota" | "relogio" | "gado" | "bomba" | "semente" | "tora" | "folha" | "software";
 
@@ -43,9 +47,16 @@ export interface Produto {
   vitrine?: Vitrine;
   icone: Icone;
   selo?: string;
+  /** Painel: até 6 fotos (a 1ª é a "imagem") e SEO opcional. */
+  fotos?: { url: string; alt: string }[];
+  metaTitulo?: string;
+  metaDescricao?: string;
+  /** Calculados ao carregar: nome da categoria e título da promoção ativa (selo no card). */
+  categoriaNome?: string;
+  promocao?: string;
 }
 
-export const categorias: Record<Categoria, { nome: string; descricao: string }> = {
+const categoriasReserva: Record<Categoria, { nome: string; descricao: string }> = {
   drones: { nome: "Drones agrícolas", descricao: "Linha DJI Agras para pulverização, espalhamento e transporte." },
   "drones-profissionais": { nome: "Drones profissionais", descricao: "Mapeamento, monitoramento de lavoura e inspeção." },
   "pecas-drone": { nome: "Peças e acessórios de drone", descricao: "Baterias, carregadores, hélices, bicos e reposição." },
@@ -56,7 +67,7 @@ export const categorias: Record<Categoria, { nome: string; descricao: string }> 
   madeira: { nome: "Eucalipto tratado", descricao: "Toras tratadas para cerca, curral e estrutura." },
 };
 
-export const produtos: Produto[] = [
+const produtosReserva: Produto[] = [
   // ───────────── DRONES (Agrojem Drones · revenda DJI Agriculture) ─────────────
   {
     slug: "dji-agras-t100",
@@ -551,10 +562,26 @@ export const produtos: Produto[] = [
   },
 ];
 
-export function buscarProduto(slug: string): Produto | undefined {
-  return produtos.find((p) => p.slug === slug);
+/** Categorias na ordem definida no painel. */
+export async function categorias(): Promise<Record<Categoria, { nome: string; descricao: string }>> {
+  const lista = await buscarApi<{ slug: string; nome: string; descricao: string }[] | null>("/v1/categorias", "produtos", null);
+  return lista ? Object.fromEntries(lista.map((c) => [c.slug, { nome: c.nome, descricao: c.descricao }])) : categoriasReserva;
 }
 
-export function produtosDaCategoria(categoria: Categoria): Produto[] {
-  return produtos.filter((p) => p.categoria === categoria);
+/** Produtos ativos, já com o nome da categoria e a promoção ativa resolvidos (o card não precisa buscar nada). */
+export async function produtos(): Promise<Produto[]> {
+  const [lista, cats, promos] = await Promise.all([buscarApi("/v1/produtos", "produtos", produtosReserva), categorias(), promocoesAtivas()]);
+  return lista.map((p) => ({
+    ...p,
+    categoriaNome: cats[p.categoria]?.nome ?? p.categoria,
+    promocao: promos.find((promo) => promo.produtos.includes(p.slug))?.titulo,
+  }));
+}
+
+export async function buscarProduto(slug: string): Promise<Produto | undefined> {
+  return (await produtos()).find((p) => p.slug === slug);
+}
+
+export async function produtosDaCategoria(categoria: Categoria): Promise<Produto[]> {
+  return (await produtos()).filter((p) => p.categoria === categoria);
 }

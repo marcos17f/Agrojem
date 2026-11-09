@@ -8,6 +8,7 @@ import { HeroInterno, TituloSecao } from "@/components/Secao";
 import { produtosDaCategoria } from "@/lib/produtos";
 import { jsonLdBreadcrumb, meta } from "@/lib/seo";
 import { linkSetor } from "@/lib/whatsapp";
+import { carregarSite } from "@/lib/loja";
 
 export const metadata = meta({
   titulo: "Irrigação e projetos de irrigação em Bom Jesus (PI)",
@@ -33,14 +34,15 @@ const perguntas = [
   { p: "Atendem pequenas propriedades?", r: "Sim. Do gramado de casa à lavoura de grãos, cada projeto é feito sob medida para a necessidade do cliente." },
 ];
 
-export default function IrrigacaoPage() {
-  const itens = produtosDaCategoria("irrigacao");
+export default async function IrrigacaoPage() {
+  const { site } = await carregarSite();
+  const itens = await produtosDaCategoria("irrigacao");
   return (
     <>
       <HeroInterno rotulo="Multigrãos Irrigação" titulo={<>Sua lavoura não precisa de mais água. <span className="text-sky-300">Precisa de mais eficiência.</span></>} texto="Sistemas de irrigação para lavouras, distribuição de água para gado, projetos, instalação e assistência técnica no sul do Piauí.">
         <div className="flex flex-wrap gap-3 pt-2">
           <a href="#projeto" className="btn-broto">Solicitar meu projeto <Icone nome="seta" className="size-4" /></a>
-          <a href={linkSetor("irrigacao")} target="_blank" rel="noopener" className="btn-claro"><Icone nome="zap" className="size-4" /> Falar no WhatsApp</a>
+          <a href={linkSetor("irrigacao", site.whatsapp)} target="_blank" rel="noopener" className="btn-claro"><Icone nome="zap" className="size-4" /> Falar no WhatsApp</a>
         </div>
       </HeroInterno>
 

@@ -10,3 +10,7 @@ public/video/_w*
 # Playwright
 test-results/
 playwright-report/
+
+# variáveis de ambiente (segredos)
+.env
+.env*.local

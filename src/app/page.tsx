@@ -10,7 +10,7 @@ import { FormProjeto } from "@/components/FormProjeto";
 import { Icone } from "@/components/Icone";
 import { TituloSecao } from "@/components/Secao";
 import { produtosDaCategoria } from "@/lib/produtos";
-import { enderecoCompleto, mapaLinkUrl, site } from "@/lib/site";
+import { carregarSite } from "@/lib/loja";
 import { linkSetor } from "@/lib/whatsapp";
 
 const marcas = ["DJI Agriculture", "Senninger", "Rain Bird", "Tigre", "Sakata", "União Madeiras"];
@@ -38,9 +38,10 @@ const perguntas = [
   { p: "Como peço um orçamento?", r: "Adicione os produtos ao orçamento aqui no site e envie a lista pelo WhatsApp, ou preencha o formulário de projeto. Nossa equipe responde com valores e condições." },
 ];
 
-export default function Home() {
-  const drones = produtosDaCategoria("drones");
-  const irrigacao = produtosDaCategoria("irrigacao").map(({ slug, nome, resumo, imagem }) => ({ slug, nome, resumo, imagem }));
+export default async function Home() {
+  const { site, enderecoCompleto, mapaLinkUrl } = await carregarSite();
+  const drones = await produtosDaCategoria("drones");
+  const irrigacao = (await produtosDaCategoria("irrigacao")).map(({ slug, nome, resumo, imagem }) => ({ slug, nome, resumo, imagem }));
 
   return (
     <>
@@ -51,28 +52,28 @@ export default function Home() {
             nome: "DJI Agras T55",
             midia: { tipo: "imagem", src: "/img/hero-agras-t55.webp", alt: "Drone agrícola DJI Agras T55" },
             conteudo: (
-              <SlideDrone rotulo="Lançamento DJI Agriculture" titulo="DJI Agras T55" texto="A nova geração Agras chegou à Agrojem: pulverização e espalhamento, com treinamento e pós-venda aqui em Bom Jesus." href="/produtos/dji-agras-t55/" />
+              <SlideDrone whatsapp={site.whatsapp} rotulo="Lançamento DJI Agriculture" titulo="DJI Agras T55" texto="A nova geração Agras chegou à Agrojem: pulverização e espalhamento, com treinamento e pós-venda aqui em Bom Jesus." href="/produtos/dji-agras-t55/" />
             ),
           },
           {
             nome: "DJI Agras T100",
             midia: { tipo: "imagem", src: "/img/hero-agras-t100.webp", alt: "Drone agrícola DJI Agras T100" },
             conteudo: (
-              <SlideDrone rotulo="Topo de linha" titulo="DJI Agras T100" texto="O maior Agras da DJI: pulveriza, espalha e transporta carga para quem precisa cobrir muitos hectares por dia." href="/produtos/dji-agras-t100/" />
+              <SlideDrone whatsapp={site.whatsapp} rotulo="Topo de linha" titulo="DJI Agras T100" texto="O maior Agras da DJI: pulveriza, espalha e transporta carga para quem precisa cobrir muitos hectares por dia." href="/produtos/dji-agras-t100/" />
             ),
           },
           {
             nome: "DJI Agras T70P",
             midia: { tipo: "imagem", src: "/img/hero-agras-t70p.webp", alt: "Drone agrícola DJI Agras T70P" },
             conteudo: (
-              <SlideDrone rotulo="Custo-benefício" titulo="DJI Agras T70P" texto="Capacidade de gente grande num corpo mais prático: o equilíbrio certo para médias e grandes propriedades." href="/produtos/dji-agras-t70p/" />
+              <SlideDrone whatsapp={site.whatsapp} rotulo="Custo-benefício" titulo="DJI Agras T70P" texto="Capacidade de gente grande num corpo mais prático: o equilíbrio certo para médias e grandes propriedades." href="/produtos/dji-agras-t70p/" />
             ),
           },
           {
             nome: "DJI Agras T25",
             midia: { tipo: "imagem", src: "/img/hero-agras-t25.webp", alt: "Drone agrícola DJI Agras T25" },
             conteudo: (
-              <SlideDrone rotulo="Linha compacta" titulo="DJI Agras T25" texto="Dobrável e leve: uma pessoa monta, transporta e opera. Ideal para áreas menores e talhões recortados." href="/produtos/dji-agras-t25p/" />
+              <SlideDrone whatsapp={site.whatsapp} rotulo="Linha compacta" titulo="DJI Agras T25" texto="Dobrável e leve: uma pessoa monta, transporta e opera. Ideal para áreas menores e talhões recortados." href="/produtos/dji-agras-t25p/" />
             ),
           },
           {
@@ -92,7 +93,7 @@ export default function Home() {
           Duas marcas, uma loja só.
         </p>
         <div className="animate-subir flex flex-wrap gap-3 [animation-delay:240ms]">
-          <a href={linkSetor("geral")} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base">
+          <a href={linkSetor("geral", site.whatsapp)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base">
             <Icone nome="zap" className="size-5" /> Falar com especialista
           </a>
           <Link href="/produtos/" className="btn-claro !px-7 !py-4 text-base">
@@ -237,7 +238,7 @@ export default function Home() {
             </ul>
             <div className="flex flex-wrap gap-3">
               <a href={mapaLinkUrl} target="_blank" rel="noopener" className="btn-escuro">Como chegar</a>
-              <a href={linkSetor("geral")} target="_blank" rel="noopener" className="btn-zap"><Icone nome="zap" className="size-4" /> WhatsApp</a>
+              <a href={linkSetor("geral", site.whatsapp)} target="_blank" rel="noopener" className="btn-zap"><Icone nome="zap" className="size-4" /> WhatsApp</a>
             </div>
           </div>
         </div>
@@ -269,7 +270,7 @@ export default function Home() {
   );
 }
 
-function SlideDrone({ rotulo, titulo, texto, href, claro = false }: { rotulo: string; titulo: string; texto: string; href: string; claro?: boolean }) {
+function SlideDrone({ rotulo, titulo, texto, href, whatsapp, claro = false }: { rotulo: string; titulo: string; texto: string; href: string; whatsapp: string; claro?: boolean }) {
   return (
     <div className="max-w-xl space-y-6">
       <p className={`rotulo ${claro ? "text-folha" : "text-broto"}`}><span className="h-px w-8 bg-current" /> {rotulo}</p>
@@ -277,7 +278,7 @@ function SlideDrone({ rotulo, titulo, texto, href, claro = false }: { rotulo: st
       <p className={`text-lg ${claro ? "text-tinta/75" : "text-white/80"}`}>{texto}</p>
       <div className="flex flex-wrap gap-3">
         <Link href={href} className={`${claro ? "btn-escuro" : "btn-claro"} !px-7 !py-4 text-base`}>Saiba mais <Icone nome="seta" className="size-4" /></Link>
-        <a href={linkSetor("drones")} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Pedir orçamento</a>
+        <a href={linkSetor("drones", whatsapp)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Pedir orçamento</a>
       </div>
     </div>
   );

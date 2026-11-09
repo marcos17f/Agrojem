@@ -7,9 +7,11 @@ import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
 import { BotaoWhatsFlutuante } from "@/components/BotaoWhatsFlutuante";
 import { OrcamentoProvider } from "@/components/OrcamentoProvider";
+import { LojaProvider } from "@/components/LojaProvider";
 import { JsonLd } from "@/components/JsonLd";
 import { jsonLdLoja } from "@/lib/seo";
 import { site } from "@/lib/site";
+import { carregarSite } from "@/lib/loja";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -52,20 +54,23 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const { site: loja } = await carregarSite();
   return (
     <html lang="pt-BR">
       <body>
         <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
           Pular para o conteúdo
         </a>
+        <LojaProvider whatsapp={loja.whatsapp}>
         <OrcamentoProvider>
           <Cabecalho />
           <main id="conteudo">{children}</main>
           <Rodape />
           <BotaoWhatsFlutuante />
         </OrcamentoProvider>
-        <JsonLd dados={jsonLdLoja()} />
+        </LojaProvider>
+        <JsonLd dados={jsonLdLoja(loja)} />
       </body>
     </html>
   );

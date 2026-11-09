@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { Catalogo } from "@/components/Catalogo";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterno } from "@/components/Secao";
-import { produtos } from "@/lib/produtos";
+import { categorias, produtos as carregarProdutos } from "@/lib/produtos";
 import { jsonLdBreadcrumb, meta } from "@/lib/seo";
 import { site } from "@/lib/site";
 
@@ -12,14 +12,15 @@ export const metadata = meta({
   caminho: "/produtos/",
 });
 
-export default function ProdutosPage() {
+export default async function ProdutosPage() {
+  const [produtos, cats] = await Promise.all([carregarProdutos(), categorias()]);
   return (
     <>
       <HeroInterno rotulo="Catálogo" titulo={<>Monte seu <span className="text-broto">orçamento</span></>} texto="Escolha os produtos, ajuste as quantidades e envie a lista completa pelo WhatsApp. A equipe responde com preço, prazo e condições." />
       <section className="container-site py-16">
         {/* Suspense é obrigatório no export estático quando o client component lê a query string */}
         <Suspense fallback={<p className="text-tinta/60">Carregando catálogo…</p>}>
-          <Catalogo />
+          <Catalogo produtos={produtos} categorias={cats} />
         </Suspense>
       </section>
       <JsonLd

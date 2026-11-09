@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { site } from "./site";
 import type { Produto } from "./produtos";
+import type { Site } from "./loja";
 
 /** Helper para metadata de cada página: título, descrição, canonical e Open Graph num lugar só. */
 export function meta({ titulo, descricao, caminho, imagem = "/og.jpg" }: { titulo: string; descricao: string; caminho: string; imagem?: string }): Metadata {
@@ -22,7 +23,8 @@ export function meta({ titulo, descricao, caminho, imagem = "/og.jpg" }: { titul
 }
 
 /** Schema.org da loja física — é o que alimenta o Google Maps / painel da empresa e buscas "perto de mim". */
-export function jsonLdLoja() {
+export function jsonLdLoja(loja: Site = site) {
+  const site = loja; // dados atuais do painel (mesmo formato do site.ts)
   return {
     "@context": "https://schema.org",
     "@type": ["Store", "LocalBusiness"],
@@ -66,7 +68,7 @@ export function jsonLdProduto(p: Produto) {
     description: p.descricao,
     brand: { "@type": "Brand", name: p.marca },
     category: p.categoria,
-    image: p.imagem ? `${site.url}${p.imagem}` : `${site.url}/og.jpg`,
+    image: p.imagem ? absoluta(p.imagem) : `${site.url}/og.jpg`,
     url: `${site.url}/produtos/${p.slug}/`,
     seller: { "@id": `${site.url}/#loja` },
   };
@@ -86,4 +88,9 @@ export function jsonLdBreadcrumb(itens: { nome: string; caminho: string }[]) {
     "@type": "BreadcrumbList",
     itemListElement: itens.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.nome, item: `${site.url}${it.caminho}` })),
   };
+}
+
+/** Foto do site ("/img/x.webp") vira URL completa; foto enviada pelo painel (R2) já é completa. */
+function absoluta(url: string) {
+  return url.startsWith("http") ? url : `${site.url}${url}`;
 }

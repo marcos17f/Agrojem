@@ -31,7 +31,7 @@ for (const caminho of ["/", "/produtos/", "/produtos/dji-agras-t100/", "/produto
     const seo = await page.evaluate(() => ({
       title: document.title,
       metas: [...document.head.querySelectorAll("meta")].map((m) => m.outerHTML).sort(),
-      links: [...document.head.querySelectorAll("link[rel=canonical],link[rel=icon],link[rel=manifest]")].map((l) => l.outerHTML).sort(),
+      links: [...document.head.querySelectorAll("link[rel=canonical],link[rel=icon],link[rel=manifest]")].map((l) => l.outerHTML.replace(/\?[0-9a-f]{16}"/, '"')).sort(), // sem o hash de cache do build
       jsonLd: [...document.querySelectorAll('script[type="application/ld+json"]')].map((s) => JSON.parse(s.textContent ?? "null")),
     }));
     expect(JSON.stringify(seo, null, 2)).toMatchSnapshot(`seo${caminho.replaceAll("/", "_")}.json`);

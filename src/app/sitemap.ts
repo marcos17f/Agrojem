@@ -4,7 +4,7 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const agora = new Date();
   const fixas = [
     { url: "/", prioridade: 1 },
@@ -16,6 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...fixas.map((f) => ({ url: `${site.url}${f.url}`, lastModified: agora, changeFrequency: "weekly" as const, priority: f.prioridade })),
-    ...produtos.map((p) => ({ url: `${site.url}/produtos/${p.slug}/`, lastModified: agora, changeFrequency: "monthly" as const, priority: 0.6 })),
+    ...(await produtos()).map((p) => ({ url: `${site.url}/produtos/${p.slug}/`, lastModified: agora, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];
 }

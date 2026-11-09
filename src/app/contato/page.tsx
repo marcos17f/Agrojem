@@ -3,20 +3,24 @@ import { Icone } from "@/components/Icone";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterno } from "@/components/Secao";
 import { jsonLdBreadcrumb, meta } from "@/lib/seo";
-import { enderecoCompleto, mapaEmbedUrl, mapaLinkUrl, site } from "@/lib/site";
+import { carregarSite } from "@/lib/loja";
 import { linkSetor } from "@/lib/whatsapp";
 
-export const metadata = meta({
+export async function generateMetadata() {
+  const { site, enderecoCompleto } = await carregarSite();
+  return meta({
   titulo: "Contato e localização em Bom Jesus (PI)",
   descricao: `Visite a Agrojem & Multigrãos: ${enderecoCompleto}. Atendimento pelo WhatsApp ${site.telefoneExibicao}.`,
   caminho: "/contato/",
-});
+  });
+}
 
-export default function ContatoPage() {
+export default async function ContatoPage() {
+  const { site, enderecoCompleto, mapaEmbedUrl, mapaLinkUrl } = await carregarSite();
   const canais = [
-    { t: "Drones e peças", d: "Agrojem Drones", href: linkSetor("drones") },
-    { t: "Irrigação e projetos", d: "Multigrãos Irrigação", href: linkSetor("irrigacao") },
-    { t: "Insumos e eucalipto", d: "Agrojem Gurguéia Vale", href: linkSetor("geral") },
+    { t: "Drones e peças", d: "Agrojem Drones", href: linkSetor("drones", site.whatsapp) },
+    { t: "Irrigação e projetos", d: "Multigrãos Irrigação", href: linkSetor("irrigacao", site.whatsapp) },
+    { t: "Insumos e eucalipto", d: "Agrojem Gurguéia Vale", href: linkSetor("geral", site.whatsapp) },
   ];
   return (
     <>

@@ -7,34 +7,39 @@ import { Icone } from "@/components/Icone";
 import { JsonLd } from "@/components/JsonLd";
 import { PaginaDrone } from "@/components/PaginaDrone";
 import { buscarProduto, categorias, produtos, produtosDaCategoria } from "@/lib/produtos";
+import { carregarSite } from "@/lib/loja";
 import { jsonLdBreadcrumb, jsonLdProduto, meta } from "@/lib/seo";
 import { linkProduto } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> }; // Next 15: params é uma Promise
 
-/** Gera uma página HTML estática por produto no build (paralelo: rota pré-renderizada no Angular SSG). */
-export function generateStaticParams() {
-  return produtos.map((p) => ({ slug: p.slug }));
+/**
+ * Gera uma página HTML estática por produto no build (paralelo: rota pré-renderizada no Angular SSG).
+ * Produto novo cadastrado no painel é gerado no primeiro acesso (dynamicParams) e fica em cache até a próxima revalidação.
+ */
+export async function generateStaticParams() {
+  return (await produtos()).map((p) => ({ slug: p.slug }));
 }
-export const dynamicParams = false;
+export const dynamicParams = true;
 
 export async function generateMetadata({ params }: Props) {
-  const p = buscarProduto((await params).slug);
+  const p = await buscarProduto((await params).slug);
   if (!p) return {};
   return meta({
-    titulo: `${p.nome} em Bom Jesus (PI)`,
-    descricao: `${p.resumo} ${p.marca}. Orçamento rápido pelo WhatsApp na Agrojem & Multigrãos.`,
+    titulo: p.metaTitulo ?? `${p.nome} em Bom Jesus (PI)`,
+    descricao: p.metaDescricao ?? `${p.resumo} ${p.marca}. Orçamento rápido pelo WhatsApp na Agrojem & Multigrãos.`,
     caminho: `/produtos/${p.slug}/`,
     imagem: p.imagem,
   });
 }
 
 export default async function ProdutoPage({ params }: Props) {
-  const p = buscarProduto((await params).slug);
+  const p = await buscarProduto((await params).slug);
   if (!p) notFound();
+  const [{ site }, cats] = await Promise.all([carregarSite(), categorias()]);
 
   const azul = p.divisao === "multigraos";
-  const relacionados = produtosDaCategoria(p.categoria).filter((r) => r.slug !== p.slug).slice(0, 4);
+  const relacionados = (await produtosDaCategoria(p.categoria)).filter((r) => r.slug !== p.slug).slice(0, 4);
 
   return (
     <>
@@ -44,7 +49,7 @@ export default async function ProdutoPage({ params }: Props) {
           <ol className="flex flex-wrap items-center gap-2">
             <li><Link href="/" className="hover:text-white">Início</Link></li>
             <li aria-hidden="true">/</li>
-            <li><Link href={`/produtos/?categoria=${p.categoria}`} className="hover:text-white">{categorias[p.categoria].nome}</Link></li>
+            <li><Link href={`/produtos/?categoria=${p.categoria}`} className="hover:text-white">{cats[p.categoria]?.nome}</Link></li>
             <li aria-hidden="true">/</li>
             <li aria-current="page" className="text-white">{p.nome}</li>
           </ol>
@@ -67,7 +72,7 @@ export default async function ProdutoPage({ params }: Props) {
         </div>
 
         <div className="space-y-6">
-          <p className={`rotulo ${azul ? "text-anil" : "text-folha"}`}>{categorias[p.categoria].nome} · {p.marca}</p>
+          <p className={`rotulo ${azul ? "text-anil" : "text-folha"}`}>{cats[p.categoria]?.nome} · {p.marca}</p>
           <h1 className="titulo text-5xl text-mata sm:text-6xl">{p.nome}</h1>
           <p className="text-lg text-tinta/75">{p.descricao}</p>
 
@@ -91,7 +96,7 @@ export default async function ProdutoPage({ params }: Props) {
           )}
 
           <div className="flex flex-wrap gap-3 border-t border-mata/10 pt-6">
-            <a href={linkProduto(p.nome)} target="_blank" rel="noopener" className="btn-zap !py-4"><Icone nome="zap" className="size-5" /> Consultar preço no WhatsApp</a>
+            <a href={linkProduto(p.nome, site.whatsapp)} target="_blank" rel="noopener" className="btn-zap !py-4"><Icone nome="zap" className="size-5" /> Consultar preço no WhatsApp</a>
             <BotaoAdicionar slug={p.slug} nome={p.nome} grande />
           </div>
           <p className="text-xs text-tinta/50">Preços e disponibilidade sob consulta.</p>

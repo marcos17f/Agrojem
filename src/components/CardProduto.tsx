@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { BotaoAdicionar } from "./BotaoAdicionar";
 import { Icone } from "./Icone";
-import { categorias, type Produto } from "@/lib/produtos";
+import type { Produto } from "@/lib/produtos";
 
 export function CardProduto({ produto: p }: { produto: Produto }) {
   const azul = p.divisao === "multigraos";
@@ -24,10 +24,13 @@ export function CardProduto({ produto: p }: { produto: Produto }) {
         {p.selo && (
           <span className="absolute top-3 left-3 rounded-full bg-broto px-3 py-1 text-[11px] font-extrabold tracking-wide text-mata uppercase">{p.selo}</span>
         )}
+        {p.promocao && (
+          <span className="absolute top-3 right-3 rounded-full bg-zap px-3 py-1 text-[11px] font-extrabold tracking-wide text-white uppercase" title={p.promocao}>Promoção</span>
+        )}
       </Link>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <p className={`rotulo !text-[10px] ${azul ? "text-anil" : "text-folha"}`}>
-          {categorias[p.categoria].nome} · {p.marca}
+          {p.categoriaNome ?? p.categoria} · {p.marca}
         </p>
         <h3 className="text-lg leading-tight font-extrabold">
           <Link href={`/produtos/${p.slug}/`} className="hover:text-folha">{p.nome}</Link>
