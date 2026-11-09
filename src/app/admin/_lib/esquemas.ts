@@ -1,0 +1,99 @@
+import { z } from "zod";
+
+/**
+ * Validação no navegador com as MESMAS regras do Bean Validation da API (a API valida de novo: nunca confie no front).
+ * Paralelo Angular: os Validators de um Reactive Form.
+ */
+const slug = z.string().regex(/^$|^[a-z0-9]+(-[a-z0-9]+)*$/, "use só letras minúsculas, números e hífen").max(120);
+const texto = (rotulo: string, max: number) => z.string().trim().min(1, `informe ${rotulo}`).max(max, `no máximo ${max} caracteres`);
+const opcional = (max: number) => z.string().trim().max(max, `no máximo ${max} caracteres`);
+const urlFoto = z.string().regex(/^(\/|https:\/\/).+/, "endereço de foto inválido").max(500);
+
+export const ICONES = ["drone", "bateria", "helice", "bico", "controle", "aspersor", "cano", "gota", "relogio", "gado", "bomba", "semente", "tora", "folha", "software"] as const;
+
+export const esquemaLogin = z.object({
+  email: z.string().trim().min(1, "informe o e-mail").email("e-mail inválido"),
+  senha: z.string().min(1, "informe a senha"),
+});
+
+export const esquemaProduto = z.object({
+  slug,
+  nome: texto("o nome", 120),
+  categoria: z.string().min(1, "escolha a categoria"),
+  divisao: z.enum(["agrojem", "multigraos"], { message: "escolha a divisão" }),
+  marca: texto("a marca", 80),
+  resumo: texto("o resumo", 400),
+  descricao: texto("a descrição", 5000),
+  destaques: z.array(texto("o destaque", 120)).max(10, "no máximo 10 destaques"),
+  especificacoes: z.array(z.object({ rotulo: texto("o rótulo", 60), valor: texto("o valor", 80) })).max(20, "no máximo 20 especificações"),
+  icone: z.enum(ICONES, { message: "escolha o ícone" }),
+  selo: opcional(40),
+  metaTitulo: opcional(70),
+  metaDescricao: opcional(170),
+  fotos: z.array(z.object({ url: urlFoto, alt: texto("o texto alternativo da foto", 200) })).max(6, "no máximo 6 fotos"),
+  destaque: z.boolean(),
+});
+export type ProdutoForm = z.infer<typeof esquemaProduto>;
+
+export const esquemaCategoria = z.object({
+  slug: z.string().regex(/^$|^[a-z0-9]+(-[a-z0-9]+)*$/, "use só letras minúsculas, números e hífen").max(60),
+  nome: texto("o nome", 80),
+  descricao: texto("a descrição", 300),
+  ordem: z.number().int().min(0, "a ordem não pode ser negativa"),
+});
+export type CategoriaForm = z.infer<typeof esquemaCategoria>;
+
+export const esquemaPromocao = z
+  .object({
+    slug,
+    titulo: texto("o título", 120),
+    descricao: texto("a descrição", 1000),
+    banner: z.union([z.literal(""), urlFoto]),
+    condicao: texto("a condição (ex.: Kit com R$ 9.000 de desconto)", 200),
+    inicio: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "informe o início"),
+    fim: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "informe o fim"),
+    ativa: z.boolean(),
+    produtos: z.array(z.string()).max(50, "no máximo 50 produtos"),
+  })
+  .refine((p) => p.fim >= p.inicio, { path: ["fim"], message: "o fim não pode ser antes do início" });
+export type PromocaoForm = z.infer<typeof esquemaPromocao>;
+
+const linkInstagram = z.string().regex(/^https:\/\/(www\.)?instagram\.com\/.+/, "use o link completo do Instagram");
+export const esquemaLoja = z.object({
+  whatsapp: z.string().regex(/^55\d{10,11}$/, "WhatsApp com 55 + DDD + número, só dígitos"),
+  telefoneExibicao: texto("o telefone para exibição", 30),
+  endereco: z.object({
+    rua: texto("a rua", 150),
+    bairro: texto("o bairro", 80),
+    cidade: texto("a cidade", 80),
+    uf: z.string().regex(/^[A-Z]{2}$/, "UF com 2 letras maiúsculas"),
+    cep: z.string().regex(/^\d{5}-\d{3}$/, "CEP no formato 00000-000"),
+    pais: z.string(),
+  }),
+  geo: z.object({ lat: z.number().min(-90).max(90), lng: z.number().min(-180).max(180) }),
+  horario: z.array(z.object({ dias: texto("os dias", 40), horas: texto("o horário", 40) })).min(1, "informe ao menos um horário").max(7),
+  regiaoAtendida: z.array(texto("a cidade", 60)).min(1, "informe ao menos uma cidade").max(30),
+  instagram: z.object({ agrojem: linkInstagram, multigraos: linkInstagram }),
+});
+export type LojaForm = z.infer<typeof esquemaLoja>;
+
+export const esquemaUsuario = z.object({
+  nome: texto("o nome", 100),
+  email: z.string().trim().email("e-mail inválido").max(160),
+  senha: z.string().max(72, "no máximo 72 caracteres"),
+  perfil: z.enum(["ADMIN", "EDITOR"]),
+  ativo: z.boolean(),
+});
+export type UsuarioForm = z.infer<typeof esquemaUsuario>;
+
+/** Erros do Zod no formato { "campo.sub": "mensagem" } (o mesmo do ProblemDetail.campos da API). */
+export function errosDe(erro: z.ZodError): Record<string, string> {
+  const campos: Record<string, string> = {};
+  for (const e of erro.issues) campos[e.path.join(".")] ??= e.message;
+  return campos;
+}
+
+/** Mesmo slug que a API gera: "Aspersor Ação 3/4" → "aspersor-acao-3-4". */
+export function gerarSlug(texto: string): string {
+  return texto.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+}

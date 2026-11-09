@@ -1,0 +1,160 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { Icone } from "@/components/Icone";
+import { Logo } from "@/components/Logo";
+import { api } from "../_lib/api";
+import type { Sessao } from "../_lib/tipos";
+
+type Aviso = { id: number; texto: string; tipo: "ok" | "erro" };
+type Ctx = {
+  sessao: Sessao | null;
+  avisar: (texto: string, tipo?: Aviso["tipo"]) => void;
+  confirmar: (pergunta: string, botao?: string) => Promise<boolean>;
+};
+
+const Contexto = createContext<Ctx | null>(null);
+
+/** Sessão, avisos (toasts) e confirmação para todas as telas do painel. Paralelo Angular: um serviço injetado no módulo admin. */
+export function usePainel(): Ctx {
+  const ctx = useContext(Contexto);
+  if (!ctx) throw new Error("usePainel fora do <Painel>");
+  return ctx;
+}
+
+const menu = [
+  { href: "/admin/produtos/", rotulo: "Produtos", icone: "lista" },
+  { href: "/admin/categorias/", rotulo: "Categorias", icone: "folha" },
+  { href: "/admin/promocoes/", rotulo: "Promoções", icone: "check" },
+  { href: "/admin/metricas/", rotulo: "Métricas", icone: "zap" },
+  { href: "/admin/loja/", rotulo: "Loja", icone: "pin", soAdmin: true },
+  { href: "/admin/usuarios/", rotulo: "Usuários", icone: "controle", soAdmin: true },
+] as const;
+
+/**
+ * Casca do painel. Fica numa camada de tela cheia por cima do layout do site, assim o painel não precisou
+ * mexer em nenhum arquivo das páginas públicas (cabeçalho e rodapé do site ficam escondidos atrás).
+ */
+export function Painel({ children }: { children: ReactNode }) {
+  const caminho = usePathname();
+  const router = useRouter();
+  const naLogin = caminho.startsWith("/admin/login");
+  const [sessao, setSessao] = useState<Sessao | null>(null);
+  const [menuAberto, setMenuAberto] = useState(false);
+  const [avisos, setAvisos] = useState<Aviso[]>([]);
+  const [pergunta, setPergunta] = useState<{ texto: string; botao: string } | null>(null);
+  const resposta = useRef<(sim: boolean) => void>(() => {});
+  const dialogo = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    if (!naLogin) api<Sessao>("/auth/eu").then(setSessao).catch(() => {});
+  }, [naLogin]);
+
+  useEffect(() => setMenuAberto(false), [caminho]);
+
+  const avisar = useCallback((texto: string, tipo: Aviso["tipo"] = "ok") => {
+    const id = Date.now() + Math.random();
+    setAvisos((a) => [...a, { id, texto, tipo }]);
+    setTimeout(() => setAvisos((a) => a.filter((x) => x.id !== id)), 4500);
+  }, []);
+
+  const confirmar = useCallback((texto: string, botao = "Confirmar") => {
+    setPergunta({ texto, botao });
+    return new Promise<boolean>((resolve) => (resposta.current = resolve));
+  }, []);
+
+  useEffect(() => {
+    if (pergunta) dialogo.current?.showModal();
+    else dialogo.current?.close();
+  }, [pergunta]);
+
+  function responder(sim: boolean) {
+    setPergunta(null);
+    resposta.current(sim);
+  }
+
+  async function sair() {
+    await api("/auth/logout", { metodo: "POST" }).catch(() => {});
+    router.replace("/admin/login/");
+  }
+
+  return (
+    <Contexto.Provider value={{ sessao, avisar, confirmar }}>
+      <div className="fixed inset-0 z-[80] overflow-y-auto bg-areia text-tinta">
+        {naLogin ? (
+          children
+        ) : (
+          <div className="lg:grid lg:min-h-full lg:grid-cols-[16rem_1fr]">
+            <aside className="bg-mata text-white lg:sticky lg:top-0 lg:h-screen">
+              <div className="flex items-center justify-between px-5 py-4">
+                <Link href="/admin/produtos/" aria-label="Painel"><Logo /></Link>
+                <button type="button" className="rounded-full p-2 hover:bg-white/10 lg:hidden" aria-label="Abrir menu" aria-expanded={menuAberto} onClick={() => setMenuAberto((v) => !v)}>
+                  <Icone nome={menuAberto ? "fechar" : "menu"} className="size-6" />
+                </button>
+              </div>
+              <nav className={`${menuAberto ? "block" : "hidden"} px-3 pb-4 lg:block`} aria-label="Painel">
+                <p className="rotulo px-3 pb-2 text-broto">Painel</p>
+                {menu.filter((m) => !("soAdmin" in m) || sessao?.perfil === "ADMIN").map((m) => (
+                  <Link key={m.href} href={m.href} aria-current={caminho.startsWith(m.href) ? "page" : undefined}
+                    className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${caminho.startsWith(m.href) ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
+                    <Icone nome={m.icone} className="size-5" /> {m.rotulo}
+                  </Link>
+                ))}
+                <div className="mt-6 border-t border-white/10 px-3 pt-4 text-sm">
+                  {sessao && <p className="font-semibold">{sessao.nome}<span className="block text-xs text-white/60">{sessao.perfil === "ADMIN" ? "Administrador" : "Editor"}</span></p>}
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <Link href="/" target="_blank" className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Ver site</Link>
+                    <button type="button" onClick={sair} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Sair</button>
+                  </div>
+                </div>
+              </nav>
+            </aside>
+            <div className="min-w-0 px-4 py-6 sm:px-8 sm:py-10">{children}</div>
+          </div>
+        )}
+
+        <div className="pointer-events-none fixed inset-x-0 bottom-4 z-[90] flex flex-col items-center gap-2 px-4" aria-live="polite">
+          {avisos.map((a) => (
+            <p key={a.id} role={a.tipo === "erro" ? "alert" : "status"} className={`pointer-events-auto max-w-md rounded-2xl px-5 py-3 text-sm font-semibold shadow-xl ${a.tipo === "erro" ? "bg-red-700 text-white" : "bg-mata text-white"}`}>
+              {a.texto}
+            </p>
+          ))}
+        </div>
+
+        <dialog ref={dialogo} onCancel={() => responder(false)} className="m-auto w-[min(92vw,26rem)] rounded-3xl p-6 backdrop:bg-black/50">
+          <p className="text-base font-semibold">{pergunta?.texto}</p>
+          <div className="mt-6 flex justify-end gap-2">
+            <button type="button" className="btn bg-palha text-tinta hover:bg-areia" onClick={() => responder(false)}>Cancelar</button>
+            <button type="button" className="btn-escuro" onClick={() => responder(true)} autoFocus>{pergunta?.botao}</button>
+          </div>
+        </dialog>
+      </div>
+    </Contexto.Provider>
+  );
+}
+
+/** Rótulo + campo + erro, no padrão visual do site (classes "campo" e "rotulo"). */
+export function Campo({ rotulo, erro, ajuda, children }: { rotulo: string; erro?: string; ajuda?: string; children: ReactNode }) {
+  return (
+    <label className="block space-y-1.5">
+      <span className="text-sm font-bold text-tinta/80">{rotulo}</span>
+      {children}
+      {ajuda && !erro && <span className="block text-xs text-tinta/55">{ajuda}</span>}
+      {erro && <span className="block text-xs font-semibold text-red-700">{erro}</span>}
+    </label>
+  );
+}
+
+export function Titulo({ titulo, texto, children }: { titulo: string; texto?: string; children?: ReactNode }) {
+  return (
+    <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 className="titulo text-4xl text-mata sm:text-5xl">{titulo}</h1>
+        {texto && <p className="mt-2 text-sm text-tinta/65">{texto}</p>}
+      </div>
+      {children && <div className="flex flex-wrap gap-2">{children}</div>}
+    </div>
+  );
+}
