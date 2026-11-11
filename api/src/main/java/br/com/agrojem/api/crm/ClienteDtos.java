@@ -47,12 +47,17 @@ public final class ClienteDtos {
     public record ClienteDto(Long id, String nome, String whatsapp, String cidade, String uf, String fazendas,
                              List<Cultura> culturas, BigDecimal areaHa, Origem origem, PessoaDto vendedor,
                              boolean aceitaPromocoes, Instant consentimentoEm, String consentimentoCanal,
-                             boolean arquivado, Instant criadoEm, long versao, List<TransferenciaDto> carteira) {
-        static ClienteDto de(Cliente c, List<TransferenciaDto> carteira) {
+                             boolean arquivado, Instant criadoEm, long versao, List<TransferenciaDto> carteira,
+                             List<OrcamentoDtos.OrcamentoResumo> orcamentos, BigDecimal totalGanho, Instant ultimaCompra) {
+        static ClienteDto de(Cliente c, List<TransferenciaDto> carteira, List<Orcamento> orcamentos) {
+            List<Orcamento> ganhos = orcamentos.stream().filter(o -> o.getStatus() == StatusOrcamento.GANHO).toList();
             return new ClienteDto(c.getId(), c.getNome(), c.getWhatsapp(), c.getCidade(), c.getUf(), c.getFazendas(),
                     List.copyOf(c.getCulturas()), c.getAreaHa(), c.getOrigem(), PessoaDto.de(c.getVendedor()),
                     c.isAceitaPromocoes(), c.getConsentimentoEm(), c.getConsentimentoCanal(), c.isArquivado(),
-                    c.getCriadoEm(), c.getVersao(), carteira);
+                    c.getCriadoEm(), c.getVersao(), carteira,
+                    orcamentos.stream().map(OrcamentoDtos.OrcamentoResumo::de).toList(),
+                    ganhos.stream().map(Orcamento::getValorFinal).reduce(BigDecimal.ZERO, BigDecimal::add),
+                    ganhos.stream().map(Orcamento::getFechadoEm).max(Instant::compareTo).orElse(null));
         }
     }
 

@@ -31,11 +31,14 @@ public class ClienteService {
     private final ClienteRepository clientes;
     private final CarteiraTransferenciaRepository transferencias;
     private final UsuarioRepository usuarios;
+    private final OrcamentoRepository orcamentos;
     private final Logado logado;
 
-    ClienteService(ClienteRepository clientes, CarteiraTransferenciaRepository transferencias, UsuarioRepository usuarios, Logado logado) {
+    ClienteService(ClienteRepository clientes, CarteiraTransferenciaRepository transferencias, UsuarioRepository usuarios,
+                   OrcamentoRepository orcamentos, Logado logado) {
         this.clientes = clientes;
         this.transferencias = transferencias;
+        this.orcamentos = orcamentos;
         this.usuarios = usuarios;
         this.logado = logado;
     }
@@ -53,8 +56,10 @@ public class ClienteService {
 
     @Transactional(readOnly = true)
     public ClienteDto ficha(long id) {
+        clientes.flush(); // a versão só sobe no flush: a ficha devolvida depois de salvar leva a versão nova
         Cliente c = visivel(id, logado.usuario());
-        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(id).stream().map(TransferenciaDto::de).toList());
+        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(id).stream().map(TransferenciaDto::de).toList(),
+                orcamentos.doCliente(id));
     }
 
     public ClienteDto criar(ClienteForm f) {
@@ -66,7 +71,7 @@ public class ClienteService {
         c.setVendedor(Logado.admin(u) ? (f.vendedorId() == null ? null : vendedor(f.vendedorId())) : u);
         clientes.save(c);
         if (c.getVendedor() != null) transferencias.save(new CarteiraTransferencia(c, null, c.getVendedor(), u));
-        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(c.getId()).stream().map(TransferenciaDto::de).toList());
+        return ficha(c.getId());
     }
 
     public ClienteDto editar(long id, ClienteForm f) {
@@ -77,7 +82,6 @@ public class ClienteService {
         c.setCidade(f.cidade().trim());
         c.setOrigem(f.origem());
         preencher(c, f);
-        clientes.flush();
         return ficha(id);
     }
 

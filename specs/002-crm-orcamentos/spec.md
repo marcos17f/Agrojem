@@ -196,7 +196,8 @@ vendedor, origem e "Meu foco".
 - **FR-011**: O orçamento MUST ter frente e origem obrigatórias. Origens: site, WhatsApp, telefone, balcão, visita,
   indicação.
 - **FR-012**: Status, nesta ordem: Novo → Em atendimento → Proposta enviada → Negociação → Ganho; de qualquer status
-  aberto → Perdido. Qualquer outra transição MUST ser recusada com mensagem clara e sem mudar nada.
+  aberto → Perdido; "Fechar venda" também direto de Proposta enviada (cliente aceitou sem negociar). Qualquer outra
+  transição MUST ser recusada com mensagem clara e sem mudar nada.
 - **FR-013**: "Assumir" MUST gravar o vendedor e a hora da 1ª resposta. "Enviar proposta" MUST exigir valor total e
   validade (padrão 7 dias). "Fechar venda" MUST exigir valor final, forma de pagamento (Pix, boleto, cartão,
   financiamento, barter, outro) e data prevista de entrega. "Perdido" MUST exigir motivo (preço, prazo, concorrente,
@@ -259,7 +260,12 @@ vendedor, origem e "Meu foco".
   "sem resposta" em 3 dias; formas de pagamento listadas no FR-013; sem CPF/CNPJ; Editor fora do funil.
 - **Provisório, confirmar com a loja:** os vendedores reais e as frentes de cada um (até lá, usuários fictícios); o
   prazo de 12 meses para arquivar e anonimizar pedidos parados; o mapeamento categoria → frente do FR-003.
-- O "horário útil" usa o horário de funcionamento já cadastrado nos dados da loja.
+- O "horário útil" usa um expediente estruturado nas configurações do CRM (o horário da loja é texto livre para o site);
+  padrão seg–sex 07:30–18:00 e sáb 07:30–12:00, editável pelo administrador.
+- Carteira × frente: o orçamento só entra direto com o vendedor da carteira se ele atende aquela frente; senão vai para a
+  fila da frente. Quem assume um orçamento de cliente sem dono passa a ter o cliente na carteira.
+- Card na fila (sem dono): o vendedor assume antes de mexer; só o administrador marca "Perdido" direto da fila.
+- Taxa de conversão do mês = ganhos ÷ (ganhos + perdidos) fechados no mês.
 - **Exceção à constituição (princípios 1 e 2):** o formulário de `/orcamento` ganha o campo WhatsApp e a caixa de
   aceite de promoções; é a única página pública cujo visual muda, e a referência visual dela é atualizada de forma
   explícita. O resto do site não muda.

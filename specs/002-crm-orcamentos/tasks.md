@@ -16,15 +16,15 @@ Cada bloco é um commit; `./mvnw verify`, lint, `tsc` e build verdes antes de fe
 - [x] T08 CRUD de cliente (sem DELETE; arquivar), único por WhatsApp (409 indicando o existente)
 - [x] T09 Visibilidade: vendedor vê carteira + sem dono; 403 nos outros
 - [x] T10 Transferência de carteira (só ADMIN) com registro
-- [ ] T11 Ficha: orçamentos, valor total ganho, última compra (entra na etapa 4, depende do funil)
+- [x] T11 Ficha: orçamentos, valor total ganho, última compra (entra na etapa 4, depende do funil)
 
 ## Etapa 4 — Funil
-- [ ] T12 `Funil`: transições permitidas, campos obrigatórios por ação, voltar, reabrir (teste unitário)
-- [ ] T13 Endpoints de ação + histórico + versão (409 de edição simultânea)
-- [ ] T14 Novo orçamento pelo painel (frente, origem, itens; atribuição por carteira/vendedor)
-- [ ] T15 Horas úteis (teste unitário) + alertas + números do topo + filtros
-- [ ] T16 Retenção: job de arquivar/anonimizar
-- [ ] T17 Testes de integração de cada regra da spec (US2, US4, US5)
+- [x] T12 `Funil`: transições permitidas, campos obrigatórios por ação, voltar, reabrir (teste unitário)
+- [x] T13 Endpoints de ação + histórico + versão (409 de edição simultânea)
+- [x] T14 Novo orçamento pelo painel (frente, origem, itens; atribuição por carteira/vendedor)
+- [x] T15 Horas úteis (teste unitário) + alertas + números do topo + filtros
+- [x] T16 Retenção: job de arquivar/anonimizar
+- [x] T17 Testes de integração de cada regra da spec (US2, US4, US5)
 
 ## Etapa 5 — Pedido do site
 - [ ] T18 `POST /v1/orcamentos`: validação, divisão por frente, carteira, idempotência, honeypot, limites, corpo
