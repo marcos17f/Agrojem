@@ -39,6 +39,6 @@ class AdminInicial implements ApplicationRunner {
         u.setSenhaHash(senhas.encode(senha));
         u.setPerfil(Usuario.Perfil.ADMIN);
         usuarios.save(u);
-        log.info("Administrador inicial criado: {}", u.getEmail());
+        log.info("Administrador inicial criado (id {}).", u.getId()); // sem e-mail no log (LGPD)
     }
 }
