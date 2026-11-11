@@ -30,6 +30,13 @@ public class TratadorDeErros extends ResponseEntityExceptionHandler {
         return problema(e.status(), "Requisição recusada", e.getMessage());
     }
 
+    @ExceptionHandler(CampoInvalidoException.class)
+    ProblemDetail campoInvalido(CampoInvalidoException e) {
+        ProblemDetail p = problema(HttpStatus.BAD_REQUEST, "Dados inválidos", "Confira os campos destacados.");
+        p.setProperty("campos", Map.of(e.campo(), e.getMessage()));
+        return p;
+    }
+
     @ExceptionHandler(ObjectOptimisticLockingFailureException.class)
     ProblemDetail editadoPorOutro(ObjectOptimisticLockingFailureException e) {
         return problema(HttpStatus.CONFLICT, "Conflito", RegraException.EDITADO_POR_OUTRO);

@@ -1,0 +1,162 @@
+package br.com.agrojem.api.crm;
+
+import br.com.agrojem.api.comum.CampoInvalidoException;
+import br.com.agrojem.api.comum.NaoEncontradoException;
+import br.com.agrojem.api.comum.RegraException;
+import br.com.agrojem.api.crm.ClienteDtos.ClienteDto;
+import br.com.agrojem.api.crm.ClienteDtos.ClienteForm;
+import br.com.agrojem.api.crm.ClienteDtos.ClienteResumo;
+import br.com.agrojem.api.crm.ClienteDtos.TransferenciaDto;
+import br.com.agrojem.api.crm.ClienteDtos.VendedorDto;
+import br.com.agrojem.api.usuario.Usuario;
+import br.com.agrojem.api.usuario.Usuario.Perfil;
+import br.com.agrojem.api.usuario.UsuarioRepository;
+import java.util.List;
+import java.util.Locale;
+import java.util.Objects;
+import org.springframework.data.domain.Limit;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+/**
+ * Cadastro de clientes e carteira. Visibilidade: o administrador vê todos; o vendedor vê os da sua carteira e os sem dono
+ * (conferido aqui, não só na tela). Cliente nunca é apagado: é arquivado.
+ */
+@Service
+@Transactional
+public class ClienteService {
+    static final String SEM_PERMISSAO = "Este cliente é da carteira de outro vendedor.";
+
+    private final ClienteRepository clientes;
+    private final CarteiraTransferenciaRepository transferencias;
+    private final UsuarioRepository usuarios;
+    private final Logado logado;
+
+    ClienteService(ClienteRepository clientes, CarteiraTransferenciaRepository transferencias, UsuarioRepository usuarios, Logado logado) {
+        this.clientes = clientes;
+        this.transferencias = transferencias;
+        this.usuarios = usuarios;
+        this.logado = logado;
+    }
+
+    @Transactional(readOnly = true)
+    public List<ClienteResumo> listar(String busca, Long vendedorId, boolean arquivados) {
+        Usuario u = logado.usuario();
+        String termo = busca == null || busca.isBlank() ? "" : "%" + busca.trim().toLowerCase(Locale.ROOT) + "%";
+        String numero = busca == null ? "" : busca.replaceAll("[\\s()+-]", ""); // "(86) 98164" procura pelos dígitos
+        if (numero.matches("\\d{4,}")) termo = "%" + numero + "%";
+        long visivelPara = Logado.admin(u) ? 0 : u.getId();
+        return clientes.buscar(arquivados, visivelPara, vendedorId == null ? 0 : vendedorId, termo, Limit.of(300))
+                .stream().map(ClienteResumo::de).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public ClienteDto ficha(long id) {
+        Cliente c = visivel(id, logado.usuario());
+        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(id).stream().map(TransferenciaDto::de).toList());
+    }
+
+    public ClienteDto criar(ClienteForm f) {
+        Usuario u = logado.usuario();
+        String whatsapp = whatsappUnico(f.whatsapp(), null);
+        Cliente c = new Cliente(f.nome().trim(), whatsapp, f.cidade().trim(), f.origem());
+        preencher(c, f);
+        // vendedor que cadastra fica com o cliente; o administrador escolhe (ou deixa sem dono)
+        c.setVendedor(Logado.admin(u) ? (f.vendedorId() == null ? null : vendedor(f.vendedorId())) : u);
+        clientes.save(c);
+        if (c.getVendedor() != null) transferencias.save(new CarteiraTransferencia(c, null, c.getVendedor(), u));
+        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(c.getId()).stream().map(TransferenciaDto::de).toList());
+    }
+
+    public ClienteDto editar(long id, ClienteForm f) {
+        Cliente c = visivel(id, logado.usuario());
+        RegraException.conferirVersao(f.versao(), c.getVersao());
+        c.setWhatsapp(whatsappUnico(f.whatsapp(), c.getId()));
+        c.setNome(f.nome().trim());
+        c.setCidade(f.cidade().trim());
+        c.setOrigem(f.origem());
+        preencher(c, f);
+        clientes.flush();
+        return ficha(id);
+    }
+
+    /** Só o administrador troca a carteira; cada troca fica registrada. */
+    public ClienteDto transferir(long id, Long vendedorId) {
+        Usuario u = logado.usuario();
+        if (!Logado.admin(u)) throw new RegraException(HttpStatus.FORBIDDEN, "Só o administrador transfere a carteira.");
+        Cliente c = buscar(id);
+        Usuario para = vendedorId == null ? null : vendedor(vendedorId);
+        Usuario de = c.getVendedor();
+        if (!Objects.equals(de == null ? null : de.getId(), para == null ? null : para.getId())) {
+            c.setVendedor(para);
+            transferencias.save(new CarteiraTransferencia(c, de, para, u));
+        }
+        return ficha(id);
+    }
+
+    public ClienteDto arquivar(long id, boolean arquivado) {
+        if (!Logado.admin(logado.usuario())) throw new RegraException(HttpStatus.FORBIDDEN, "Só o administrador arquiva clientes.");
+        buscar(id).setArquivado(arquivado);
+        return ficha(id);
+    }
+
+    @Transactional(readOnly = true)
+    public List<VendedorDto> vendedores() {
+        return usuarios.findAllByOrderByNomeAsc().stream()
+                .filter(x -> x.isAtivo() && x.getPerfil() != Perfil.EDITOR)
+                .map(VendedorDto::de).toList();
+    }
+
+    /**
+     * Cliente do pedido público: acha pelo WhatsApp (nunca duplica) ou cria sem dono. Dados de um cliente existente
+     * não são sobrescritos pelo site (qualquer pessoa pode digitar qualquer número); só o aceite de promoções entra.
+     */
+    Cliente doPedidoDoSite(String nome, String whatsapp, String cidade, String uf, boolean aceitaPromocoes) {
+        Cliente c = clientes.findByWhatsapp(whatsapp).orElseGet(() -> {
+            Cliente novo = new Cliente(nome, whatsapp, cidade, Origem.SITE);
+            novo.setUf(uf);
+            return clientes.save(novo);
+        });
+        if (aceitaPromocoes && !c.isAceitaPromocoes()) c.consentimento(true, "site");
+        return c;
+    }
+
+    /** Ver e editar: administrador, dono da carteira ou cliente sem dono. */
+    static boolean podeVer(Usuario u, Cliente c) {
+        return Logado.admin(u) || c.getVendedor() == null || c.getVendedor().getId().equals(u.getId());
+    }
+
+    Cliente visivel(long id, Usuario u) {
+        Cliente c = buscar(id);
+        if (!podeVer(u, c)) throw new RegraException(HttpStatus.FORBIDDEN, SEM_PERMISSAO);
+        return c;
+    }
+
+    Cliente buscar(long id) {
+        return clientes.findById(id).orElseThrow(() -> new NaoEncontradoException("Cliente não encontrado."));
+    }
+
+    /** Usuário que pode ter carteira ou orçamento: ativo e vendedor ou administrador. */
+    Usuario vendedor(long id) {
+        return usuarios.findById(id).filter(x -> x.isAtivo() && x.getPerfil() != Perfil.EDITOR)
+                .orElseThrow(() -> new CampoInvalidoException("vendedorId", "escolha um vendedor ativo"));
+    }
+
+    private String whatsappUnico(String digitado, Long ignorar) {
+        String w = Whatsapp.normalizar(digitado);
+        if (w == null) throw new CampoInvalidoException("whatsapp", "WhatsApp inválido: informe DDD + número");
+        clientes.findByWhatsapp(w).filter(x -> !x.getId().equals(ignorar)).ifPresent(x -> {
+            throw new RegraException(HttpStatus.CONFLICT, "Já existe o cliente %s (nº %d) com este WhatsApp.".formatted(x.getNome(), x.getId()));
+        });
+        return w;
+    }
+
+    private static void preencher(Cliente c, ClienteForm f) {
+        c.setUf(f.uf() == null || f.uf().isBlank() ? null : f.uf());
+        c.setFazendas(f.fazendas() == null || f.fazendas().isBlank() ? null : f.fazendas().trim());
+        c.setCulturas(f.culturas() == null ? List.of() : f.culturas().stream().distinct().toList());
+        c.setAreaHa(f.areaHa());
+        c.consentimento(f.aceitaPromocoes(), "painel");
+    }
+}

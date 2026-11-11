@@ -12,11 +12,11 @@ Cada bloco é um commit; `./mvnw verify`, lint, `tsc` e build verdes antes de fe
 - [x] T06 Testes: acesso por perfil (ADMIN, EDITOR, VENDEDOR) em cada grupo de rotas
 
 ## Etapa 3 — Clientes
-- [ ] T07 Normalização de WhatsApp (teste unitário com variações)
-- [ ] T08 CRUD de cliente (sem DELETE; arquivar), único por WhatsApp (409 indicando o existente)
-- [ ] T09 Visibilidade: vendedor vê carteira + sem dono; 403 nos outros
-- [ ] T10 Transferência de carteira (só ADMIN) com registro
-- [ ] T11 Ficha: orçamentos, valor total ganho, última compra
+- [x] T07 Normalização de WhatsApp (teste unitário com variações)
+- [x] T08 CRUD de cliente (sem DELETE; arquivar), único por WhatsApp (409 indicando o existente)
+- [x] T09 Visibilidade: vendedor vê carteira + sem dono; 403 nos outros
+- [x] T10 Transferência de carteira (só ADMIN) com registro
+- [ ] T11 Ficha: orçamentos, valor total ganho, última compra (entra na etapa 4, depende do funil)
 
 ## Etapa 4 — Funil
 - [ ] T12 `Funil`: transições permitidas, campos obrigatórios por ação, voltar, reabrir (teste unitário)

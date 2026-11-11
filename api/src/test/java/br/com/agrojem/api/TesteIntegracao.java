@@ -53,6 +53,14 @@ public abstract class TesteIntegracao {
         return login("admin@teste.local", "senha-de-teste-123");
     }
 
+    private static final java.util.concurrent.atomic.AtomicInteger SEQUENCIA = new java.util.concurrent.atomic.AtomicInteger(1);
+
+    /** Celular fictício e único por chamada, no padrão dos dados de teste: "(00) 90000-000N" (DDD 00 não existe). */
+    protected static String numeroFicticio() {
+        int n = SEQUENCIA.getAndIncrement();
+        return "(00) 9%04d-%04d".formatted(n / 10_000, n % 10_000);
+    }
+
     /** Cria um usuário (e-mail único por chamada: o contexto é compartilhado entre as classes) e devolve a sessão dele. */
     protected Cookie novoUsuario(String perfil, String... frentes) throws Exception {
         String email = perfil.toLowerCase() + "-" + java.util.UUID.randomUUID().toString().substring(0, 8) + "@teste.local";
