@@ -57,8 +57,13 @@ public class SegurancaConfig {
                         .requestMatchers(HttpMethod.POST, "/v1/eventos/clique-whatsapp", "/v1/auth/login", "/v1/auth/logout").permitAll()
                         .requestMatchers("/actuator/health", "/v3/api-docs/**", "/docs", "/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/v1/admin/loja").hasAnyRole("ADMIN", "EDITOR") // EDITOR também lê (formulários usam o WhatsApp)
-                        .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**").hasRole("ADMIN")
-                        .requestMatchers("/v1/admin/**", "/v1/auth/eu").hasAnyRole("ADMIN", "EDITOR")
+                        .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**", "/v1/admin/crm/configuracao/**").hasRole("ADMIN")
+                        // CRM: funil e clientes. Dono do card, carteira e frente são conferidos no serviço.
+                        .requestMatchers("/v1/admin/crm/**").hasAnyRole("ADMIN", "VENDEDOR")
+                        // vendedor consulta o catálogo (montar orçamento), mas não edita
+                        .requestMatchers(HttpMethod.GET, "/v1/admin/produtos/**", "/v1/admin/categorias/**", "/v1/admin/promocoes/**").hasAnyRole("ADMIN", "EDITOR", "VENDEDOR")
+                        .requestMatchers("/v1/auth/eu").hasAnyRole("ADMIN", "EDITOR", "VENDEDOR")
+                        .requestMatchers("/v1/admin/**").hasAnyRole("ADMIN", "EDITOR")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(o -> o
                         .bearerTokenResolver(tokenDoCookie())

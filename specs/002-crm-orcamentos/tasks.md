@@ -3,13 +3,13 @@
 Cada bloco é um commit; `./mvnw verify`, lint, `tsc` e build verdes antes de fechar.
 
 ## Etapa 2 — Banco, perfis e configuração
-- [ ] T01 `V4__crm.sql`: frente na categoria (seed por slug), perfil VENDEDOR, `usuario_frente`, `configuracao_crm`,
+- [x] T01 `V4__crm.sql`: frente na categoria (seed por slug), perfil VENDEDOR, `usuario_frente`, `configuracao_crm`,
   `cliente`, `pedido_site`, `orcamento`, `orcamento_item`, `orcamento_evento`, `carteira_transferencia`
-- [ ] T02 Entidades e enums (`Frente`, `Origem`, `StatusOrcamento`, `FormaPagamento`, `MotivoPerda`, `Cultura`)
-- [ ] T03 `Usuario` com frentes; `UsuarioController` aceita VENDEDOR + frentes (vendedor sem frente é recusado)
-- [ ] T04 `SegurancaConfig`: rotas do CRM, catálogo só leitura para VENDEDOR, EDITOR fora do CRM
-- [ ] T05 `GET/PUT /v1/admin/crm/configuracao` (só ADMIN, com versão)
-- [ ] T06 Testes: acesso por perfil (ADMIN, EDITOR, VENDEDOR) em cada grupo de rotas
+- [x] T02 Entidades e enums (`Frente`, `Origem`, `StatusOrcamento`, `FormaPagamento`, `MotivoPerda`, `Cultura`)
+- [x] T03 `Usuario` com frentes; `UsuarioController` aceita VENDEDOR + frentes (vendedor sem frente é recusado)
+- [x] T04 `SegurancaConfig`: rotas do CRM, catálogo só leitura para VENDEDOR, EDITOR fora do CRM
+- [x] T05 `GET/PUT /v1/admin/crm/configuracao` (só ADMIN, com versão)
+- [x] T06 Testes: acesso por perfil (ADMIN, EDITOR, VENDEDOR) em cada grupo de rotas
 
 ## Etapa 3 — Clientes
 - [ ] T07 Normalização de WhatsApp (teste unitário com variações)

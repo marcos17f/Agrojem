@@ -2,6 +2,7 @@ package br.com.agrojem.api.usuario;
 
 import br.com.agrojem.api.comum.NaoEncontradoException;
 import br.com.agrojem.api.comum.RegraException;
+import br.com.agrojem.api.crm.Frente;
 import br.com.agrojem.api.usuario.Usuario.Perfil;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
@@ -10,6 +11,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 import java.time.Instant;
 import java.util.List;
+import java.util.Set;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.transaction.annotation.Transactional;
@@ -25,9 +27,9 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @Transactional
 public class UsuarioController {
-    public record UsuarioDto(Long id, String nome, String email, Perfil perfil, boolean ativo, Instant criadoEm) {
+    public record UsuarioDto(Long id, String nome, String email, Perfil perfil, Set<Frente> frentes, boolean ativo, Instant criadoEm) {
         static UsuarioDto de(Usuario u) {
-            return new UsuarioDto(u.getId(), u.getNome(), u.getEmail(), u.getPerfil(), u.isAtivo(), u.getCriadoEm());
+            return new UsuarioDto(u.getId(), u.getNome(), u.getEmail(), u.getPerfil(), Set.copyOf(u.getFrentes()), u.isAtivo(), u.getCriadoEm());
         }
     }
 
@@ -37,6 +39,8 @@ public class UsuarioController {
             @NotBlank(message = "informe o e-mail") @Email(message = "e-mail inválido") @Size(max = 160) String email,
             @Size(max = 72, message = "no máximo 72 caracteres") String senha,
             @NotNull(message = "escolha o perfil") Perfil perfil,
+            /** Obrigatório para VENDEDOR: as filas de orçamento que ele atende. */
+            Set<Frente> frentes,
             boolean ativo) {}
 
     private final UsuarioRepository usuarios;
@@ -85,6 +89,11 @@ public class UsuarioController {
         u.setEmail(f.email().trim().toLowerCase());
         u.setPerfil(f.perfil());
         u.setAtivo(f.ativo());
+        Set<Frente> frentes = f.frentes() == null ? Set.of() : f.frentes();
+        if (f.perfil() == Perfil.VENDEDOR && frentes.isEmpty()) {
+            throw new RegraException(HttpStatus.BAD_REQUEST, "Escolha pelo menos uma frente para o vendedor.");
+        }
+        u.setFrentes(f.perfil() == Perfil.EDITOR ? Set.of() : frentes); // editor não atende orçamentos
         if (f.senha() != null && !f.senha().isEmpty()) {
             u.setSenhaHash(senhas.encode(f.senha()));
             u.encerrarSessoes(); // senha nova derruba quem estava logado com a antiga (ex.: senha vazada)

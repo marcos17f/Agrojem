@@ -5,8 +5,9 @@ import { Campo, Titulo, usePainel } from "../_componentes/Painel";
 import { api, ErroApi, mensagemDe } from "../_lib/api";
 import { errosDe, esquemaCategoria, gerarSlug, type CategoriaForm } from "../_lib/esquemas";
 import type { CategoriaAdmin } from "../_lib/tipos";
+import { FRENTES, LISTA_FRENTES, type Frente } from "../_lib/crm";
 
-const vazio: CategoriaForm = { slug: "", nome: "", descricao: "", ordem: 0 };
+const vazio = { slug: "", nome: "", descricao: "", ordem: 0, frente: "" } as unknown as CategoriaForm; // frente vazia: a pessoa escolhe
 
 export default function CategoriasAdmin() {
   const { avisar, confirmar } = usePainel();
@@ -22,7 +23,7 @@ export default function CategoriasAdmin() {
 
   function editar(c: CategoriaAdmin | null) {
     setEditando(c?.slug ?? null);
-    setForm(c ? { slug: c.slug, nome: c.nome, descricao: c.descricao, ordem: c.ordem } : { ...vazio, ordem: lista.length });
+    setForm(c ? { slug: c.slug, nome: c.nome, descricao: c.descricao, ordem: c.ordem, frente: c.frente } : { ...vazio, ordem: lista.length });
     setErros({});
   }
 
@@ -62,7 +63,7 @@ export default function CategoriasAdmin() {
               <span className="grid size-9 place-items-center rounded-full bg-areia text-sm font-bold">{c.ordem}</span>
               <div className="min-w-0 flex-1">
                 <p className="font-extrabold">{c.nome} {c.protegida && <span className="ml-1 rounded-full bg-palha px-2 py-0.5 text-[10px] font-bold text-tinta/70" title="Usada por páginas fixas do site">fixa</span>}</p>
-                <p className="text-xs text-tinta/60">{c.descricao}</p>
+                <p className="text-xs text-tinta/60">{c.descricao} · <span className="font-semibold">{FRENTES[c.frente]}</span></p>
               </div>
               <button type="button" onClick={() => editar(c)} className="btn bg-palha !px-4 !py-2 text-xs text-tinta hover:bg-areia">Editar</button>
               {!c.protegida && <button type="button" onClick={() => apagar(c)} className="btn bg-palha !px-4 !py-2 text-xs text-red-700 hover:bg-areia">Apagar</button>}
@@ -80,6 +81,12 @@ export default function CategoriasAdmin() {
           </Campo>
           <Campo rotulo="Descrição" erro={erros.descricao}>
             <textarea value={form.descricao} onChange={(e) => setForm((f) => ({ ...f, descricao: e.target.value }))} className="campo min-h-20" maxLength={300} />
+          </Campo>
+          <Campo rotulo="Frente" erro={erros.frente} ajuda="Vendedores desta frente recebem os orçamentos destes produtos.">
+            <select value={form.frente} onChange={(e) => setForm((f) => ({ ...f, frente: e.target.value as Frente }))} className="campo">
+              <option value="" disabled>Escolha…</option>
+              {LISTA_FRENTES.map((fr) => <option key={fr} value={fr}>{FRENTES[fr]}</option>)}
+            </select>
           </Campo>
           <Campo rotulo="Ordem" erro={erros.ordem}>
             <input type="number" min={0} value={form.ordem} onChange={(e) => setForm((f) => ({ ...f, ordem: Number(e.target.value) }))} className="campo" />

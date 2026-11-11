@@ -7,6 +7,7 @@ import { Icone } from "@/components/Icone";
 import { Logo } from "@/components/Logo";
 import { api } from "../_lib/api";
 import type { Sessao } from "../_lib/tipos";
+import { PERFIS } from "../_lib/crm";
 
 type Aviso = { id: number; texto: string; tipo: "ok" | "erro" };
 type Ctx = {
@@ -108,7 +109,7 @@ export function Painel({ children }: { children: ReactNode }) {
                   );
                 })}
                 <div className="mt-6 border-t border-white/10 px-3 pt-4 text-sm">
-                  {sessao && <p className="font-semibold">{sessao.nome}<span className="block text-xs text-white/60">{sessao.perfil === "ADMIN" ? "Administrador" : "Editor"}</span></p>}
+                  {sessao && <p className="font-semibold">{sessao.nome}<span className="block text-xs text-white/60">{PERFIS[sessao.perfil]}</span></p>}
                   <div className="mt-3 flex flex-wrap gap-2">
                     <Link href="/" target="_blank" className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Ver site</Link>
                     <button type="button" onClick={sair} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Sair</button>

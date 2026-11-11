@@ -1,6 +1,9 @@
 package br.com.agrojem.api.categoria;
 
+import br.com.agrojem.api.crm.Frente;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
@@ -15,6 +18,9 @@ public class Categoria {
     private String descricao;
     private int ordem;
     private boolean protegida;
+
+    @Enumerated(EnumType.STRING)
+    private Frente frente;
     private Instant atualizadoEm;
 
     protected Categoria() {}
@@ -37,4 +43,6 @@ public class Categoria {
     public int getOrdem() { return ordem; }
     public void setOrdem(int ordem) { this.ordem = ordem; }
     public boolean isProtegida() { return protegida; }
+    public Frente getFrente() { return frente; }
+    public void setFrente(Frente frente) { this.frente = frente; }
 }

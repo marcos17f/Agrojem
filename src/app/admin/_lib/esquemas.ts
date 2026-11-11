@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { LISTA_FRENTES } from "./crm";
 
 /**
  * Validação no navegador com as MESMAS regras do Bean Validation da API (a API valida de novo: nunca confie no front).
@@ -41,6 +42,7 @@ export const esquemaCategoria = z.object({
   nome: texto("o nome", 80),
   descricao: texto("a descrição", 300),
   ordem: z.number().int().min(0, "a ordem não pode ser negativa"),
+  frente: z.enum(LISTA_FRENTES, { message: "escolha a frente" }),
 });
 export type CategoriaForm = z.infer<typeof esquemaCategoria>;
 
@@ -84,9 +86,11 @@ export const esquemaUsuario = z.object({
   nome: texto("o nome", 100),
   email: z.string().trim().email("e-mail inválido").max(160),
   senha: z.string().max(72, "no máximo 72 caracteres"),
-  perfil: z.enum(["ADMIN", "EDITOR"]),
+  perfil: z.enum(["ADMIN", "EDITOR", "VENDEDOR"]),
+  frentes: z.array(z.enum(LISTA_FRENTES)),
   ativo: z.boolean(),
-});
+})
+  .refine((u) => u.perfil !== "VENDEDOR" || u.frentes.length > 0, { path: ["frentes"], message: "escolha pelo menos uma frente" });
 export type UsuarioForm = z.infer<typeof esquemaUsuario>;
 
 /** Erros do Zod no formato { "campo.sub": "mensagem" } (o mesmo do ProblemDetail.campos da API). */

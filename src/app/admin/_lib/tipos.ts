@@ -1,15 +1,17 @@
 import type { Produto } from "@/lib/produtos";
 import type { Loja } from "@/lib/loja";
+import type { Frente } from "./crm";
 
 /** Formatos que a API devolve para o painel (mesmos nomes do back). */
 
-export type Perfil = "ADMIN" | "EDITOR";
+export type Perfil = "ADMIN" | "EDITOR" | "VENDEDOR";
 
 export interface Sessao {
   id: number;
   nome: string;
   email: string;
   perfil: Perfil;
+  frentes: Frente[];
 }
 
 export type ProdutoAdmin = Produto & { id: number; ativo: boolean; destaque: boolean; ordem: number; fotos: Foto[]; versao: number };
@@ -25,6 +27,7 @@ export interface CategoriaAdmin {
   descricao: string;
   ordem: number;
   protegida: boolean;
+  frente: Frente;
 }
 
 export interface PromocaoAdmin {
@@ -47,6 +50,7 @@ export interface UsuarioAdmin {
   nome: string;
   email: string;
   perfil: Perfil;
+  frentes: Frente[];
   ativo: boolean;
   criadoEm: string;
 }

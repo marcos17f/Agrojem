@@ -36,9 +36,9 @@ public class AuthController {
             @NotBlank(message = "informe o e-mail") @Size(max = 160) String email,
             @NotBlank(message = "informe a senha") @Size(max = 72) String senha) {}
 
-    public record SessaoDto(Long id, String nome, String email, Perfil perfil) {
+    public record SessaoDto(Long id, String nome, String email, Perfil perfil, java.util.Set<br.com.agrojem.api.crm.Frente> frentes) {
         static SessaoDto de(Usuario u) {
-            return new SessaoDto(u.getId(), u.getNome(), u.getEmail(), u.getPerfil());
+            return new SessaoDto(u.getId(), u.getNome(), u.getEmail(), u.getPerfil(), java.util.Set.copyOf(u.getFrentes()));
         }
     }
 

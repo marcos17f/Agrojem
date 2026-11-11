@@ -1,19 +1,26 @@
 package br.com.agrojem.api.usuario;
 
+import br.com.agrojem.api.crm.Frente;
+import jakarta.persistence.CollectionTable;
 import jakarta.persistence.Column;
+import jakarta.persistence.ElementCollection;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
 import jakarta.persistence.PrePersist;
 import java.time.Instant;
+import java.util.EnumSet;
+import java.util.Set;
 
 @Entity
 public class Usuario {
-    /** ADMIN: tudo + usuários e loja. EDITOR: produtos, categorias e promoções. */
-    public enum Perfil { ADMIN, EDITOR }
+    /** ADMIN: tudo + usuários e loja. EDITOR: produtos, categorias e promoções. VENDEDOR: funil e clientes das suas frentes. */
+    public enum Perfil { ADMIN, EDITOR, VENDEDOR }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -27,6 +34,13 @@ public class Usuario {
     private Perfil perfil;
 
     private boolean ativo = true;
+
+    /** Frentes que o vendedor atende (EAGER: conjunto pequeno, lido fora de transação na sessão). */
+    @ElementCollection(fetch = FetchType.EAGER)
+    @CollectionTable(name = "usuario_frente", joinColumns = @JoinColumn(name = "usuario_id"))
+    @Column(name = "frente")
+    @Enumerated(EnumType.STRING)
+    private Set<Frente> frentes = EnumSet.noneOf(Frente.class);
 
     /** Tokens emitidos antes disso não valem mais (troca de senha/perfil, desativação). */
     private Instant sessaoDesde = agoraEmSegundos();
@@ -51,6 +65,9 @@ public class Usuario {
     public boolean isAtivo() { return ativo; }
     public void setAtivo(boolean ativo) { this.ativo = ativo; }
     public Instant getCriadoEm() { return criadoEm; }
+    public Set<Frente> getFrentes() { return frentes; }
+    public void setFrentes(Set<Frente> frentes) { this.frentes.clear(); this.frentes.addAll(frentes); }
+    public boolean atende(Frente frente) { return frentes.contains(frente); }
     public Instant getSessaoDesde() { return sessaoDesde; }
 
     /** Derruba todas as sessões abertas deste usuário (o JWT guarda o "iat" em segundos). */

@@ -72,6 +72,7 @@ public class CategoriaController {
         c.setNome(form.nome().trim());
         c.setDescricao(form.descricao().trim());
         c.setOrdem(form.ordem());
+        c.setFrente(form.frente());
         eventos.publishEvent(ConteudoAlterado.de("produtos"));
     }
 

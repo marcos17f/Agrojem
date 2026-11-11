@@ -52,4 +52,15 @@ public abstract class TesteIntegracao {
     protected Cookie admin() throws Exception {
         return login("admin@teste.local", "senha-de-teste-123");
     }
+
+    /** Cria um usuário (e-mail único por chamada: o contexto é compartilhado entre as classes) e devolve a sessão dele. */
+    protected Cookie novoUsuario(String perfil, String... frentes) throws Exception {
+        String email = perfil.toLowerCase() + "-" + java.util.UUID.randomUUID().toString().substring(0, 8) + "@teste.local";
+        String lista = String.join(",", java.util.Arrays.stream(frentes).map(f -> "\"" + f + "\"").toList());
+        mvc.perform(post("/v1/admin/usuarios").cookie(admin()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"" + perfil + " de teste\",\"email\":\"" + email + "\",\"senha\":\"senha-de-teste-123\",\"perfil\":\""
+                                + perfil + "\",\"frentes\":[" + lista + "],\"ativo\":true}"))
+                .andExpect(status().isCreated());
+        return login(email, "senha-de-teste-123");
+    }
 }
