@@ -55,6 +55,7 @@ O Flyway cria as tabelas e carrega o catálogo atual (32 produtos, 8 categorias,
 | `API_URL` | Endereço da API; só o servidor do site usa |
 | `REVALIDATE_SECRET` | Senha do webhook de atualização; igual à da API |
 | `NEXT_PUBLIC_GA_ID` | ID do GA4; só carrega depois do aceite de cookies |
+| `NAO_INDEXAR` | `1` só em homologação: o Google não indexa a cópia do site |
 
 As da API estão comentadas em [`api/.env.example`](api/.env.example). Nenhum segredo vai para o navegador.
 
@@ -111,8 +112,25 @@ Os testes do painel criam e depois desativam um produto e uma promoção de test
 - `sitemap.xml` (inclui produtos novos), `robots.txt` (bloqueia `/admin`), `manifest.webmanifest`
 - HTML gerado no servidor, imagens WebP em 3 tamanhos, `lang="pt-BR"`
 
+## Ambientes: dev → homologação → produção
+
+| | Dev | Homologação | Produção |
+|---|---|---|---|
+| Site | `localhost:3000` | domínio próprio (ex.: `homolog.` + domínio) com `NAO_INDEXAR=1` | domínio oficial |
+| API + banco | Docker local | instância e banco **próprios** | instância e banco de produção (backup diário) |
+| Fotos | pasta local | bucket R2 **separado** | bucket R2 de produção |
+| Segredos | os de exemplo | próprios, **diferentes** dos de produção | próprios |
+| GA4 | vazio | vazio (não suja as métricas) | ID real |
+| Dados | seed | seed + dados fictícios (telefone `(00) 90000-000N`, nenhum CPF) | reais |
+
+Fluxo: branch → CI verde (API, site e E2E) → publicar em homologação e conferir o checklist abaixo → o tech lead publica em produção.
+Homologação **nunca** aponta para o banco, o bucket ou os segredos de produção.
+
+`NAO_INDEXAR=1` (só no site de homologação, já no build): `robots.txt` bloqueia tudo e toda resposta sai com `X-Robots-Tag: noindex`.
+
 ## Antes de publicar
 
+- [ ] CI verde no commit que vai subir e o mesmo commit conferido em homologação
 - [ ] Preencher os `PENDENTE`: domínio (`NEXT_PUBLIC_SITE_URL`, `SITE_URL`, `CORS_ORIGENS`), ID do GA4, horário, cidades atendidas e coordenadas da loja
 - [ ] Gerar segredos próprios (`openssl rand -hex 32`) para `JWT_SEGREDO`, `REVALIDATE_SECRET` e `IP_SEGREDO`. A API não sobe em produção com os de exemplo
 - [ ] Senha forte do primeiro administrador (10+ caracteres) e remover usuários de teste
