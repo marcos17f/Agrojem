@@ -37,3 +37,60 @@ jobs:
       - run: npx tsc --noEmit
       # sem API_URL o build usa os dados de reserva (src/lib/produtos.ts e site.ts)
       - run: npm run build
+
+  # Ponta a ponta com banco zerado: painel → API → webhook → site → link do WhatsApp (e2e/painel.spec.ts).
+  e2e:
+    needs: [api, site]
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: agrojem
+          POSTGRES_USER: agrojem
+          POSTGRES_PASSWORD: agrojem
+        ports: ["5432:5432"]
+        options: --health-cmd "pg_isready -U agrojem" --health-interval 5s --health-retries 10
+    env:
+      # valores só de teste (banco descartável do CI); nenhum segredo real
+      ADMIN_EMAIL: admin@e2e.local
+      ADMIN_SENHA: senha-do-ci-e2e-123
+      E2E_EMAIL: admin@e2e.local
+      E2E_SENHA: senha-do-ci-e2e-123
+      REVALIDATE_SECRET: segredo-do-ci-so-para-teste-e2e
+      SITE_URL: http://localhost:3000
+      API_URL: http://localhost:8080
+      BASE_URL: http://localhost:3000
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Sobe a API
+        working-directory: api
+        run: |
+          ./mvnw -B -q package -DskipTests
+          nohup java -jar target/api-*.jar > ../api.log 2>&1 &
+          curl -sf --retry 30 --retry-delay 2 --retry-all-errors http://localhost:8080/actuator/health
+      - name: Sobe o site (build com os dados da API)
+        run: |
+          npm ci
+          npm run build
+          nohup npm start > site.log 2>&1 &
+          curl -sf --retry 30 --retry-delay 2 --retry-all-errors -o /dev/null http://localhost:3000/
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test e2e/painel.spec.ts --project=desktop
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-falha
+          path: |
+            api.log
+            site.log
+            test-results/
