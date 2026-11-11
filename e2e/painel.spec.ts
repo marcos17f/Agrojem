@@ -60,11 +60,14 @@ test("cadastro no painel chega ao site e ao WhatsApp", async ({ page, context },
     await page.getByRole("button", { name: `Adicionar ${nome} ao orçamento` }).click();
     await page.goto("/orcamento/");
     await page.getByLabel("Nome *").fill("Cliente Teste");
+    await page.getByLabel("WhatsApp com DDD *").fill(`(00) 9${String(Date.now()).slice(-8)}`); // fictício (DDD 00)
     await page.getByLabel("Cidade *").fill("Bom Jesus – PI");
     const [whats] = await Promise.all([page.waitForEvent("popup"), page.getByRole("button", { name: "Enviar orçamento" }).click()]);
+    await whats.waitForURL(/wa\.me/); // a aba abre no clique e recebe o link quando o pedido é registrado
     const texto = decodeURIComponent(new URL(whats.url()).searchParams.get("text") ?? "");
-    expect(whats.url()).toContain("https://wa.me/");
+    expect(texto).toMatch(/Pedido de orçamento nº \d+/);
     expect(texto).toContain(`1x ${nome}`);
+    await expect(page.getByRole("status").filter({ hasText: /Pedido nº \d+ registrado/ })).toBeVisible();
   });
 
   await test.step("limpeza: desativa o produto de teste (não pode sobrar no catálogo)", async () => {

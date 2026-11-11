@@ -54,7 +54,7 @@ public class SegurancaConfig {
                 .headers(h -> h.referrerPolicy(r -> r.policy(ReferrerPolicy.NO_REFERRER)))
                 .authorizeHttpRequests(a -> a
                         .requestMatchers(HttpMethod.GET, "/v1/produtos/**", "/v1/categorias", "/v1/promocoes/ativas", "/v1/loja", "/v1/redirecionamentos/**", "/imagens/**").permitAll()
-                        .requestMatchers(HttpMethod.POST, "/v1/eventos/clique-whatsapp", "/v1/auth/login", "/v1/auth/logout").permitAll()
+                        .requestMatchers(HttpMethod.POST, "/v1/eventos/clique-whatsapp", "/v1/orcamentos", "/v1/auth/login", "/v1/auth/logout").permitAll()
                         .requestMatchers("/actuator/health", "/v3/api-docs/**", "/docs", "/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/v1/admin/loja").hasAnyRole("ADMIN", "EDITOR") // EDITOR também lê (formulários usam o WhatsApp)
                         .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**", "/v1/admin/crm/configuracao/**").hasRole("ADMIN")

@@ -27,9 +27,9 @@ Cada bloco é um commit; `./mvnw verify`, lint, `tsc` e build verdes antes de fe
 - [x] T17 Testes de integração de cada regra da spec (US2, US4, US5)
 
 ## Etapa 5 — Pedido do site
-- [ ] T18 `POST /v1/orcamentos`: validação, divisão por frente, carteira, idempotência, honeypot, limites, corpo
-- [ ] T19 `ListaOrcamento`: WhatsApp, aceite, honeypot, número do pedido no WhatsApp, fallback
-- [ ] T20 Testes de integração (US1) e ajuste do E2E do orçamento
+- [x] T18 `POST /v1/orcamentos`: validação, divisão por frente, carteira, idempotência, honeypot, limites, corpo
+- [x] T19 `ListaOrcamento`: WhatsApp, aceite, honeypot, número do pedido no WhatsApp, fallback
+- [x] T20 Testes de integração (US1) e ajuste do E2E do orçamento
 
 ## Etapa 6 — Painel: Funil
 - [ ] T21 Tipos e esquemas Zod do CRM
