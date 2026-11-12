@@ -93,6 +93,56 @@ export const esquemaUsuario = z.object({
   .refine((u) => u.perfil !== "VENDEDOR" || u.frentes.length > 0, { path: ["frentes"], message: "escolha pelo menos uma frente" });
 export type UsuarioForm = z.infer<typeof esquemaUsuario>;
 
+// ---------- CRM (mesmas regras dos records da API em crm/*Dtos.java) ----------
+
+const dinheiro = (rotulo: string) =>
+  z.number({ message: `informe ${rotulo}` }).refine((v) => Number.isFinite(v), `informe ${rotulo}`)
+    .refine((v) => v > 0, "o valor precisa ser maior que zero")
+    .refine((v) => Math.round(v * 100) === v * 100, "valor com até 2 casas decimais");
+const data = (mensagem: string) => z.string().regex(/^\d{4}-\d{2}-\d{2}$/, mensagem);
+
+export const esquemaProposta = z.object({ valor: dinheiro("o valor total"), validade: data("informe a validade") });
+export const esquemaGanho = z.object({
+  valorFinal: dinheiro("o valor final"),
+  formaPagamento: z.enum(["PIX", "BOLETO", "CARTAO", "FINANCIAMENTO", "BARTER", "OUTRO"], { message: "escolha a forma de pagamento" }),
+  entregaPrevista: data("informe a data prevista de entrega"),
+});
+export const esquemaPerdido = z
+  .object({ motivo: z.enum(["PRECO", "PRAZO", "CONCORRENTE", "SEM_RESPOSTA", "SEM_CREDITO", "DESISTIU", "OUTRO"], { message: "escolha o motivo" }), texto: opcional(300) })
+  .refine((p) => p.motivo !== "OUTRO" || p.texto.length > 0, { path: ["texto"], message: "descreva o motivo" });
+export const esquemaReabrir = z.object({ justificativa: texto("a justificativa", 300) });
+
+export const esquemaCliente = z.object({
+  nome: texto("o nome", 120),
+  whatsapp: z.string().refine((w) => /^\d{10,13}$/.test(w.replace(/\D/g, "")), "WhatsApp inválido: informe DDD + número"),
+  cidade: texto("a cidade", 80),
+  uf: z.string().regex(/^$|^[A-Z]{2}$/, "UF com 2 letras maiúsculas"),
+  fazendas: opcional(300),
+  culturas: z.array(z.enum(["SOJA", "MILHO", "ALGODAO", "FEIJAO", "FRUTICULTURA", "PASTAGEM", "OUTRA"])).max(7),
+  areaHa: z.number().min(0, "a área não pode ser negativa").optional(),
+  origem: z.enum(["SITE", "WHATSAPP", "TELEFONE", "BALCAO", "VISITA", "INDICACAO"], { message: "escolha a origem" }),
+  aceitaPromocoes: z.boolean(),
+  vendedorId: z.number().int().optional(),
+  versao: z.number().int().optional(),
+});
+export type ClienteForm = z.infer<typeof esquemaCliente>;
+
+const itemOrcamento = z.object({
+  produtoSlug: z.string().optional(),
+  produtoNome: opcional(120),
+  quantidade: z.number().int().min(1, "quantidade mínima 1").max(9999, "quantidade máxima 9999"),
+}).refine((i) => !!i.produtoSlug || i.produtoNome.length > 0, { path: ["produtoNome"], message: "informe o produto" });
+
+export const esquemaNovoOrcamento = z.object({
+  clienteId: z.number({ message: "escolha o cliente" }).int(),
+  frente: z.enum(LISTA_FRENTES, { message: "escolha a frente" }),
+  origem: z.enum(["WHATSAPP", "TELEFONE", "BALCAO", "VISITA", "INDICACAO"], { message: "escolha a origem" }),
+  itens: z.array(itemOrcamento).min(1, "inclua pelo menos um item").max(50, "no máximo 50 itens"),
+  observacao: opcional(1000),
+  vendedorId: z.number().int().optional(),
+});
+export type NovoOrcamentoForm = z.infer<typeof esquemaNovoOrcamento>;
+
 /** Erros do Zod no formato { "campo.sub": "mensagem" } (o mesmo do ProblemDetail.campos da API). */
 export function errosDe(erro: z.ZodError): Record<string, string> {
   const campos: Record<string, string> = {};

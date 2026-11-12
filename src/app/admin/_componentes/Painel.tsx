@@ -6,7 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Icone } from "@/components/Icone";
 import { Logo } from "@/components/Logo";
 import { api } from "../_lib/api";
-import type { Sessao } from "../_lib/tipos";
+import type { Perfil, Sessao } from "../_lib/tipos";
 import { PERFIS } from "../_lib/crm";
 
 type Aviso = { id: number; texto: string; tipo: "ok" | "erro" };
@@ -25,15 +25,17 @@ export function usePainel(): Ctx {
   return ctx;
 }
 
-const menu = [
-  { href: "/admin/", rotulo: "Início", icone: "software" },
-  { href: "/admin/produtos/", rotulo: "Produtos", icone: "lista" },
-  { href: "/admin/categorias/", rotulo: "Categorias", icone: "folha" },
-  { href: "/admin/promocoes/", rotulo: "Promoções", icone: "check" },
-  { href: "/admin/metricas/", rotulo: "Métricas", icone: "zap" },
-  { href: "/admin/loja/", rotulo: "Loja", icone: "pin", soAdmin: true },
-  { href: "/admin/usuarios/", rotulo: "Usuários", icone: "controle", soAdmin: true },
-] as const;
+/** Menu por perfil. É só atalho: quem barra de verdade é a API (403), conferindo o perfil em cada chamada. */
+const menu: { href: string; rotulo: string; icone: Parameters<typeof Icone>[0]["nome"]; perfis: Perfil[] }[] = [
+  { href: "/admin/", rotulo: "Início", icone: "software", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/funil/", rotulo: "Funil de vendas", icone: "seta", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/produtos/", rotulo: "Produtos", icone: "lista", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/categorias/", rotulo: "Categorias", icone: "folha", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/promocoes/", rotulo: "Promoções", icone: "check", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/metricas/", rotulo: "Métricas", icone: "zap", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/loja/", rotulo: "Loja", icone: "pin", perfis: ["ADMIN"] },
+  { href: "/admin/usuarios/", rotulo: "Usuários", icone: "controle", perfis: ["ADMIN"] },
+];
 
 /**
  * Casca do painel. Fica numa camada de tela cheia por cima do layout do site, assim o painel não precisou
@@ -98,7 +100,7 @@ export function Painel({ children }: { children: ReactNode }) {
               </div>
               <nav className={`${menuAberto ? "block" : "hidden"} px-3 pb-4 lg:block`} aria-label="Painel">
                 <p className="rotulo px-3 pb-2 text-broto">Painel</p>
-                {menu.filter((m) => !("soAdmin" in m) || sessao?.perfil === "ADMIN").map((m) => {
+                {menu.filter((m) => sessao && m.perfis.includes(sessao.perfil)).map((m) => {
                   // "Início" (/admin/) é prefixo de tudo: só fica ativo na própria página
                   const ativo = m.href === "/admin/" ? caminho.replace(/\/$/, "") === "/admin" : caminho.startsWith(m.href);
                   return (

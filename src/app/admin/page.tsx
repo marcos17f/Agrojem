@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Titulo, usePainel } from "./_componentes/Painel";
 import { api, mensagemDe } from "./_lib/api";
@@ -21,9 +22,13 @@ interface Dados {
 /** Tela inicial do painel: o que está trazendo cliente e o que precisa de atenção. Só lê o que as outras telas já usam. */
 export default function AdminInicio() {
   const { avisar, sessao } = usePainel();
+  const router = useRouter();
   const [dados, setDados] = useState<Dados | null>(null);
 
   useEffect(() => {
+    if (!sessao) return;
+    // o vendedor não vê catálogo nem métricas: a tela dele é o funil
+    if (sessao.perfil === "VENDEDOR") return router.replace("/admin/funil/");
     Promise.all([
       api<Metricas>("/admin/metricas?dias=30"),
       api<ProdutoAdmin[]>("/admin/produtos"),
@@ -32,7 +37,7 @@ export default function AdminInicio() {
     ])
       .then(([metricas, produtos, promocoes, loja]) => setDados({ metricas, produtos, promocoes, loja }))
       .catch((e) => avisar(mensagemDe(e), "erro"));
-  }, [avisar]);
+  }, [avisar, sessao, router]);
 
   const primeiroNome = sessao?.nome.split(" ")[0];
 

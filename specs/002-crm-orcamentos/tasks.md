@@ -32,10 +32,10 @@ Cada bloco é um commit; `./mvnw verify`, lint, `tsc` e build verdes antes de fe
 - [x] T20 Testes de integração (US1) e ajuste do E2E do orçamento
 
 ## Etapa 6 — Painel: Funil
-- [ ] T21 Tipos e esquemas Zod do CRM
-- [ ] T22 Tela Funil (Kanban) com números, filtros, Meu foco, colunas recolhíveis, alertas, ações e janelas
-- [ ] T23 Tela "+ Novo orçamento"
-- [ ] T24 Menu por perfil
+- [x] T21 Tipos e esquemas Zod do CRM
+- [x] T22 Tela Funil (Kanban) com números, filtros, Meu foco, colunas recolhíveis, alertas, ações e janelas
+- [x] T23 Tela "+ Novo orçamento"
+- [x] T24 Menu por perfil
 
 ## Etapa 7 — Painel: Clientes e configurações
 - [ ] T25 Lista e ficha de cliente, transferência de carteira
