@@ -79,7 +79,7 @@ export default async function Home() {
           },
           {
             nome: "Agrojem e Multigrãos",
-            midia: { tipo: "imagem", src: "/img/hero-marca-pulverizando.webp", alt: "Drone agrícola DJI Agras pulverizando lavoura de milho" },
+            midia: { tipo: "imagem", src: "/img/hero-marca-campo.webp", alt: "Drone agrícola DJI Agras pulverizando lavoura ao pé da serra" },
             conteudo: (
     <div className="grid items-end gap-10 lg:grid-cols-[1.4fr_1fr]">
       <div className="space-y-7">

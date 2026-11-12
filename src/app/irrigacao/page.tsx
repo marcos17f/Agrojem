@@ -39,14 +39,15 @@ export default async function IrrigacaoPage() {
   const { site } = await carregarSite();
   const [itens, todos, cats] = await Promise.all([produtosDaCategoria("irrigacao"), produtos(), categorias()]);
   // Linhas do catálogo de irrigação: categorias com produto da Multigrãos, fora a vitrine "irrigacao" acima, madeira e insumos.
-  const fora = ["irrigacao", "madeira", "insumos"];
+  const projetos = todos.filter((p) => p.categoria === "projetos-de-irrigacao");
+  const fora = ["irrigacao", "madeira", "insumos", "projetos-de-irrigacao"];
   const grupos = Object.groupBy(todos.filter((p) => p.divisao === "multigraos" && !fora.includes(p.categoria)), (p) => p.categoria);
   const linhas = Object.keys(cats).filter((c) => grupos[c]).map((c) => [c, grupos[c]] as const);
   return (
     <>
       <HeroInterno rotulo="Multigrãos Irrigação" titulo={<>Sua lavoura não precisa de mais água. <span className="text-sky-300">Precisa de mais eficiência.</span></>} texto="Sistemas de irrigação para lavouras, distribuição de água para gado, projetos, instalação e assistência técnica no sul do Piauí.">
         <div className="flex flex-wrap gap-3 pt-2">
-          <a href="#projeto" className="btn-broto">Solicitar meu projeto <Icone nome="seta" className="size-4" /></a>
+          <a href={projetos.length ? "#projetos" : "#projeto"} className="btn-broto">Ver projetos de irrigação <Icone nome="seta" className="size-4" /></a>
           <a href={linkSetor("irrigacao", site.whatsapp)} target="_blank" rel="noopener" className="btn-claro"><Icone nome="zap" className="size-4" /> Falar no WhatsApp</a>
         </div>
       </HeroInterno>
@@ -63,6 +64,18 @@ export default async function IrrigacaoPage() {
           ))}
         </div>
       </section>
+
+      {projetos.length > 0 && (
+        <section id="projetos" className="scroll-mt-20 bg-palha/60 py-24">
+          <div className="container-site">
+            <TituloSecao rotulo="Projetos de irrigação" titulo="Projeto sob medida para a sua área" texto="Lavoura, jardim, campo de futebol ou pista: a gente dimensiona, fornece o material, instala e acompanha." />
+            <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {projetos.map((p) => <CardProduto key={p.slug} produto={p} />)}
+            </div>
+            <a href="#projeto" className="btn-escuro mt-10">Pedir um projeto para a minha área <Icone nome="seta" className="size-4" /></a>
+          </div>
+        </section>
+      )}
 
       <section className="bg-anil py-24 text-white">
         <div className="container-site grid items-center gap-12 lg:grid-cols-2">
