@@ -1,0 +1,39 @@
+# API no Render (plano grátis) com banco no Neon. No Render: New → Blueprint → este repositório.
+# Os campos "sync: false" são pedidos na tela do Render; nada de segredo fica no código.
+services:
+  - type: web
+    name: agrojem-api
+    runtime: docker
+    plan: free
+    region: virginia # mesma região do banco no Neon (AWS us-east-1)
+    rootDir: api
+    branch: main
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: PORT
+        value: "8080"
+      - key: SERVER_PORT
+        value: "8080"
+      # o plano grátis tem 512 MB: limita a JVM para não ser derrubada por falta de memória
+      - key: JAVA_TOOL_OPTIONS
+        value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k"
+      - key: SITE_URL
+        value: https://agrojem.vercel.app
+      - key: CORS_ORIGENS
+        value: https://agrojem.vercel.app
+      - key: JWT_SEGREDO
+        generateValue: true
+      - key: IP_SEGREDO
+        generateValue: true
+      - key: DATABASE_URL # jdbc:postgresql://<host do Neon>/<banco>?sslmode=require
+        sync: false
+      - key: DATABASE_USER
+        sync: false
+      - key: DATABASE_PASSWORD
+        sync: false
+      - key: REVALIDATE_SECRET # o mesmo valor configurado na Vercel
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_SENHA
+        sync: false
