@@ -44,3 +44,16 @@ services:
         sync: false
       - key: ADMIN_SENHA
         sync: false
+      # fotos do painel no Cloudflare R2 (bucket agrojem-fotos): não somem quando a API reinicia
+      - key: IMAGENS_ARMAZENAMENTO
+        value: r2
+      - key: R2_BUCKET
+        value: agrojem-fotos
+      - key: R2_ENDPOINT # https://<id da conta>.r2.cloudflarestorage.com
+        sync: false
+      - key: IMAGENS_URL_PUBLICA # endereço público do bucket (r2.dev ou domínio próprio)
+        sync: false
+      - key: R2_ACCESS_KEY # token do R2 com permissão só neste bucket
+        sync: false
+      - key: R2_SECRET_KEY
+        sync: false
