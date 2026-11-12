@@ -31,6 +31,10 @@
   "paisagismo-e-jardim": {
    "nome": "Paisagismo e jardim",
    "descricao": "Caixas de válvula, jardins verticais e acessórios de paisagismo."
+  },
+  "projetos-de-irrigacao": {
+   "nome": "Projetos de irrigação",
+   "descricao": "Projeto sob medida para lavoura, jardim, campo de futebol e pistas, com instalação e assistência."
   }
  },
  "produtos": [
@@ -46,7 +50,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adaptador-100-x-4-viqua.webp"
   },
   {
    "slug": "adaptador-75-x-2-1-2-viqua",
@@ -60,7 +65,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adaptador-75-x-2-1-2-viqua.webp"
   },
   {
    "slug": "adaptador-75-x-3-viqua",
@@ -74,7 +80,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adaptador-75-x-3-viqua.webp"
   },
   {
    "slug": "adesivo-pvc-branco-175-gr-c-pincel-pisafix",
@@ -88,7 +95,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adesivo-pvc-branco-175-gr-c-pincel-pisafix.webp"
   },
   {
    "slug": "adesivo-pvc-branco-850-gr-pisafix",
@@ -102,7 +110,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adesivo-pvc-branco-850-gr-pisafix.webp"
   },
   {
    "slug": "adesivo-pvc-branco-bisnaga-17gr-pisafix",
@@ -116,7 +125,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adesivo-pvc-branco-bisnaga-17gr-pisafix.webp"
   },
   {
    "slug": "adesivo-pvc-branco-bisnaga-75gr-pisafix",
@@ -130,7 +140,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adesivo-pvc-branco-bisnaga-75gr-pisafix.webp"
   },
   {
    "slug": "adesivo-pvc-extra-forte-vermelho-175-gr-c-pincel-pisafix",
@@ -144,7 +155,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adesivo-pvc-extra-forte-vermelho-175-gr-c-pincel-pisafix.webp"
   },
   {
    "slug": "adesivo-pvc-extra-forte-vermelho-850-gr-pisafix",
@@ -158,7 +170,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-adesivo-pvc-extra-forte-vermelho-850-gr-pisafix.webp"
   },
   {
    "slug": "cap-soldavel-100mm-viqua",
@@ -172,7 +185,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-cap-soldavel-100mm-viqua.webp"
   },
   {
    "slug": "cap-soldavel-50mm-viqua",
@@ -186,7 +200,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-cap-soldavel-50mm-viqua.webp"
   },
   {
    "slug": "conector-inicial-santeno-rosca-3-4",
@@ -200,7 +215,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-conector-inicial-santeno-rosca-3-4.webp"
   },
   {
    "slug": "curva-90-50mm-bb-viqua",
@@ -214,7 +230,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-curva-90-50mm-bb-viqua.webp"
   },
   {
    "slug": "filtro-aytok-3-bsp-40m-h-130-micron",
@@ -228,7 +245,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-filtro-aytok-3-bsp-40m-h-130-micron.webp"
   },
   {
    "slug": "filtro-fld-disco-1-120-mesh",
@@ -242,7 +260,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-filtro-fld-disco-1-120-mesh.webp"
   },
   {
    "slug": "filtro-fld-disco-3-4",
@@ -256,7 +275,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-filtro-fld-disco-3-4.webp"
   },
   {
    "slug": "filtro-fle-disco-1-1-2",
@@ -270,7 +290,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-filtro-fle-disco-1-1-2.webp"
   },
   {
    "slug": "filtro-flf-disco-1-1-2",
@@ -284,7 +305,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-filtro-flf-disco-1-1-2.webp"
   },
   {
    "slug": "filtro-flf-disco-2",
@@ -298,7 +320,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-filtro-flf-disco-2.webp"
   },
   {
    "slug": "fim-de-linha-para-santeno",
@@ -312,7 +335,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-fim-de-linha-para-santeno.webp"
   },
   {
    "slug": "fita-perfurada-santeno-i-15-cm",
@@ -326,7 +350,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-fita-perfurada-santeno-i-15-cm.webp"
   },
   {
    "slug": "fita-perfurada-santeno-2-15-cm",
@@ -340,7 +365,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-fita-perfurada-santeno-2-15-cm.webp"
   },
   {
    "slug": "fita-veda-rosca-18-x-25-metros-pisafix",
@@ -354,7 +380,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-fita-veda-rosca-18-x-25-metros-pisafix.webp"
   },
   {
    "slug": "fita-veda-rosca-18-x-50-metros-pisafix",
@@ -368,7 +395,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-fita-veda-rosca-18-x-50-metros-pisafix.webp"
   },
   {
    "slug": "injetor-venturi-1-viqua",
@@ -382,7 +410,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-injetor-venturi-1-viqua.webp"
   },
   {
    "slug": "joelho-75mm-bb-viqua",
@@ -396,7 +425,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-joelho-75mm-bb-viqua.webp"
   },
   {
    "slug": "joelho-para-santeno",
@@ -410,7 +440,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-joelho-para-santeno.webp"
   },
   {
    "slug": "junta-borracha-vedacao-irriga-ep-es-2-polegadas",
@@ -424,7 +455,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-junta-borracha-vedacao-irriga-ep-es-2-polegadas.webp"
   },
   {
    "slug": "junta-borracha-vedacao-irriga-ep-es-3-polegadas",
@@ -438,7 +470,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-junta-borracha-vedacao-irriga-ep-es-3-polegadas.webp"
   },
   {
    "slug": "junta-borracha-vedacao-irriga-ep-es-4-polegadas",
@@ -452,7 +485,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-junta-borracha-vedacao-irriga-ep-es-4-polegadas.webp"
   },
   {
    "slug": "luva-de-correr-irriga-jir-pn80-100mm",
@@ -466,7 +500,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-de-correr-irriga-jir-pn80-100mm.webp"
   },
   {
    "slug": "luva-de-correr-irriga-jir-pn80-50mm",
@@ -480,7 +515,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-de-correr-irriga-jir-pn80-50mm.webp"
   },
   {
    "slug": "luva-de-correr-irriga-jir-pn80-75mm",
@@ -494,7 +530,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-de-correr-irriga-jir-pn80-75mm.webp"
   },
   {
    "slug": "luva-irriga-lf-pn80-100mm",
@@ -508,7 +545,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-irriga-lf-pn80-100mm.webp"
   },
   {
    "slug": "luva-irriga-lf-pn80-50mm",
@@ -522,7 +560,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-irriga-lf-pn80-50mm.webp"
   },
   {
    "slug": "luva-irriga-lf-pn80-75mm",
@@ -536,7 +575,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-irriga-lf-pn80-75mm.webp"
   },
   {
    "slug": "luva-red-100-x-50-viqua",
@@ -550,7 +590,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-red-100-x-50-viqua.webp"
   },
   {
    "slug": "luva-red-100-x-75-viqua",
@@ -564,7 +605,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-red-100-x-75-viqua.webp"
   },
   {
    "slug": "luva-red-75-x-50-viqua",
@@ -578,7 +620,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-luva-red-75-x-50-viqua.webp"
   },
   {
    "slug": "pasta-lubrificante-bisnaga-400gr-pisafix",
@@ -592,7 +635,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-pasta-lubrificante-bisnaga-400gr-pisafix.webp"
   },
   {
    "slug": "ponta-femea-engate-roscavel-2-polegadas",
@@ -606,7 +650,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-ponta-femea-engate-roscavel-2-polegadas.webp"
   },
   {
    "slug": "ponta-femea-engate-roscavel-3-polegadas",
@@ -620,7 +665,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-ponta-femea-engate-roscavel-3-polegadas.webp"
   },
   {
    "slug": "ponta-macho-engate-roscavel-2-polegadas",
@@ -634,7 +680,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-ponta-macho-engate-roscavel-2-polegadas.webp"
   },
   {
    "slug": "ponta-macho-engate-roscavel-3-polegadas",
@@ -648,7 +695,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-ponta-macho-engate-roscavel-3-polegadas.webp"
   },
   {
    "slug": "registro-inicial-para-santeno-rosca-3-4",
@@ -662,7 +710,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-registro-inicial-para-santeno-rosca-3-4.webp"
   },
   {
    "slug": "saida-aspersor-ep-2-x-1-tigre",
@@ -676,7 +725,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-saida-aspersor-ep-2-x-1-tigre.webp"
   },
   {
    "slug": "saida-aspersor-ep-3-x-1-1-2-tigre",
@@ -690,7 +740,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-saida-aspersor-ep-3-x-1-1-2-tigre.webp"
   },
   {
    "slug": "te-soldavel-100mm-viqua",
@@ -704,7 +755,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-te-soldavel-100mm-viqua.webp"
   },
   {
    "slug": "te-soldavel-50mm-viqua",
@@ -718,7 +770,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-te-soldavel-50mm-viqua.webp"
   },
   {
    "slug": "te-soldavel-75mm-viqua",
@@ -732,7 +785,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-te-soldavel-75mm-viqua.webp"
   },
   {
    "slug": "uniao-para-santeno",
@@ -746,7 +800,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-uniao-para-santeno.webp"
   },
   {
    "slug": "valvula-de-pe-roscavel-1-1-2-viqua",
@@ -760,7 +815,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-valvula-de-pe-roscavel-1-1-2-viqua.webp"
   },
   {
    "slug": "valvula-de-pe-roscavel-3-4-viqua",
@@ -774,7 +830,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-valvula-de-pe-roscavel-3-4-viqua.webp"
   },
   {
    "slug": "valvula-de-pe-roscavel-1-viqua",
@@ -788,7 +845,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-valvula-de-pe-roscavel-1-viqua.webp"
   },
   {
    "slug": "valvula-de-pe-roscavel-2-viqua",
@@ -802,7 +860,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-valvula-de-pe-roscavel-2-viqua.webp"
   },
   {
    "slug": "conector-inicial-1-2-para-microtubo-minidrip",
@@ -816,7 +875,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-conector-inicial-1-2-para-microtubo-minidrip.webp"
   },
   {
    "slug": "caixa-de-valvula-circular-10",
@@ -830,7 +890,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-caixa-de-valvula-circular-10.webp"
   },
   {
    "slug": "caixa-de-valvula-circular-6",
@@ -844,7 +905,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-caixa-de-valvula-circular-6.webp"
   },
   {
    "slug": "conexao-flexivel-articulada-30cm-x-1-2",
@@ -858,7 +920,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-conexao-flexivel-articulada-30cm-x-1-2.webp"
   },
   {
    "slug": "conexao-flexivel-articulada-30cm-x-3-4",
@@ -872,7 +935,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-conexao-flexivel-articulada-30cm-x-3-4.webp"
   },
   {
    "slug": "controlador-bluetooth-btt-201-2-setores-hunter",
@@ -886,7 +950,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-controlador-bluetooth-btt-201-2-setores-hunter.webp"
   },
   {
    "slug": "controlador-bluetooth-btt-101-para-torneira-3-4",
@@ -900,7 +965,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-controlador-bluetooth-btt-101-para-torneira-3-4.webp"
   },
   {
    "slug": "kit-vaso-autoirrigavel-preto",
@@ -914,7 +980,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-kit-vaso-autoirrigavel-preto.webp"
   },
   {
    "slug": "modulo-para-jardim-vertical-plastwall-12-litros-preto-2",
@@ -928,7 +995,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-modulo-para-jardim-vertical-plastwall-12-litros-preto-2.webp"
   },
   {
    "slug": "sensor-de-chuva-mini-click-hunter-nf",
@@ -942,7 +1010,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "folha"
+   "icone": "folha",
+   "imagem": "/img/irr-sensor-de-chuva-mini-click-hunter-nf.webp"
   },
   {
    "slug": "tubo-gotejador-minidrip-6mm-15cm-15-l-h-rolo-com-15-metros-irritec",
@@ -956,7 +1025,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-minidrip-6mm-15cm-15-l-h-rolo-com-15-metros-irritec.webp"
   },
   {
    "slug": "tubo-gotejador-minidrip-6mm-30cm-14-l-h-rolo-com-15-metros-irritec",
@@ -970,7 +1040,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-minidrip-6mm-30cm-14-l-h-rolo-com-15-metros-irritec.webp"
   },
   {
    "slug": "valvula-eletrica-pgv-1-controle-fluxo-hunter",
@@ -984,7 +1055,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-valvula-eletrica-pgv-1-controle-fluxo-hunter.webp"
   },
   {
    "slug": "aspersor-agropolo-is30-er-50x46mm",
@@ -998,7 +1070,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-agropolo-is30-er-50x46mm.webp"
   },
   {
    "slug": "aspersor-agropolo-ny30-er-40x30mm",
@@ -1012,7 +1085,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-agropolo-ny30-er-40x30mm.webp"
   },
   {
    "slug": "aspersor-masterjet-3-4-femea-25-x-35-viqua",
@@ -1026,7 +1100,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-masterjet-3-4-femea-25-x-35-viqua.webp"
   },
   {
    "slug": "aspersor-p3-agrojet-rosca-1-2",
@@ -1040,7 +1115,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-p3-agrojet-rosca-1-2.webp"
   },
   {
    "slug": "aspersor-p5-agrojet-rosca-1-2",
@@ -1054,7 +1130,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-p5-agrojet-rosca-1-2.webp"
   },
   {
    "slug": "aspersor-pgj-04",
@@ -1068,7 +1145,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-pgj-04.webp"
   },
   {
    "slug": "aspersor-pgp-04-adj",
@@ -1082,7 +1160,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-pgp-04-adj.webp"
   },
   {
    "slug": "aspersor-pgp-04-ultra",
@@ -1096,7 +1175,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-pgp-04-ultra.webp"
   },
   {
    "slug": "aspersor-plast-ir-1612-setorial-1-2-36mm",
@@ -1110,7 +1190,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-plast-ir-1612-setorial-1-2-36mm.webp"
   },
   {
    "slug": "aspersor-plast-ir-1612-setorial-1-2-40mm",
@@ -1124,7 +1205,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-plast-ir-1612-setorial-1-2-40mm.webp"
   },
   {
    "slug": "aspersor-plona-pa-100",
@@ -1138,7 +1220,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-plona-pa-100.webp"
   },
   {
    "slug": "aspersor-plona-pa-150",
@@ -1152,7 +1235,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-plona-pa-150.webp"
   },
   {
    "slug": "aspersor-plona-pa-150-dt",
@@ -1166,7 +1250,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-plona-pa-150-dt.webp"
   },
   {
    "slug": "aspersor-pop-up-ps-ultra-04-1-2-sem-bocal",
@@ -1180,7 +1265,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-pop-up-ps-ultra-04-1-2-sem-bocal.webp"
   },
   {
    "slug": "aspersor-rotor-5004-plus-rainbird",
@@ -1194,7 +1280,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-rotor-5004-plus-rainbird.webp"
   },
   {
    "slug": "aspersor-rotor-rps-75-3-4-krain",
@@ -1208,7 +1295,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-rotor-rps-75-3-4-krain.webp"
   },
   {
    "slug": "aspersor-sempre-verde-tubo-360-graus",
@@ -1222,7 +1310,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-sempre-verde-tubo-360-graus.webp"
   },
   {
    "slug": "aspersor-sempre-verde-tubo-90-graus",
@@ -1236,7 +1325,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-sempre-verde-tubo-90-graus.webp"
   },
   {
    "slug": "aspersor-setorial-3-4-35mm-gianni",
@@ -1250,7 +1340,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-setorial-3-4-35mm-gianni.webp"
   },
   {
    "slug": "aspersor-setorial-agricola-1-1-4-macloren",
@@ -1264,7 +1355,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-setorial-agricola-1-1-4-macloren.webp"
   },
   {
    "slug": "aspersor-setorial-pelicano-1o1-2-gianni",
@@ -1278,7 +1370,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-setorial-pelicano-1o1-2-gianni.webp"
   },
   {
    "slug": "aspersor-setorial-pinguim-1-1-4-gianni-sime-hydra-jolly",
@@ -1292,7 +1385,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-setorial-pinguim-1-1-4-gianni-sime-hydra-jolly.webp"
   },
   {
    "slug": "aspersor-sime-hydra-setorial-1-1-2",
@@ -1306,7 +1400,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-sime-hydra-setorial-1-1-2.webp"
   },
   {
    "slug": "aspersor-sime-ibis-setorial-1-f",
@@ -1320,7 +1415,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-sime-ibis-setorial-1-f.webp"
   },
   {
    "slug": "aspersor-sime-jolly-setorial-11-4-f",
@@ -1334,7 +1430,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-sime-jolly-setorial-11-4-f.webp"
   },
   {
    "slug": "aspersor-sime-senior-setorial-2-f",
@@ -1348,7 +1445,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-sime-senior-setorial-2-f.webp"
   },
   {
    "slug": "aspersor-superjet-1-2-macho-25-x-25-viqua",
@@ -1362,7 +1460,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-aspersor-superjet-1-2-macho-25-x-25-viqua.webp"
   },
   {
    "slug": "canhao-kl-2500",
@@ -1376,7 +1475,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-canhao-kl-2500.webp"
   },
   {
    "slug": "canhao-kl-2500-dt",
@@ -1390,7 +1490,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-canhao-kl-2500-dt.webp"
   },
   {
    "slug": "mini-canhao-ks-1500-dt",
@@ -1404,7 +1505,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-mini-canhao-ks-1500-dt.webp"
   },
   {
    "slug": "mini-canhao-ks-1500",
@@ -1418,7 +1520,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-mini-canhao-ks-1500.webp"
   },
   {
    "slug": "rotor-pro-sport-1-–-aco-inox",
@@ -1432,7 +1535,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-rotor-pro-sport-1-–-aco-inox.webp"
   },
   {
    "slug": "rotor-pro-sport-1-–-plastico",
@@ -1446,7 +1550,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-rotor-pro-sport-1-–-plastico.webp"
   },
   {
    "slug": "carretel-irrigador-turbomaq-50",
@@ -1460,7 +1565,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-carretel-irrigador-turbomaq-50.webp"
   },
   {
    "slug": "carretel-irrigat-50-120",
@@ -1474,7 +1580,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "aspersor"
+   "icone": "aspersor",
+   "imagem": "/img/irr-carretel-irrigat-50-120.webp"
   },
   {
    "slug": "bomba-monoestagio-mcse-100",
@@ -1488,7 +1595,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-bomba-monoestagio-mcse-100.webp"
   },
   {
    "slug": "controlador-automatico-de-pressao-cae-10",
@@ -1502,7 +1610,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-controlador-automatico-de-pressao-cae-10.webp"
   },
   {
    "slug": "decoder-icd-100-1-setor-para-controlador-acc-hunter",
@@ -1516,7 +1625,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-decoder-icd-100-1-setor-para-controlador-acc-hunter.webp"
   },
   {
    "slug": "temporizador-para-irrigacao-digital-1-saida",
@@ -1530,7 +1640,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-temporizador-para-irrigacao-digital-1-saida.webp"
   },
   {
    "slug": "wand-modulo-wifi-hydrawise-hunter",
@@ -1544,7 +1655,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-wand-modulo-wifi-hydrawise-hunter.webp"
   },
   {
    "slug": "anel-de-vedacao-chula-13-1750mm-p-irrig",
@@ -1558,7 +1670,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-anel-de-vedacao-chula-13-1750mm-p-irrig.webp"
   },
   {
    "slug": "conector-inicial-16mm-c-rosca-ponta-grossa-p-irrig",
@@ -1572,7 +1685,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-conector-inicial-16mm-c-rosca-ponta-grossa-p-irrig.webp"
   },
   {
    "slug": "conector-inicial-16mm-c-rosca-ponta-fina-p-irrig",
@@ -1586,7 +1700,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-conector-inicial-16mm-c-rosca-ponta-fina-p-irrig.webp"
   },
   {
    "slug": "gotejador-pcj-cnl-2-l-h",
@@ -1600,7 +1715,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-gotejador-pcj-cnl-2-l-h.webp"
   },
   {
    "slug": "gotejador-pcj-cnl-4-l-h",
@@ -1614,7 +1730,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-gotejador-pcj-cnl-4-l-h.webp"
   },
   {
    "slug": "gotejador-pcj-cnl-8-l-h",
@@ -1628,7 +1745,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-gotejador-pcj-cnl-8-l-h.webp"
   },
   {
    "slug": "tubo-gotejador-2-3-l-hr-30cm-rl-300mt-protecao-cobre-hunter",
@@ -1642,7 +1760,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-2-3-l-hr-30cm-rl-300mt-protecao-cobre-hunter.webp"
   },
   {
    "slug": "tubogotejador-8mil-16mm-16-l-h-30cm-rolo-2000m",
@@ -1656,7 +1775,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubogotejador-8mil-16mm-16-l-h-30cm-rolo-2000m.webp"
   },
   {
    "slug": "tubogotejador-8mil-16mm-16-l-h-100cm-rolo-1000m",
@@ -1670,7 +1790,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubogotejador-8mil-16mm-16-l-h-100cm-rolo-1000m.webp"
   },
   {
    "slug": "tubogotejador-8mil-16mm-16-l-h-10cm-rolo-1500m",
@@ -1684,7 +1805,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubogotejador-8mil-16mm-16-l-h-10cm-rolo-1500m.webp"
   },
   {
    "slug": "tubogotejador-8mil-16mm-16-l-h-20cm-rolo-2000m",
@@ -1698,7 +1820,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubogotejador-8mil-16mm-16-l-h-20cm-rolo-2000m.webp"
   },
   {
    "slug": "tubogotejador-8mil-16mm-16-l-h-50cm-rolo-1000m",
@@ -1712,7 +1835,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubogotejador-8mil-16mm-16-l-h-50cm-rolo-1000m.webp"
   },
   {
    "slug": "tubo-gotejador-tiquira-16mm-8mil-10cm-15-l-h-rolo-com-1200-metros",
@@ -1726,7 +1850,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-tiquira-16mm-8mil-10cm-15-l-h-rolo-com-1200-metros.webp"
   },
   {
    "slug": "tubo-gotejador-tiquira-16mm-8mil-10cm-15-l-h-rolo-com-200-metros",
@@ -1740,7 +1865,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-tiquira-16mm-8mil-10cm-15-l-h-rolo-com-200-metros.webp"
   },
   {
    "slug": "tubo-gotejador-tiquira-16mm-8mil-20cm-15-l-h-rolo-com-200-metros",
@@ -1754,7 +1880,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-tiquira-16mm-8mil-20cm-15-l-h-rolo-com-200-metros.webp"
   },
   {
    "slug": "tubo-gotejador-tiquira-16mm-8mil-30cm-1-5-l-h-rolo-com-200-metros",
@@ -1768,7 +1895,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubo-gotejador-tiquira-16mm-8mil-30cm-1-5-l-h-rolo-com-200-metros.webp"
   },
   {
    "slug": "tubogotejador-auto-compensante-bob-drip-pc-marrom-16mm-x-30cm-x-2-3-l-h-rolo-100m",
@@ -1782,7 +1910,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-tubogotejador-auto-compensante-bob-drip-pc-marrom-16mm-x-30cm-x-2-3-l-h-rolo-100m.webp"
   },
   {
    "slug": "uniao-16mm-c-rosca-p-irrig",
@@ -1796,7 +1925,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-uniao-16mm-c-rosca-p-irrig.webp"
   },
   {
    "slug": "10-microaspersor-mf2-112-lph-com-estaca",
@@ -1810,7 +1940,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-10-microaspersor-mf2-112-lph-com-estaca.webp"
   },
   {
    "slug": "10-microaspersor-mf2-inv-65-lph",
@@ -1824,7 +1955,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-10-microaspersor-mf2-inv-65-lph.webp"
   },
   {
    "slug": "microaspersor-irritec",
@@ -1838,7 +1970,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-microaspersor-irritec.webp"
   },
   {
    "slug": "conector-inicial-16mm-c-anel-6-pontas-p-irrig",
@@ -1852,7 +1985,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-conector-inicial-16mm-c-anel-6-pontas-p-irrig.webp"
   },
   {
    "slug": "conector-inicial-16mm-ponta-fina-anel-6-pontas-p-irrig",
@@ -1866,7 +2000,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-conector-inicial-16mm-ponta-fina-anel-6-pontas-p-irrig.webp"
   },
   {
    "slug": "microaspersor-irritec-verde-100-l-h-com-haste-36-cm-raio-de-alcance-5-metros",
@@ -1880,7 +2015,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-microaspersor-irritec-verde-100-l-h-com-haste-36-cm-raio-de-alcance-5-metros.webp"
   },
   {
    "slug": "microaspersor-irritec-violeta-50-l-h-com-haste-36-cm-raio-de-alcance-5-metros",
@@ -1894,7 +2030,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-microaspersor-irritec-violeta-50-l-h-com-haste-36-cm-raio-de-alcance-5-metros.webp"
   },
   {
    "slug": "uniao-16mm-c-anel-6-pontas-p-irrig",
@@ -1908,7 +2045,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "gota"
+   "icone": "gota",
+   "imagem": "/img/irr-uniao-16mm-c-anel-6-pontas-p-irrig.webp"
   },
   {
    "slug": "bomba-solar-anauger-p100",
@@ -1922,7 +2060,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-bomba-solar-anauger-p100.webp"
   },
   {
    "slug": "lavadora-media-pressao-zm-bombas-3cv-30l-min",
@@ -1936,7 +2075,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-lavadora-media-pressao-zm-bombas-3cv-30l-min.webp"
   },
   {
    "slug": "tobomba-fgn-0-mono-12cv-130mm-al-110-254v-famac",
@@ -1950,7 +2090,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-tobomba-fgn-0-mono-12cv-130mm-al-110-254v-famac.webp"
   },
   {
    "slug": "motobomba-kawashima-gw252-a-gasolina-4t-horizontal-7hp-212cc",
@@ -1964,7 +2105,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-motobomba-kawashima-gw252-a-gasolina-4t-horizontal-7hp-212cc.webp"
   },
   {
    "slug": "bomba-monoestagio-mcse-050",
@@ -1978,7 +2120,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-bomba-monoestagio-mcse-050.webp"
   },
   {
    "slug": "bomba-monoestagio-mcse-200",
@@ -1992,7 +2135,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-bomba-monoestagio-mcse-200.webp"
   },
   {
    "slug": "motobomba-periferica-ics-100-ab",
@@ -2006,7 +2150,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-motobomba-periferica-ics-100-ab.webp"
   },
   {
    "slug": "motobomba-periferica-ics-50-ab",
@@ -2020,7 +2165,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-motobomba-periferica-ics-50-ab.webp"
   },
   {
    "slug": "motobomba-vibratoria-submersa-ebsv-2000",
@@ -2034,7 +2180,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-motobomba-vibratoria-submersa-ebsv-2000.webp"
   },
   {
    "slug": "pressurizador-automatico-de-rede-epr-18a",
@@ -2048,7 +2195,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "bomba"
+   "icone": "bomba",
+   "imagem": "/img/irr-pressurizador-automatico-de-rede-epr-18a.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-1",
@@ -2062,7 +2210,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-1.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-1-2",
@@ -2076,7 +2225,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-1-2.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-2",
@@ -2090,7 +2240,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-2.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-21-2",
@@ -2104,7 +2255,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-21-2.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-3",
@@ -2118,7 +2270,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-3.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-3-4",
@@ -2132,7 +2285,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-3-4.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-4",
@@ -2146,7 +2300,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-4.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-100-mm",
@@ -2160,7 +2315,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-100-mm.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-20-mm",
@@ -2174,7 +2330,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-20-mm.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-25-mm",
@@ -2188,7 +2345,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-25-mm.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-32-mm",
@@ -2202,7 +2360,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-32-mm.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-35-mm",
@@ -2216,7 +2375,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-35-mm.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-50-mm",
@@ -2230,7 +2390,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-50-mm.webp"
   },
   {
    "slug": "registro-compact-de-esfera-roscavel-75-mm",
@@ -2244,7 +2405,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-compact-de-esfera-roscavel-75-mm.webp"
   },
   {
    "slug": "registro-de-gaveta-2-1-2-dulong",
@@ -2258,7 +2420,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-de-gaveta-2-1-2-dulong.webp"
   },
   {
    "slug": "registro-de-gaveta-2-dulong",
@@ -2272,7 +2435,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-de-gaveta-2-dulong.webp"
   },
   {
    "slug": "registro-de-gaveta-3-dulong",
@@ -2286,7 +2450,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-de-gaveta-3-dulong.webp"
   },
   {
    "slug": "registro-de-gaveta-4-dulong",
@@ -2300,7 +2465,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-de-gaveta-4-dulong.webp"
   },
   {
    "slug": "registro-de-gaveta-1-1-2-dulong",
@@ -2314,7 +2480,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-registro-de-gaveta-1-1-2-dulong.webp"
   },
   {
    "slug": "tanque-slim-600-litros-fortlev",
@@ -2328,7 +2495,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tanque-slim-600-litros-fortlev.webp"
   },
   {
    "slug": "mangueira-polietileno-16mm-rolo-100m",
@@ -2342,7 +2510,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-mangueira-polietileno-16mm-rolo-100m.webp"
   },
   {
    "slug": "tubo-agropecuario-pn-60-dn-20mm-tigre",
@@ -2356,7 +2525,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-agropecuario-pn-60-dn-20mm-tigre.webp"
   },
   {
    "slug": "tubo-agropecuario-pn-60-dn-25mm-tigre",
@@ -2370,7 +2540,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-agropecuario-pn-60-dn-25mm-tigre.webp"
   },
   {
    "slug": "tubo-agropecuario-pn-60-dn-32mm-tigre",
@@ -2384,7 +2555,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-agropecuario-pn-60-dn-32mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-ep-2-tigre",
@@ -2398,7 +2570,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-ep-2-tigre.webp"
   },
   {
    "slug": "tubo-irriga-ep-3-tigre",
@@ -2412,7 +2585,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-ep-3-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-40-dn-100mm-tigre",
@@ -2426,7 +2600,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-40-dn-100mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-40-dn-50mm-tigre",
@@ -2440,7 +2615,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-40-dn-50mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-40-dn-75mm-tigre",
@@ -2454,7 +2630,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-40-dn-75mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-60-dn-100mm-tigre",
@@ -2468,7 +2645,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-60-dn-100mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-60-dn-50mm-tigre",
@@ -2482,7 +2660,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-60-dn-50mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-60-dn-75mm-tigre",
@@ -2496,7 +2675,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-60-dn-75mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-80-dn-100mm-tigre",
@@ -2510,7 +2690,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-80-dn-100mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-80-dn-50mm-tigre",
@@ -2524,7 +2705,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-80-dn-50mm-tigre.webp"
   },
   {
    "slug": "tubo-irriga-pn-80-dn-75mm-tigre",
@@ -2538,7 +2720,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "cano"
+   "icone": "cano",
+   "imagem": "/img/irr-tubo-irriga-pn-80-dn-75mm-tigre.webp"
   },
   {
    "slug": "transformador-120-24-vac-hunter",
@@ -2552,7 +2735,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-transformador-120-24-vac-hunter.webp"
   },
   {
    "slug": "transformador-220-volts-para-24-volts-hunter",
@@ -2566,7 +2750,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-transformador-220-volts-para-24-volts-hunter.webp"
   },
   {
    "slug": "valvula-eletrica-pgv-11-2-com-controle-de-fluxo",
@@ -2580,7 +2765,8 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-valvula-eletrica-pgv-11-2-com-controle-de-fluxo.webp"
   },
   {
    "slug": "valvula-eletrica-pgv-2-com-controle-de-fluxo",
@@ -2594,7 +2780,104 @@
     "Orientação técnica na escolha",
     "Retirada na loja em Bom Jesus (PI)"
    ],
-   "icone": "relogio"
+   "icone": "relogio",
+   "imagem": "/img/irr-valvula-eletrica-pgv-2-com-controle-de-fluxo.webp"
+  },
+  {
+   "slug": "projeto-de-irrigacao-agricola-ate-5-hectares",
+   "nome": "Projeto de irrigação agrícola até 5 ha",
+   "categoria": "projetos-de-irrigacao",
+   "divisao": "multigraos",
+   "marca": "Multigrãos Irrigação",
+   "resumo": "Sistema dimensionado para lavouras e pomares de até 5 hectares: aspersão fixa ou móvel, gotejamento ou microaspersão.",
+   "descricao": "Sistema dimensionado para lavouras e pomares de até 5 hectares: aspersão fixa ou móvel, gotejamento ou microaspersão. Inclui dimensionamento técnico, planta hidráulica e lista de materiais. A Multigrãos também fornece os materiais, instala e dá assistência técnica.",
+   "destaques": [
+    "Dimensionamento técnico",
+    "Planta hidráulica e lista de materiais",
+    "Instalação e assistência Multigrãos"
+   ],
+   "icone": "aspersor",
+   "imagem": "/img/irr-projeto-de-irrigacao-agricola-ate-5-hectares.webp"
+  },
+  {
+   "slug": "projeto-de-irrigacao-agricola-ate-10-hectares",
+   "nome": "Projeto de irrigação agrícola até 10 ha",
+   "categoria": "projetos-de-irrigacao",
+   "divisao": "multigraos",
+   "marca": "Multigrãos Irrigação",
+   "resumo": "Sistema automatizado para áreas de até 10 hectares, com o método certo para a cultura e a água disponível.",
+   "descricao": "Sistema automatizado para áreas de até 10 hectares, com o método certo para a cultura e a água disponível. Inclui dimensionamento técnico, planta hidráulica e lista de materiais. A Multigrãos também fornece os materiais, instala e dá assistência técnica.",
+   "destaques": [
+    "Dimensionamento técnico",
+    "Planta hidráulica e lista de materiais",
+    "Instalação e assistência Multigrãos"
+   ],
+   "icone": "aspersor",
+   "imagem": "/img/irr-projeto-de-irrigacao-agricola-ate-10-hectares.webp"
+  },
+  {
+   "slug": "projeto-de-irrigacao-para-jardins",
+   "nome": "Projeto de irrigação para jardins",
+   "categoria": "projetos-de-irrigacao",
+   "divisao": "multigraos",
+   "marca": "Multigrãos Irrigação",
+   "resumo": "Rega automática para jardins e gramados de casas, condomínios e empresas, com aspersores e gotejamento escondidos.",
+   "descricao": "Rega automática para jardins e gramados de casas, condomínios e empresas, com aspersores e gotejamento escondidos. Inclui dimensionamento técnico, planta hidráulica e lista de materiais. A Multigrãos também fornece os materiais, instala e dá assistência técnica.",
+   "destaques": [
+    "Dimensionamento técnico",
+    "Planta hidráulica e lista de materiais",
+    "Instalação e assistência Multigrãos"
+   ],
+   "icone": "folha",
+   "imagem": "/img/irr-projeto-de-irrigacao-para-jardins.webp"
+  },
+  {
+   "slug": "projeto-de-irrigacao-campo-de-futebol-60-x-40",
+   "nome": "Projeto de irrigação para campo de futebol 60 × 40 m",
+   "categoria": "projetos-de-irrigacao",
+   "divisao": "multigraos",
+   "marca": "Multigrãos Irrigação",
+   "resumo": "Sistema escamoteável e automatizado para campos society e de treino.",
+   "descricao": "Sistema escamoteável e automatizado para campos society e de treino. Inclui dimensionamento técnico, planta hidráulica e lista de materiais. A Multigrãos também fornece os materiais, instala e dá assistência técnica.",
+   "destaques": [
+    "Dimensionamento técnico",
+    "Planta hidráulica e lista de materiais",
+    "Instalação e assistência Multigrãos"
+   ],
+   "icone": "aspersor",
+   "imagem": "/img/irr-projeto-de-irrigacao-campo-de-futebol-60-x-40.webp"
+  },
+  {
+   "slug": "projeto-de-irrigacao-campo-de-futebol-oficial",
+   "nome": "Projeto de irrigação para campo de futebol oficial",
+   "categoria": "projetos-de-irrigacao",
+   "divisao": "multigraos",
+   "marca": "Multigrãos Irrigação",
+   "resumo": "Sistema escamoteável e automatizado para campos de até 110 × 90 m, ajustado às medidas do seu campo.",
+   "descricao": "Sistema escamoteável e automatizado para campos de até 110 × 90 m, ajustado às medidas do seu campo. Inclui dimensionamento técnico, planta hidráulica e lista de materiais. A Multigrãos também fornece os materiais, instala e dá assistência técnica.",
+   "destaques": [
+    "Dimensionamento técnico",
+    "Planta hidráulica e lista de materiais",
+    "Instalação e assistência Multigrãos"
+   ],
+   "icone": "aspersor",
+   "imagem": "/img/irr-projeto-de-irrigacao-campo-de-futebol-oficial.webp"
+  },
+  {
+   "slug": "projeto-de-irrigacao-pista-de-areia",
+   "nome": "Projeto de irrigação para pista de areia, hipismo e laço",
+   "categoria": "projetos-de-irrigacao",
+   "divisao": "multigraos",
+   "marca": "Multigrãos Irrigação",
+   "resumo": "Molhamento uniforme da pista para segurar a poeira e manter o piso firme em arenas, hipismo e laço.",
+   "descricao": "Molhamento uniforme da pista para segurar a poeira e manter o piso firme em arenas, hipismo e laço. Inclui dimensionamento técnico, planta hidráulica e lista de materiais. A Multigrãos também fornece os materiais, instala e dá assistência técnica.",
+   "destaques": [
+    "Dimensionamento técnico",
+    "Planta hidráulica e lista de materiais",
+    "Instalação e assistência Multigrãos"
+   ],
+   "icone": "aspersor",
+   "imagem": "/img/irr-projeto-de-irrigacao-pista-de-areia.webp"
   }
  ]
 }
