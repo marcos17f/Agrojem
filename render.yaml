@@ -8,15 +8,22 @@ services:
     region: virginia # mesma região do banco no Neon (AWS us-east-1)
     rootDir: api
     branch: main
-    healthCheckPath: /actuator/health
+    # sem health check: a API leva ~100 s para subir na CPU do plano grátis e o Render desistia do deploy
     envVars:
       - key: PORT
         value: "8080"
       - key: SERVER_PORT
         value: "8080"
-      # o plano grátis tem 512 MB: limita a JVM para não ser derrubada por falta de memória
+      - key: SERVER_ADDRESS # IPv4: o detector de porta do Render não enxerga o socket IPv6 do Java
+        value: 0.0.0.0
+      # plano grátis: 512 MB e CPU fraca. Limita a memória e usa só o compilador rápido (sobe em menos tempo).
       - key: JAVA_TOOL_OPTIONS
-        value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k"
+        value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -Djava.net.preferIPv4Stack=true"
+      # documentação da API (Swagger) fechada em produção
+      - key: SPRINGDOC_API_DOCS_ENABLED
+        value: "false"
+      - key: SPRINGDOC_SWAGGER_UI_ENABLED
+        value: "false"
       - key: SITE_URL
         value: https://agrojem.vercel.app
       - key: CORS_ORIGENS
