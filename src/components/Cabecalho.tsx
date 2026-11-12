@@ -13,6 +13,7 @@ const menu = [
   { href: "/drones/", rotulo: "Drones DJI" },
   { href: "/irrigacao/", rotulo: "Irrigação" },
   { href: "/produtos/", rotulo: "Produtos" },
+  { href: "/irrigacao/#projetos", rotulo: "Projetos" },
   { href: "/marcas/", rotulo: "Marcas" },
   { href: "/#sobre", rotulo: "A loja" },
   { href: "/contato/", rotulo: "Contato" },
@@ -24,7 +25,7 @@ export function Cabecalho() {
   const { total } = useOrcamento();
   const whatsapp = useWhatsApp();
   // "Promoções" só entra no menu quando há promoção ativa (sem promoção, o cabeçalho fica como sempre foi)
-  const itens = useTemPromocao() ? [...menu.slice(0, 3), { href: "/promocoes/", rotulo: "Promoções" }, ...menu.slice(3)] : menu;
+  const itens = useTemPromocao() ? [...menu.slice(0, 4), { href: "/promocoes/", rotulo: "Promoções" }, ...menu.slice(4)] : menu;
   const rota = usePathname();
 
   useEffect(() => {
@@ -47,12 +48,12 @@ export function Cabecalho() {
           <Logo />
         </Link>
 
-        <nav aria-label="Principal" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Principal" className="hidden items-center lg:flex xl:gap-1">
           {itens.map((m) => (
             <Link
               key={m.href}
               href={m.href}
-              className={`rounded-full px-4 py-2 text-sm font-semibold transition hover:bg-white/10 ${
+              className={`rounded-full px-2.5 py-2 text-sm font-semibold whitespace-nowrap transition hover:bg-white/10 xl:px-4 ${
                 rota === m.href ? "text-broto" : "text-white/90"
               }`}
             >
