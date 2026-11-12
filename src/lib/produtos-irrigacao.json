@@ -1,0 +1,2600 @@
+{
+ "categorias": {
+  "aspersores-e-canhoes": {
+   "nome": "Aspersores e canhões",
+   "descricao": "Aspersores agrícolas, mini-canhões, aspersores de jardim e carretéis."
+  },
+  "gotejamento-e-microaspersao": {
+   "nome": "Gotejamento e microaspersão",
+   "descricao": "Tubos gotejadores, gotejadores, microaspersores e conexões."
+  },
+  "tubos": {
+   "nome": "Tubos",
+   "descricao": "Tubos de PVC e polietileno para adução e linhas de irrigação."
+  },
+  "conexoes-e-acessorios": {
+   "nome": "Conexões e acessórios",
+   "descricao": "Adaptadores, colas, fitas, filtros e acessórios para montar a rede."
+  },
+  "registros-e-valvulas": {
+   "nome": "Registros e válvulas",
+   "descricao": "Registros de esfera, válvulas elétricas e de controle."
+  },
+  "automacao": {
+   "nome": "Automação e controladores",
+   "descricao": "Controladores de irrigação a bateria e 110/220 V."
+  },
+  "motobombas": {
+   "nome": "Motobombas",
+   "descricao": "Bombas elétricas e a combustão para irrigação e abastecimento."
+  },
+  "paisagismo-e-jardim": {
+   "nome": "Paisagismo e jardim",
+   "descricao": "Caixas de válvula, jardins verticais e acessórios de paisagismo."
+  }
+ },
+ "produtos": [
+  {
+   "slug": "adaptador-100-x-4-viqua",
+   "nome": "Adaptador 100 x 4",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adaptador 100 x 4 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adaptador-75-x-2-1-2-viqua",
+   "nome": "Adaptador 75 x 2 1/2",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adaptador 75 x 2 1/2 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adaptador-75-x-3-viqua",
+   "nome": "Adaptador 75 x 3",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adaptador 75 x 3 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adesivo-pvc-branco-175-gr-c-pincel-pisafix",
+   "nome": "Adesivo PVC Branco 175 g C/pincel",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adesivo PVC Branco 175 g C/pincel — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adesivo-pvc-branco-850-gr-pisafix",
+   "nome": "Adesivo PVC Branco 850 g",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adesivo PVC Branco 850 g — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adesivo-pvc-branco-bisnaga-17gr-pisafix",
+   "nome": "Adesivo PVC Branco Bisnaga 17GR",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adesivo PVC Branco Bisnaga 17GR — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adesivo-pvc-branco-bisnaga-75gr-pisafix",
+   "nome": "Adesivo PVC Branco Bisnaga 75GR",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adesivo PVC Branco Bisnaga 75GR — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adesivo-pvc-extra-forte-vermelho-175-gr-c-pincel-pisafix",
+   "nome": "Adesivo PVC Extra Forte Vermelho 175 g C/pincel",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adesivo PVC Extra Forte Vermelho 175 g C/pincel — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "adesivo-pvc-extra-forte-vermelho-850-gr-pisafix",
+   "nome": "Adesivo PVC Extra Forte Vermelho 850 g",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Adesivo PVC Extra Forte Vermelho 850 g — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "cap-soldavel-100mm-viqua",
+   "nome": "CAP Soldavel 100 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "CAP Soldavel 100 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "cap-soldavel-50mm-viqua",
+   "nome": "CAP Soldavel 50 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "CAP Soldavel 50 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "conector-inicial-santeno-rosca-3-4",
+   "nome": "Conector Inicial Santeno Rosca 3/4",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Conector Inicial Santeno Rosca 3/4 — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "curva-90-50mm-bb-viqua",
+   "nome": "Curva 90 50 mm BB",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Curva 90 50 mm BB — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "filtro-aytok-3-bsp-40m-h-130-micron",
+   "nome": "Filtro Aytok 3 BSP 50M/H 130 Micron",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Baccara",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Filtro Aytok 3 BSP 50M/H 130 Micron — Baccara. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "filtro-fld-disco-1-120-mesh",
+   "nome": "Filtro FLD Disco 1 - 120 Mesh",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Filtro FLD Disco 1 - 120 Mesh — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "filtro-fld-disco-3-4",
+   "nome": "Filtro FLD Disco 3/4 - 120 Mesh",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Filtro FLD Disco 3/4 - 120 Mesh — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "filtro-fle-disco-1-1-2",
+   "nome": "Filtro FLE Disco 1 1/2 - 120 Mesh",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Filtro FLE Disco 1 1/2 - 120 Mesh — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "filtro-flf-disco-1-1-2",
+   "nome": "Filtro FLF Disco 1 1/2 - 120 Mesh",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Filtro FLF Disco 1 1/2 - 120 Mesh — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "filtro-flf-disco-2",
+   "nome": "Filtro FLF Disco 2 - 120 Mesh",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Filtro FLF Disco 2 - 120 Mesh — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "fim-de-linha-para-santeno",
+   "nome": "FIM de Linha para Santeno",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "FIM de Linha para Santeno — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "fita-perfurada-santeno-i-15-cm",
+   "nome": "Fita Perfurada Santeno 1 15 cm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Fita Perfurada Santeno 1 15 cm — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "fita-perfurada-santeno-2-15-cm",
+   "nome": "Fita Perfurada Santeno 2 15 cm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Fita Perfurada Santeno 2 15 cm — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "fita-veda-rosca-18-x-25-metros-pisafix",
+   "nome": "Fita Veda Rosca 18 x 25 Metros",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Fita Veda Rosca 18 x 25 Metros — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "fita-veda-rosca-18-x-50-metros-pisafix",
+   "nome": "Fita Veda Rosca 18 x 50 Metros",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Fita Veda Rosca 18 x 50 Metros — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "injetor-venturi-1-viqua",
+   "nome": "Injetor Venturi 1",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Injetor Venturi 1 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "joelho-75mm-bb-viqua",
+   "nome": "Joelho 75 mm BB",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Joelho 75 mm BB — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "joelho-para-santeno",
+   "nome": "Joelho para Santeno",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Joelho para Santeno — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "junta-borracha-vedacao-irriga-ep-es-2-polegadas",
+   "nome": "Junta Borracha Vedação Irriga EP / ES - 2 Polegadas - 100 Peças",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "RSB",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Junta Borracha Vedação Irriga EP / ES - 2 Polegadas - 100 Peças — RSB. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "junta-borracha-vedacao-irriga-ep-es-3-polegadas",
+   "nome": "Junta Borracha Vedação Irriga EP / ES - 3 Polegadas - 50 Peças",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "RSB",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Junta Borracha Vedação Irriga EP / ES - 3 Polegadas - 50 Peças — RSB. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "junta-borracha-vedacao-irriga-ep-es-4-polegadas",
+   "nome": "Junta Borracha Vedação Irriga EP / ES - 4 Polegadas - 50 Peças",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "RSB",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Junta Borracha Vedação Irriga EP / ES - 4 Polegadas - 50 Peças — RSB. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-de-correr-irriga-jir-pn80-100mm",
+   "nome": "Luva de Correr Irriga JIR - PN80 - 100 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "PTI",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva de Correr Irriga JIR - PN80 - 100 mm — PTI. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-de-correr-irriga-jir-pn80-50mm",
+   "nome": "Luva de Correr Irriga JIR - PN80 - 50 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "PTI",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva de Correr Irriga JIR - PN80 - 50 mm — PTI. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-de-correr-irriga-jir-pn80-75mm",
+   "nome": "Luva de Correr Irriga JIR - PN80 - 75 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "PTI",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva de Correr Irriga JIR - PN80 - 75 mm — PTI. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-irriga-lf-pn80-100mm",
+   "nome": "Luva Irriga LF PN80 - 100 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva Irriga LF PN80 - 100 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-irriga-lf-pn80-50mm",
+   "nome": "Luva Irriga LF PN80 - 50 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva Irriga LF PN80 - 50 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-irriga-lf-pn80-75mm",
+   "nome": "Luva Irriga LF PN80 - 75 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva Irriga LF PN80 - 75 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-red-100-x-50-viqua",
+   "nome": "Luva Red. 100 x 50",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva Red. 100 x 50 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-red-100-x-75-viqua",
+   "nome": "Luva Red. 100 x 75",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva Red. 100 x 75 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "luva-red-75-x-50-viqua",
+   "nome": "Luva Red. 75 x 50",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Luva Red. 75 x 50 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "pasta-lubrificante-bisnaga-400gr-pisafix",
+   "nome": "Pasta Lubrificante Bisnaga 400GR",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Pisafix",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Pasta Lubrificante Bisnaga 400GR — Pisafix. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "ponta-femea-engate-roscavel-2-polegadas",
+   "nome": "Ponta Femea Engate Roscavel 2 Polegadas",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Ponta Femea Engate Roscavel 2 Polegadas — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "ponta-femea-engate-roscavel-3-polegadas",
+   "nome": "Ponta Femea Engate Roscavel 3 Polegadas",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Ponta Femea Engate Roscavel 3 Polegadas — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "ponta-macho-engate-roscavel-2-polegadas",
+   "nome": "Ponta Macho Engate Roscavel 2 Polegadas",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Ponta Macho Engate Roscavel 2 Polegadas — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "ponta-macho-engate-roscavel-3-polegadas",
+   "nome": "Ponta Macho Engate Roscavel 3 Polegadas",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Ponta Macho Engate Roscavel 3 Polegadas — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "registro-inicial-para-santeno-rosca-3-4",
+   "nome": "Registro Inicial para Santeno Rosca 3/4",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Registro Inicial para Santeno Rosca 3/4 — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "saida-aspersor-ep-2-x-1-tigre",
+   "nome": "Saida Aspersor EP 2 x 1",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Saida Aspersor EP 2 x 1 — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "saida-aspersor-ep-3-x-1-1-2-tigre",
+   "nome": "Saida Aspersor EP 3 x 1 1/2",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Saida Aspersor EP 3 x 1 1/2 — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "te-soldavel-100mm-viqua",
+   "nome": "TE Soldavel 100 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "TE Soldavel 100 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "te-soldavel-50mm-viqua",
+   "nome": "TE Soldavel 50 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "TE Soldavel 50 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "te-soldavel-75mm-viqua",
+   "nome": "TE Soldavel 75 mm",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "TE Soldavel 75 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "uniao-para-santeno",
+   "nome": "Uniao para Santeno",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Santeno",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Uniao para Santeno — Santeno. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "valvula-de-pe-roscavel-1-1-2-viqua",
+   "nome": "Valvula de PE Roscavel 1 1/2",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Valvula de PE Roscavel 1 1/2 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "valvula-de-pe-roscavel-3-4-viqua",
+   "nome": "Valvula de PE Roscavel 3/4",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Valvula de PE Roscavel 3/4 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "valvula-de-pe-roscavel-1-viqua",
+   "nome": "Valvula de PE Roscavel 1",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Valvula de PE Roscavel 1 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "valvula-de-pe-roscavel-2-viqua",
+   "nome": "Valvula de PE Roscavel 2",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Valvula de PE Roscavel 2 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "conector-inicial-1-2-para-microtubo-minidrip",
+   "nome": "10 Peças Conector Inicial 1/2 para Microtubo Minidrip",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Kadox",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "10 Peças Conector Inicial 1/2 para Microtubo Minidrip — Kadox. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "caixa-de-valvula-circular-10",
+   "nome": "Caixa de Valvula Circular 10",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Caixa de Valvula Circular 10 — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "caixa-de-valvula-circular-6",
+   "nome": "Caixa de Valvula Circular 6",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Caixa de Valvula Circular 6 — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "conexao-flexivel-articulada-30cm-x-1-2",
+   "nome": "Conexao Flexivel Articulada 30CM x 1/2",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Plasnova",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Conexao Flexivel Articulada 30CM x 1/2 — Plasnova. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "conexao-flexivel-articulada-30cm-x-3-4",
+   "nome": "Conexao Flexivel Articulada 30CM x 3/4",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Plasnova",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Conexao Flexivel Articulada 30CM x 3/4 — Plasnova. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "controlador-bluetooth-btt-201-2-setores-hunter",
+   "nome": "Controlador Bluetooth BTT 201 2 Setores",
+   "categoria": "automacao",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Automatize os horários de rega e economize água e mão de obra.",
+   "descricao": "Controlador Bluetooth BTT 201 2 Setores — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "controlador-bluetooth-btt-101-para-torneira-3-4",
+   "nome": "Controlador Bluetooth BTT-101 para Torneira 3/4",
+   "categoria": "automacao",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Automatize os horários de rega e economize água e mão de obra.",
+   "descricao": "Controlador Bluetooth BTT-101 para Torneira 3/4 — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "kit-vaso-autoirrigavel-preto",
+   "nome": "KIT Vaso Autoirrigavel Preto",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Plastprime",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "KIT Vaso Autoirrigavel Preto — Plastprime. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "modulo-para-jardim-vertical-plastwall-12-litros-preto-2",
+   "nome": "Modulo para Jardim Vertical Plastwall - 12 Litros Preto",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Plastprime",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Modulo para Jardim Vertical Plastwall - 12 Litros Preto — Plastprime. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "sensor-de-chuva-mini-click-hunter-nf",
+   "nome": "Sensor de Chuva Mini-click Hunter NF",
+   "categoria": "paisagismo-e-jardim",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Acessório para irrigação de jardins, gramados e paisagismo.",
+   "descricao": "Sensor de Chuva Mini-click Hunter NF — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "folha"
+  },
+  {
+   "slug": "tubo-gotejador-minidrip-6mm-15cm-15-l-h-rolo-com-15-metros-irritec",
+   "nome": "Tubo Gotejador Minidrip 6 mm - 15CM - 1,5 L/h Rolo com 15 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador Minidrip 6 mm - 15CM - 1,5 L/h Rolo com 15 Metros — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubo-gotejador-minidrip-6mm-30cm-14-l-h-rolo-com-15-metros-irritec",
+   "nome": "Tubo Gotejador Minidrip 6 mm - 30CM - 1,4 L/h Rolo com 15 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador Minidrip 6 mm - 30CM - 1,4 L/h Rolo com 15 Metros — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "valvula-eletrica-pgv-1-controle-fluxo-hunter",
+   "nome": "Válvula Elétrica PGV 1 com Controle de Fluxo",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Válvula Elétrica PGV 1 com Controle de Fluxo — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "aspersor-agropolo-is30-er-50x46mm",
+   "nome": "Aspersor Agropolo IS30 ER 4,0X3,0 mm",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Agropolo",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Agropolo IS30 ER 4,0X3,0 mm — Agropolo. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-agropolo-ny30-er-40x30mm",
+   "nome": "Aspersor Agropolo NY30 ER 5,0X4,6 mm",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Agropolo",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Agropolo NY30 ER 5,0X4,6 mm — Agropolo. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-masterjet-3-4-femea-25-x-35-viqua",
+   "nome": "Aspersor Masterjet 3/4 Femea 2,5 x 3,5",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Masterjet 3/4 Femea 2,5 x 3,5 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-p3-agrojet-rosca-1-2",
+   "nome": "Aspersor P3 C/rosca 1/2",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Agrojet",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor P3 C/rosca 1/2 — Agrojet. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-p5-agrojet-rosca-1-2",
+   "nome": "Aspersor P5 C/rosca 1/2",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Agrojet",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor P5 C/rosca 1/2 — Agrojet. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-pgj-04",
+   "nome": "Aspersor PGJ 04",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor PGJ 04 — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-pgp-04-adj",
+   "nome": "Aspersor PGP 04 ADJ",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor PGP 04 ADJ — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-pgp-04-ultra",
+   "nome": "Aspersor PGP 04 Ultra",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor PGP 04 Ultra — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-plast-ir-1612-setorial-1-2-36mm",
+   "nome": "Aspersor Plást. IR-1612 Setorial 1/2 Polegadas 3,6 mm",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Kadox",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Plást. IR-1612 Setorial 1/2 Polegadas 3,6 mm — Kadox. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-plast-ir-1612-setorial-1-2-40mm",
+   "nome": "Aspersor Plást. IR-1612 Setorial 1/2 Polegadas 4,0 mm",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Kadox",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Plást. IR-1612 Setorial 1/2 Polegadas 4,0 mm — Kadox. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-plona-pa-100",
+   "nome": "Aspersor Plona PA-100",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Plona PA-100 — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-plona-pa-150",
+   "nome": "Aspersor Plona PA-150",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Plona PA-150 — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-plona-pa-150-dt",
+   "nome": "Aspersor Plona PA-150 DT",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Plona PA-150 DT — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-pop-up-ps-ultra-04-1-2-sem-bocal",
+   "nome": "Aspersor Pop-up PS-ULTRA-04 1/2 Polegadas - sem Bocal",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Pop-up PS-ULTRA-04 1/2 Polegadas - sem Bocal — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-rotor-5004-plus-rainbird",
+   "nome": "Aspersor Rotor 5004 Plus - Rainbird",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Rain Bird",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Rotor 5004 Plus - Rainbird — Rain Bird. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-rotor-rps-75-3-4-krain",
+   "nome": "Aspersor Rotor RPS-75 3/4 Krain",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Krain",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Rotor RPS-75 3/4 Krain — Krain. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-sempre-verde-tubo-360-graus",
+   "nome": "Aspersor Sempre Verde Tubo 360 Graus",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Fabrimar",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Sempre Verde Tubo 360 Graus — Fabrimar. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-sempre-verde-tubo-90-graus",
+   "nome": "Aspersor Sempre Verde Tubo 90 Graus",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Fabrimar",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Sempre Verde Tubo 90 Graus — Fabrimar. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-setorial-3-4-35mm-gianni",
+   "nome": "Aspersor Setorial 3/4 Fêmea Bocal 3,5 mm",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Gianni",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Setorial 3/4 Fêmea Bocal 3,5 mm — Gianni. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-setorial-agricola-1-1-4-macloren",
+   "nome": "Aspersor Setorial Agricola 1 1/4",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Macloren",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Setorial Agricola 1 1/4 — Macloren. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-setorial-pelicano-1o1-2-gianni",
+   "nome": "Aspersor Setorial Pelicano 1.1/2",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Gianni",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Setorial Pelicano 1.1/2 — Gianni. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-setorial-pinguim-1-1-4-gianni-sime-hydra-jolly",
+   "nome": "Aspersor Setorial Pinguim 1 1/4",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Gianni",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Setorial Pinguim 1 1/4 — Gianni. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-sime-hydra-setorial-1-1-2",
+   "nome": "Aspersor Sime Hydra Setorial 1 1/2″",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Sime",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Sime Hydra Setorial 1 1/2″ — Sime. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-sime-ibis-setorial-1-f",
+   "nome": "Aspersor Sime Ibis Setorial 1″ F",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Sime",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Sime Ibis Setorial 1″ F — Sime. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-sime-jolly-setorial-11-4-f",
+   "nome": "Aspersor Sime Jolly Setorial 1.1/4″ F",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Sime",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Sime Jolly Setorial 1.1/4″ F — Sime. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-sime-senior-setorial-2-f",
+   "nome": "Aspersor Sime Senior Setorial 2″ F",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Sime",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Sime Senior Setorial 2″ F — Sime. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "aspersor-superjet-1-2-macho-25-x-25-viqua",
+   "nome": "Aspersor Superjet 1/2 Macho 2,5 x 2,5",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Aspersor Superjet 1/2 Macho 2,5 x 2,5 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "canhao-kl-2500",
+   "nome": "Canhao KL 2500 2 1/2",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Canhao KL 2500 2 1/2 — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "canhao-kl-2500-dt",
+   "nome": "Canhao KL 2500 DT",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Canhao KL 2500 DT — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "mini-canhao-ks-1500-dt",
+   "nome": "Mini Canhao KS 1500 DT",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Mini Canhao KS 1500 DT — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "mini-canhao-ks-1500",
+   "nome": "Mini Canhao KS 1500",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Plona",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Mini Canhao KS 1500 — Plona. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "rotor-pro-sport-1-–-aco-inox",
+   "nome": "Rotor PRO Sport 1 – ACO Inox",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Krain",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Rotor PRO Sport 1 – ACO Inox — Krain. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "rotor-pro-sport-1-–-plastico",
+   "nome": "Rotor PRO Sport 1 – Plástico",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Krain",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Rotor PRO Sport 1 – Plástico — Krain. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "carretel-irrigador-turbomaq-50",
+   "nome": "Carretel Irrigador Turbomaq 50",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Diversas",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Carretel Irrigador Turbomaq 50. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "carretel-irrigat-50-120",
+   "nome": "Carretel Irrigat 50/120 | Irrigação Agrícola",
+   "categoria": "aspersores-e-canhoes",
+   "divisao": "multigraos",
+   "marca": "Diversas",
+   "resumo": "Aspersor para irrigação por aspersão, de lavoura, pastagem ou gramado.",
+   "descricao": "Carretel Irrigat 50/120 | Irrigação Agrícola. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "aspersor"
+  },
+  {
+   "slug": "bomba-monoestagio-mcse-100",
+   "nome": "Motobomba Monoestágio Mcse 100 - Bivolt - Ideal para O Irricar",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Monoestágio Mcse 100 - Bivolt - Ideal para O Irricar — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "controlador-automatico-de-pressao-cae-10",
+   "nome": "Controlador Automático de Pressão CAE-10",
+   "categoria": "automacao",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Automatize os horários de rega e economize água e mão de obra.",
+   "descricao": "Controlador Automático de Pressão CAE-10 — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "decoder-icd-100-1-setor-para-controlador-acc-hunter",
+   "nome": "Decoder ICD 100 1 Setor para Controlador ACC Hunter",
+   "categoria": "automacao",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Automatize os horários de rega e economize água e mão de obra.",
+   "descricao": "Decoder ICD 100 1 Setor para Controlador ACC Hunter — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "temporizador-para-irrigacao-digital-1-saida",
+   "nome": "Temporizador para Irrigação Digital 1 Saída - TIE11",
+   "categoria": "automacao",
+   "divisao": "multigraos",
+   "marca": "Diversas",
+   "resumo": "Automatize os horários de rega e economize água e mão de obra.",
+   "descricao": "Temporizador para Irrigação Digital 1 Saída - TIE11. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "wand-modulo-wifi-hydrawise-hunter",
+   "nome": "Wand Módulo Wifi Hydrawise",
+   "categoria": "automacao",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Automatize os horários de rega e economize água e mão de obra.",
+   "descricao": "Wand Módulo Wifi Hydrawise — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "anel-de-vedacao-chula-13-1750mm-p-irrig",
+   "nome": "Anel de Vedação (chula) 13/17,50 mm P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Implebras",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Anel de Vedação (chula) 13/17,50 mm P/irrig — Implebras. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "conector-inicial-16mm-c-rosca-ponta-grossa-p-irrig",
+   "nome": "Conector Inicial 16 mm c/ Rosca Ponta Grossa P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Implebras",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Conector Inicial 16 mm c/ Rosca Ponta Grossa P/irrig — Implebras. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "conector-inicial-16mm-c-rosca-ponta-fina-p-irrig",
+   "nome": "Conector Inicial 16 mm C/rosca Ponta Fina P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Implebras",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Conector Inicial 16 mm C/rosca Ponta Fina P/irrig — Implebras. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "gotejador-pcj-cnl-2-l-h",
+   "nome": "Gotejador Pcj/cnl 2 L/h - 100 Peças",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Netafim",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Gotejador Pcj/cnl 2 L/h - 100 Peças — Netafim. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "gotejador-pcj-cnl-4-l-h",
+   "nome": "Gotejador Pcj/cnl 4 L/h - 100 Peças",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Netafim",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Gotejador Pcj/cnl 4 L/h - 100 Peças — Netafim. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "gotejador-pcj-cnl-8-l-h",
+   "nome": "Gotejador Pcj/cnl 8 L/h - 100 Peças",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Netafim",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Gotejador Pcj/cnl 8 L/h - 100 Peças — Netafim. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubo-gotejador-2-3-l-hr-30cm-rl-300mt-protecao-cobre-hunter",
+   "nome": "Tubo Gotejador 2,3 Lt/hr 30CM Rolo com 300 Metros Protecao Cobre",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador 2,3 Lt/hr 30CM Rolo com 300 Metros Protecao Cobre — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubogotejador-8mil-16mm-16-l-h-30cm-rolo-2000m",
+   "nome": "Tubo Gotejador 8MIL 16 mm 1,3 L/h 30CM Rolo 2000M",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador 8MIL 16 mm 1,3 L/h 30CM Rolo 2000M — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubogotejador-8mil-16mm-16-l-h-100cm-rolo-1000m",
+   "nome": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 100CM Rolo 1000M",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 100CM Rolo 1000M — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubogotejador-8mil-16mm-16-l-h-10cm-rolo-1500m",
+   "nome": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 10CM Rolo 1500 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 10CM Rolo 1500 Metros — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubogotejador-8mil-16mm-16-l-h-20cm-rolo-2000m",
+   "nome": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 20CM Rolo 2000MT",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 20CM Rolo 2000MT — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubogotejador-8mil-16mm-16-l-h-50cm-rolo-1000m",
+   "nome": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 50CM Rolo 1000M",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador 8MIL 16 mm 1,6 L/h 50CM Rolo 1000M — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubo-gotejador-tiquira-16mm-8mil-10cm-15-l-h-rolo-com-1200-metros",
+   "nome": "Tubo Gotejador Tiquira 16 mm - 8MIL 10CM - 1,5 L/h - Rolo com 1200 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Petroisa",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador Tiquira 16 mm - 8MIL 10CM - 1,5 L/h - Rolo com 1200 Metros — Petroisa. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubo-gotejador-tiquira-16mm-8mil-10cm-15-l-h-rolo-com-200-metros",
+   "nome": "Tubo Gotejador Tiquira 16 mm - 8MIL 10CM - 1,5 L/h - Rolo com 200 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Petroisa",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador Tiquira 16 mm - 8MIL 10CM - 1,5 L/h - Rolo com 200 Metros — Petroisa. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubo-gotejador-tiquira-16mm-8mil-20cm-15-l-h-rolo-com-200-metros",
+   "nome": "Tubo Gotejador Tiquira 16 mm - 8MIL 20CM - 1,5 L/h - Rolo com 200 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Petroisa",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador Tiquira 16 mm - 8MIL 20CM - 1,5 L/h - Rolo com 200 Metros — Petroisa. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubo-gotejador-tiquira-16mm-8mil-30cm-1-5-l-h-rolo-com-200-metros",
+   "nome": "Tubo Gotejador Tiquira 16 mm - 8MIL 30CM - 1,5 L/h - Rolo com 200 Metros",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Petroisa",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubo Gotejador Tiquira 16 mm - 8MIL 30CM - 1,5 L/h - Rolo com 200 Metros — Petroisa. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "tubogotejador-auto-compensante-bob-drip-pc-marrom-16mm-x-30cm-x-2-3-l-h-rolo-100m",
+   "nome": "Tubogotejador Auto Compensante Bob Drip PC Marrom 16mm x 30cm x 2,3 L/h - Rolo 100m",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Tubogotejador Auto Compensante Bob Drip PC Marrom 16mm x 30cm x 2,3 L/h - Rolo 100m — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "uniao-16mm-c-rosca-p-irrig",
+   "nome": "União 16 mm c/ Rosca P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "RSB",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "União 16 mm c/ Rosca P/irrig — RSB. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "10-microaspersor-mf2-112-lph-com-estaca",
+   "nome": "10 Microaspersor MF2 112 Lt/h",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Diversas",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "10 Microaspersor MF2 112 Lt/h. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "10-microaspersor-mf2-inv-65-lph",
+   "nome": "10 Microaspersor MF2 INV 65 LPH",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Diversas",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "10 Microaspersor MF2 INV 65 LPH. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "microaspersor-irritec",
+   "nome": "10 Microaspersores Irritec 50 L/h",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "10 Microaspersores Irritec 50 L/h — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "conector-inicial-16mm-c-anel-6-pontas-p-irrig",
+   "nome": "Conector Inicial 16 mm C/anel 6 Pontas P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Implebras",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Conector Inicial 16 mm C/anel 6 Pontas P/irrig — Implebras. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "conector-inicial-16mm-ponta-fina-anel-6-pontas-p-irrig",
+   "nome": "Conector Inicial 16 mm Ponta Fina Anel 6 Pontas P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Implebras",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Conector Inicial 16 mm Ponta Fina Anel 6 Pontas P/irrig — Implebras. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "microaspersor-irritec-verde-100-l-h-com-haste-36-cm-raio-de-alcance-5-metros",
+   "nome": "Microaspersor Irritec Verde 100 L/h com Haste 36 cm Raio de ALCANCE4 Metros - C/10 Unidades",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Microaspersor Irritec Verde 100 L/h com Haste 36 cm Raio de ALCANCE4 Metros - C/10 Unidades — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "microaspersor-irritec-violeta-50-l-h-com-haste-36-cm-raio-de-alcance-5-metros",
+   "nome": "Microaspersor Irritec Violeta 50 L/h com Haste 36 cm Raio de Alcance 4 Metros - C/10 Unidades",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Irritec",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Microaspersor Irritec Violeta 50 L/h com Haste 36 cm Raio de Alcance 4 Metros - C/10 Unidades — Irritec. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "uniao-16mm-c-anel-6-pontas-p-irrig",
+   "nome": "Uniao 16 mm C/anel 6 Pontas P/irrig",
+   "categoria": "gotejamento-e-microaspersao",
+   "divisao": "multigraos",
+   "marca": "Implebras",
+   "resumo": "Irrigação localizada: água direto na raiz, com menos desperdício.",
+   "descricao": "Uniao 16 mm C/anel 6 Pontas P/irrig — Implebras. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "gota"
+  },
+  {
+   "slug": "bomba-solar-anauger-p100",
+   "nome": "Bomba Solar Anauger P100",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Anauger",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Bomba Solar Anauger P100 — Anauger. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "lavadora-media-pressao-zm-bombas-3cv-30l-min",
+   "nome": "Lavadora Média Pressão 3CV 30L/MIN Trifásica com Carrinho",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "ZM Bombas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Lavadora Média Pressão 3CV 30L/MIN Trifásica com Carrinho — ZM Bombas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "tobomba-fgn-0-mono-12cv-130mm-al-110-254v-famac",
+   "nome": "Motobomba FGN-0 Mono 1/2CV-130 mm-AL-110-254V",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Famac",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba FGN-0 Mono 1/2CV-130 mm-AL-110-254V — Famac. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "motobomba-kawashima-gw252-a-gasolina-4t-horizontal-7hp-212cc",
+   "nome": "Motobomba Kawashima GW252 a Gasolina 4T Horizontal 7HP 212CC",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Kawashima",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Kawashima GW252 a Gasolina 4T Horizontal 7HP 212CC — Kawashima. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "bomba-monoestagio-mcse-050",
+   "nome": "Motobomba Monoestágio Mcse 050 - Bivolt",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Monoestágio Mcse 050 - Bivolt — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "bomba-monoestagio-mcse-200",
+   "nome": "Motobomba Monoestágio Mcse 200 - Bivolt",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Monoestágio Mcse 200 - Bivolt — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "motobomba-periferica-ics-100-ab",
+   "nome": "Motobomba Periferica ICS 100 AB - Bivolt",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Periferica ICS 100 AB - Bivolt — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "motobomba-periferica-ics-50-ab",
+   "nome": "Motobomba Periferica ICS 50 AB - Bivolt",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Periferica ICS 50 AB - Bivolt — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "motobomba-vibratoria-submersa-ebsv-2000",
+   "nome": "Motobomba Vibratória Submersa - Ebsv 2000",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Motobomba Vibratória Submersa - Ebsv 2000 — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "pressurizador-automatico-de-rede-epr-18a",
+   "nome": "Pressurizador Automático de Rede EPR-18A",
+   "categoria": "motobombas",
+   "divisao": "multigraos",
+   "marca": "Eletroplas",
+   "resumo": "Bomba para irrigação e abastecimento de água.",
+   "descricao": "Pressurizador Automático de Rede EPR-18A — Eletroplas. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "bomba"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-1",
+   "nome": "Registro Compact de Esfera Roscavel 1",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 1 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-1-2",
+   "nome": "Registro Compact de Esfera Roscavel 1/2",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 1/2 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-2",
+   "nome": "Registro Compact de Esfera Roscavel 2",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 2 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-21-2",
+   "nome": "Registro Compact de Esfera Roscavel 2.1/2",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 2.1/2 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-3",
+   "nome": "Registro Compact de Esfera Roscavel 3",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 3 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-3-4",
+   "nome": "Registro Compact de Esfera Roscavel 3/4",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 3/4 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-4",
+   "nome": "Registro Compact de Esfera Roscavel 4",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Roscavel 4 — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-100-mm",
+   "nome": "Registro Compact de Esfera Soldavel 100 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 100 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-20-mm",
+   "nome": "Registro Compact de Esfera Soldavel 20 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 20 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-25-mm",
+   "nome": "Registro Compact de Esfera Soldavel 25 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 25 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-32-mm",
+   "nome": "Registro Compact de Esfera Soldavel 32 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 32 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-35-mm",
+   "nome": "Registro Compact de Esfera Soldavel 35 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 35 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-50-mm",
+   "nome": "Registro Compact de Esfera Soldavel 50 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 50 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-compact-de-esfera-roscavel-75-mm",
+   "nome": "Registro Compact de Esfera Soldavel 75 mm",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Viqua",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro Compact de Esfera Soldavel 75 mm — Viqua. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-de-gaveta-2-1-2-dulong",
+   "nome": "Registro de Gaveta 2 1/2 Dulong",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Dulong",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro de Gaveta 2 1/2 Dulong — Dulong. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-de-gaveta-2-dulong",
+   "nome": "Registro de Gaveta 2 Dulong",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Dulong",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro de Gaveta 2 Dulong — Dulong. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-de-gaveta-3-dulong",
+   "nome": "Registro de Gaveta 3 Dulong",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Dulong",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro de Gaveta 3 Dulong — Dulong. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-de-gaveta-4-dulong",
+   "nome": "Registro de Gaveta 4 Dulong",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Dulong",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro de Gaveta 4 Dulong — Dulong. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "registro-de-gaveta-1-1-2-dulong",
+   "nome": "Registro de Gaveta 1 1/2 Dulong",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Dulong",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Registro de Gaveta 1 1/2 Dulong — Dulong. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "tanque-slim-600-litros-fortlev",
+   "nome": "Tanque Slim de Polietileno 600 Litros Fortlev",
+   "categoria": "conexoes-e-acessorios",
+   "divisao": "multigraos",
+   "marca": "Fortlev",
+   "resumo": "Peça para montar e manter a rede de irrigação.",
+   "descricao": "Tanque Slim de Polietileno 600 Litros Fortlev — Fortlev. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "mangueira-polietileno-16mm-rolo-100m",
+   "nome": "Mangueira Polietileno 16 mm Rolo 100M",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "DripPlan",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Mangueira Polietileno 16 mm Rolo 100M — DripPlan. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-agropecuario-pn-60-dn-20mm-tigre",
+   "nome": "Tubo Agropecuario PN 60 DN 20 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Agropecuario PN 60 DN 20 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-agropecuario-pn-60-dn-25mm-tigre",
+   "nome": "Tubo Agropecuario PN 60 DN 25 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Agropecuario PN 60 DN 25 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-agropecuario-pn-60-dn-32mm-tigre",
+   "nome": "Tubo Agropecuario PN 60 DN 32 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Agropecuario PN 60 DN 32 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-ep-2-tigre",
+   "nome": "Tubo Irriga EP 2",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga EP 2 — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-ep-3-tigre",
+   "nome": "Tubo Irriga EP 3",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga EP 3 — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-40-dn-100mm-tigre",
+   "nome": "Tubo Irriga PN 40 DN 100 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 40 DN 100 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-40-dn-50mm-tigre",
+   "nome": "Tubo Irriga PN 40 DN 50 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 40 DN 50 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-40-dn-75mm-tigre",
+   "nome": "Tubo Irriga PN 40 DN 75 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 40 DN 75 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-60-dn-100mm-tigre",
+   "nome": "Tubo Irriga PN 60 DN 100 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 60 DN 100 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-60-dn-50mm-tigre",
+   "nome": "Tubo Irriga PN 60 DN 50 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 60 DN 50 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-60-dn-75mm-tigre",
+   "nome": "Tubo Irriga PN 60 DN 75 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 60 DN 75 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-80-dn-100mm-tigre",
+   "nome": "Tubo Irriga PN 80 DN 100 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 80 DN 100 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-80-dn-50mm-tigre",
+   "nome": "Tubo Irriga PN 80 DN 50 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 80 DN 50 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "tubo-irriga-pn-80-dn-75mm-tigre",
+   "nome": "Tubo Irriga PN 80 DN 75 mm",
+   "categoria": "tubos",
+   "divisao": "multigraos",
+   "marca": "Tigre",
+   "resumo": "Tubo para adução e linhas de irrigação.",
+   "descricao": "Tubo Irriga PN 80 DN 75 mm — Tigre. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "cano"
+  },
+  {
+   "slug": "transformador-120-24-vac-hunter",
+   "nome": "Transformador 120 Volts para 24 Volts - Hunter",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Diversas",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Transformador 120 Volts para 24 Volts - Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "transformador-220-volts-para-24-volts-hunter",
+   "nome": "Transformador 220 Volts para 24 Volts",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Transformador 220 Volts para 24 Volts — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "valvula-eletrica-pgv-11-2-com-controle-de-fluxo",
+   "nome": "Valvula Eletrica PGV 1.1/2 com Controle de Fluxo",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Valvula Eletrica PGV 1.1/2 com Controle de Fluxo — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  },
+  {
+   "slug": "valvula-eletrica-pgv-2-com-controle-de-fluxo",
+   "nome": "Valvula Eletrica PGV 2 com Controle de Fluxo",
+   "categoria": "registros-e-valvulas",
+   "divisao": "multigraos",
+   "marca": "Hunter",
+   "resumo": "Controle e manobra da água na rede de irrigação.",
+   "descricao": "Valvula Eletrica PGV 2 com Controle de Fluxo — Hunter. Consulte disponibilidade, medidas e preço com a equipe da Multigrãos Irrigação.",
+   "destaques": [
+    "Orientação técnica na escolha",
+    "Retirada na loja em Bom Jesus (PI)"
+   ],
+   "icone": "relogio"
+  }
+ ]
+}

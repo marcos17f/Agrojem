@@ -7,6 +7,8 @@ import { buscarApi } from "./api";
 import { promocoesAtivas } from "./promocoes";
 // Vitrine, ficha completa e perguntas dos drones Agras (mesmo conteúdo da migration V5).
 import vitrinesJson from "./vitrines.json";
+// Catálogo inicial de irrigação para a loja revisar no painel (mesmo conteúdo da migration V6).
+import irrigacaoJson from "./produtos-irrigacao.json";
 
 
 /** Slug da categoria. Era uma lista fixa; agora as categorias são cadastradas no painel. */
@@ -72,6 +74,7 @@ const categoriasReserva: Record<Categoria, { nome: string; descricao: string }> 
   irrigacao: { nome: "Irrigação", descricao: "Aspersores, tubos, conexões, automação e projetos completos." },
   insumos: { nome: "Insumos agrícolas", descricao: "Sementes e insumos para a sua safra." },
   madeira: { nome: "Eucalipto tratado", descricao: "Toras tratadas para cerca, curral e estrutura." },
+  ...irrigacaoJson.categorias,
 };
 
 const produtosReserva: Produto[] = [
@@ -555,6 +558,7 @@ const produtosReserva: Produto[] = [
     imagem: "/img/eucalipto-tratado.webp",
     icone: "tora",
   },
+  ...(irrigacaoJson.produtos as Produto[]),
 ];
 
 /** Categorias na ordem definida no painel. */

@@ -1,11 +1,12 @@
 import Image from "next/image";
+import Link from "next/link";
 import { CardProduto } from "@/components/CardProduto";
 import { Faq } from "@/components/Faq";
 import { FormProjeto } from "@/components/FormProjeto";
 import { Icone } from "@/components/Icone";
 import { JsonLd } from "@/components/JsonLd";
 import { HeroInterno, TituloSecao } from "@/components/Secao";
-import { produtosDaCategoria } from "@/lib/produtos";
+import { categorias, produtos, produtosDaCategoria } from "@/lib/produtos";
 import { jsonLdBreadcrumb, meta } from "@/lib/seo";
 import { linkSetor } from "@/lib/whatsapp";
 import { carregarSite } from "@/lib/loja";
@@ -36,7 +37,11 @@ const perguntas = [
 
 export default async function IrrigacaoPage() {
   const { site } = await carregarSite();
-  const itens = await produtosDaCategoria("irrigacao");
+  const [itens, todos, cats] = await Promise.all([produtosDaCategoria("irrigacao"), produtos(), categorias()]);
+  // Linhas do catálogo de irrigação: categorias com produto da Multigrãos, fora a vitrine "irrigacao" acima, madeira e insumos.
+  const fora = ["irrigacao", "madeira", "insumos"];
+  const grupos = Object.groupBy(todos.filter((p) => p.divisao === "multigraos" && !fora.includes(p.categoria)), (p) => p.categoria);
+  const linhas = Object.keys(cats).filter((c) => grupos[c]).map((c) => [c, grupos[c]] as const);
   return (
     <>
       <HeroInterno rotulo="Multigrãos Irrigação" titulo={<>Sua lavoura não precisa de mais água. <span className="text-sky-300">Precisa de mais eficiência.</span></>} texto="Sistemas de irrigação para lavouras, distribuição de água para gado, projetos, instalação e assistência técnica no sul do Piauí.">
@@ -83,6 +88,24 @@ export default async function IrrigacaoPage() {
           {itens.map((p) => <CardProduto key={p.slug} produto={p} />)}
         </div>
       </section>
+
+      {linhas.length > 0 && (
+        <section className="bg-palha/60 py-24">
+          <div className="container-site">
+            <TituloSecao rotulo="Catálogo de irrigação" titulo="Tudo para montar o seu sistema" texto="Aspersores, gotejamento, tubos, conexões, bombas e automação. Escolha a linha e monte o seu orçamento." />
+            <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {linhas.map(([slug, lista = []]) => (
+                <Link key={slug} href={`/produtos/?categoria=${slug}`} className="group rounded-3xl bg-white p-6 ring-1 ring-mata/10 transition hover:ring-agua/50 hover:shadow-lg">
+                  <span className="grid size-12 place-items-center rounded-2xl bg-agua/10 text-anil transition group-hover:bg-anil group-hover:text-white"><Icone nome={lista[0]?.icone ?? "aspersor"} /></span>
+                  <h3 className="mt-5 text-lg font-extrabold">{cats[slug]?.nome ?? slug}</h3>
+                  <p className="mt-1 text-sm text-tinta/60">{lista.length} {lista.length === 1 ? "produto" : "produtos"}</p>
+                  <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-anil">Ver produtos <Icone nome="seta" className="size-4" /></p>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section id="projeto" className="scroll-mt-20 bg-palha py-24">
         <div className="container-site grid gap-12 lg:grid-cols-2">
