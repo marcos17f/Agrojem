@@ -9,6 +9,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
+import jakarta.persistence.OrderBy;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Version;
@@ -37,7 +38,9 @@ public class Promocao {
     private LocalDate fim;
     private boolean ativa = true;
 
+    // sem isso a ordem vinha de onde as linhas estão no disco
     @ManyToMany
+    @OrderBy("ordem, id")
     @JoinTable(name = "promocao_produto",
             joinColumns = @JoinColumn(name = "promocao_id"),
             inverseJoinColumns = @JoinColumn(name = "produto_id"))

@@ -5,6 +5,8 @@
  */
 import { buscarApi } from "./api";
 import { promocoesAtivas } from "./promocoes";
+// Vitrine, ficha completa e perguntas dos drones Agras (mesmo conteúdo da migration V5).
+import vitrinesJson from "./vitrines.json";
 
 
 /** Slug da categoria. Era uma lista fixa; agora as categorias são cadastradas no painel. */
@@ -21,6 +23,9 @@ export interface Vitrine {
   cartoes: { titulo: string; subtitulo?: string; midia: Midia; largo?: boolean }[];
   faixa?: { rotulo: string; titulo: string; imagem: string };
   blocos: { titulo: string; texto: string; midia: Midia }[];
+  /** Ficha técnica completa do fabricante, por grupo (a lista curta continua em "especificacoes"). */
+  ficha?: { grupo: string; itens: Especificacao[] }[];
+  perguntas?: { p: string; r: string }[];
 }
 
 export interface Especificacao {
@@ -56,6 +61,8 @@ export interface Produto {
   promocao?: string;
 }
 
+const vitrines = vitrinesJson as Record<string, Vitrine>;
+
 const categoriasReserva: Record<Categoria, { nome: string; descricao: string }> = {
   drones: { nome: "Drones agrícolas", descricao: "Linha DJI Agras para pulverização, espalhamento e transporte." },
   "drones-profissionais": { nome: "Drones profissionais", descricao: "Mapeamento, monitoramento de lavoura e inspeção." },
@@ -83,9 +90,10 @@ const produtosReserva: Produto[] = [
     especificacoes: [
       { rotulo: "Tanque de pulverização", valor: "100 L" },
       { rotulo: "Tanque de espalhamento", valor: "150 L" },
-      { rotulo: "Içamento de carga", valor: "até 80 kg" },
+      { rotulo: "Içamento de carga", valor: "até 100 kg" },
       { rotulo: "Vazão de pulverização", valor: "até 40 L/min" },
     ],
+    vitrine: vitrines["dji-agras-t100"],
     imagem: "/img/dji-agras-t100.webp",
     heroImagem: "/img/hero-agras-t100.webp",
     video: { src: "/video/agras-t100.mp4", poster: "/video/agras-t100-poster.webp" },
@@ -108,6 +116,7 @@ const produtosReserva: Produto[] = [
       { rotulo: "Içamento de carga", valor: "até 65 kg" },
       { rotulo: "Vazão de pulverização", valor: "até 40 L/min" },
     ],
+    vitrine: vitrines["dji-agras-t70p"],
     imagem: "/img/dji-agras-t70p.webp",
     heroImagem: "/img/hero-agras-t70p.webp",
     video: { src: "/video/agras-t70p.mp4", poster: "/video/agras-t70p-poster.webp" },
@@ -130,22 +139,7 @@ const produtosReserva: Produto[] = [
       { rotulo: "Espalhamento", valor: "55 kg" },
       { rotulo: "Vazão de espalhamento", valor: "até 400 kg/min" },
     ],
-    vitrine: {
-      intro:
-        "Leve, intuitivo e pronto para o dia a dia da fazenda: o Agras T55 pulveriza com alta vazão, espalha sólidos com precisão e ainda transporta carga. Mais segurança em cada voo e um conjunto que cabe no planejamento do produtor.",
-      cartoes: [
-        { titulo: "Tanque de 50 L", subtitulo: "Vazão de até 50 L/min", largo: true, midia: { video: "/video/agras-t55-pulverizacao.mp4", poster: "/video/agras-t55-pulverizacao-poster.webp" } },
-        { titulo: "55 kg de espalhamento", subtitulo: "Até 400 kg/min", midia: { imagem: "/img/hero-agras-t55.webp", alt: "DJI Agras T55 pousado ao lado da lavoura" } },
-        { titulo: "Operação automática", subtitulo: "Planeja, voa e volta sozinho", midia: { video: "/video/agras-t55-automatico.mp4", poster: "/video/agras-t55-automatico-poster.webp" } },
-        { titulo: "Estrutura leve", subtitulo: "Uma pessoa carrega e monta", largo: true, midia: { imagem: "/img/t55-transporte.webp", alt: "Operador tirando o DJI Agras T55 da caminhonete" } },
-      ],
-      faixa: { rotulo: "Fácil de usar", titulo: "Do primeiro voo à rotina da safra", imagem: "/img/t55-operador.webp" },
-      blocos: [
-        { titulo: "Facilita o transporte", texto: "Estrutura leve e prática: uma pessoa só tira o drone da caminhonete, monta e começa a operar, sem precisar de ajuda.", midia: { video: "/video/agras-t55.mp4", poster: "/video/agras-t55-poster.webp" } },
-        { titulo: "Planejamento direto no controle", texto: "Defina a área, a dose e o tipo de aplicação na tela do controle. Com um toque o T55 segue a rota e volta sozinho quando o tanque ou a bateria acabam.", midia: { imagem: "/img/t55-controle.webp", alt: "Operador configurando a aplicação na tela do controle DJI" } },
-        { titulo: "Aplicação uniforme no talhão", texto: "Alta vazão e faixa de aplicação estável para cobrir a lavoura por igual, do milho à soja, com menos retrabalho.", midia: { imagem: "/video/agras-t55-automatico-poster.webp", alt: "DJI Agras T55 aplicando sobre arrozal" } },
-      ],
-    },
+    vitrine: vitrines["dji-agras-t55"],
     imagem: "/img/dji-agras-t55.webp",
     heroImagem: "/img/hero-agras-t55.webp",
     video: { src: "/video/agras-t55.mp4", poster: "/video/agras-t55-poster.webp" },
@@ -168,6 +162,7 @@ const produtosReserva: Produto[] = [
       { rotulo: "Vazão de pulverização", valor: "16 L/min" },
       { rotulo: "Tamanho de gota", valor: "50 – 500 μm" },
     ],
+    vitrine: vitrines["dji-agras-t25p"],
     imagem: "/img/dji-agras-t25p.webp",
     heroImagem: "/img/hero-agras-t25.webp",
     video: { src: "/video/agras-t25.mp4", poster: "/video/agras-t25-poster.webp" },

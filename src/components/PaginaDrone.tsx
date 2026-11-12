@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BotaoAdicionar } from "./BotaoAdicionar";
+import { Faq } from "./Faq";
 import { Icone } from "./Icone";
 import { VideoAuto } from "./VideoAuto";
 import { VitrineClara } from "./VitrineClara";
@@ -18,7 +19,9 @@ const suporte = [
 export async function PaginaDrone({ p }: { p: Produto }) {
   const { site } = await carregarSite();
   const fundo = p.heroImagem;
-  const links = [["destaques", "Destaques"], ["especificacoes", "Especificações"], ["suporte", "Suporte"]];
+  const ficha = p.vitrine?.ficha;
+  const perguntas = p.vitrine?.perguntas;
+  const links = [["destaques", "Destaques"], ["especificacoes", "Especificações"], ...(perguntas?.length ? [["perguntas", "Perguntas"]] : []), ["suporte", "Suporte"]];
 
   return (
     <div className="bg-black text-white">
@@ -112,9 +115,43 @@ export async function PaginaDrone({ p }: { p: Produto }) {
               </div>
             ))}
           </dl>
+          {ficha && (
+            <details className="group mt-8 rounded-[1.5rem] bg-[#151515] ring-1 ring-white/5 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-6 px-6 py-5 font-bold">
+                Ficha técnica completa
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-white/10 text-lg transition group-open:rotate-45">+</span>
+              </summary>
+              <div className="space-y-8 px-6 pb-6">
+                {ficha.map((g) => (
+                  <div key={g.grupo}>
+                    <h3 className="rotulo text-broto">{g.grupo}</h3>
+                    <dl className="mt-3 divide-y divide-white/10">
+                      {g.itens.map((e) => (
+                        <div key={e.rotulo} className="grid grid-cols-2 gap-4 py-3 text-sm">
+                          <dt className="text-white/60">{e.rotulo}</dt>
+                          <dd className="font-semibold">{e.valor}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            </details>
+          )}
           <p className="mt-4 text-xs text-white/40">Dados de referência do fabricante. Confirme a configuração com a nossa equipe.</p>
         </div>
       </section>
+
+      {/* ───── PERGUNTAS ───── */}
+      {perguntas && perguntas.length > 0 && (
+        <section id="perguntas" className="scroll-mt-36 bg-palha py-24 text-tinta">
+          <div className="container-site max-w-4xl">
+            <p className="rotulo text-folha">Perguntas frequentes</p>
+            <h2 className="titulo mt-4 mb-10 text-5xl text-mata">Dúvidas sobre o {p.nome}</h2>
+            <Faq perguntas={perguntas} />
+          </div>
+        </section>
+      )}
 
       {/* ───── SUPORTE AGROJEM ───── */}
       <section id="suporte" className="container-site scroll-mt-36 py-24">

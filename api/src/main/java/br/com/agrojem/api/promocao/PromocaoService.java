@@ -10,6 +10,7 @@ import br.com.agrojem.api.promocao.PromocaoDtos.PromocaoDto;
 import br.com.agrojem.api.promocao.PromocaoDtos.PromocaoForm;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.Comparator;
 import java.util.List;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -104,7 +105,7 @@ public class PromocaoService {
         p.setFim(f.fim());
         p.setAtiva(f.ativa());
         p.getProdutos().clear();
-        p.getProdutos().addAll(vinculados);
+        p.getProdutos().addAll(vinculados.stream().sorted(Comparator.comparingInt(Produto::getOrdem).thenComparing(Produto::getId)).toList());
     }
 
     private String slugLivre(String informado, String titulo) {
