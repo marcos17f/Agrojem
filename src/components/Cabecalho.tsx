@@ -40,7 +40,7 @@ export function Cabecalho() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        rolou || aberto ? "bg-mata/95 shadow-lg shadow-black/20" : "bg-gradient-to-b from-black/50 to-transparent"
+        aberto ? "bg-mata shadow-lg shadow-black/20" : rolou ? "bg-mata/95 shadow-lg shadow-black/20" : "bg-gradient-to-b from-black/50 to-transparent"
       }`}
     >
       <div className="container-site flex h-18 items-center justify-between gap-4 py-3">
