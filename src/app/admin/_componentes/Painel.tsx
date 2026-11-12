@@ -29,12 +29,14 @@ export function usePainel(): Ctx {
 const menu: { href: string; rotulo: string; icone: Parameters<typeof Icone>[0]["nome"]; perfis: Perfil[] }[] = [
   { href: "/admin/", rotulo: "Início", icone: "software", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/funil/", rotulo: "Funil de vendas", icone: "seta", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/clientes/", rotulo: "Clientes", icone: "semente", perfis: ["ADMIN", "VENDEDOR"] },
   { href: "/admin/produtos/", rotulo: "Produtos", icone: "lista", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/categorias/", rotulo: "Categorias", icone: "folha", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/promocoes/", rotulo: "Promoções", icone: "check", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/metricas/", rotulo: "Métricas", icone: "zap", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/loja/", rotulo: "Loja", icone: "pin", perfis: ["ADMIN"] },
   { href: "/admin/usuarios/", rotulo: "Usuários", icone: "controle", perfis: ["ADMIN"] },
+  { href: "/admin/configuracoes-funil/", rotulo: "Config. do funil", icone: "relogio", perfis: ["ADMIN"] },
 ];
 
 /**

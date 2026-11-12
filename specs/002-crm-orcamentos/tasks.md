@@ -38,9 +38,9 @@ Cada bloco é um commit; `./mvnw verify`, lint, `tsc` e build verdes antes de fe
 - [x] T24 Menu por perfil
 
 ## Etapa 7 — Painel: Clientes e configurações
-- [ ] T25 Lista e ficha de cliente, transferência de carteira
-- [ ] T26 Configurações do CRM (expediente, prazos)
-- [ ] T27 Usuários com perfil Vendedor e frentes; frente na categoria
+- [x] T25 Lista e ficha de cliente, transferência de carteira
+- [x] T26 Configurações do CRM (expediente, prazos)
+- [x] T27 Usuários com perfil Vendedor e frentes; frente na categoria
 
 ## Etapa 8 — Ponta a ponta
 - [ ] T28 E2E: pedido do site → funil → assumir → proposta → ganho; vendedor sem permissão

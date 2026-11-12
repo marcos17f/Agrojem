@@ -41,6 +41,9 @@ export default function NovoOrcamento() {
       })
       .catch((e) => avisar(mensagemDe(e), "erro"));
     api<Vendedor[]>("/admin/crm/vendedores").then(setVendedores).catch(() => {});
+    // vindo da ficha do cliente ("+ Orçamento"): já chega com o cliente escolhido
+    const clienteId = new URLSearchParams(window.location.search).get("cliente");
+    if (clienteId) api<ClienteResumo>(`/admin/crm/clientes/${Number(clienteId)}`).then(setCliente).catch((e) => avisar(mensagemDe(e), "erro"));
   }, [avisar]);
 
   // busca de cliente com pausa de 300 ms (não chama a API a cada letra)
