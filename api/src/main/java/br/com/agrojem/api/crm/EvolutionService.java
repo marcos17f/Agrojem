@@ -1,0 +1,70 @@
+package br.com.agrojem.api.crm;
+
+import br.com.agrojem.api.comum.RegraException;
+import com.fasterxml.jackson.databind.JsonNode;
+import java.util.Map;
+import org.springframework.http.HttpStatus;
+import org.springframework.stereotype.Service;
+import org.springframework.web.client.RestClient;
+
+/** Envio e conexão pela Evolution API. URL em branco = desligado (dev não quebra). */
+@Service
+public class EvolutionService {
+    private final EvolutionProps props;
+    private final RestClient http;
+
+    EvolutionService(EvolutionProps props, RestClient.Builder builder) {
+        this.props = props;
+        this.http = props.url() != null && !props.url().isBlank() ? builder.baseUrl(props.url()).build() : null;
+    }
+
+    public boolean configurado() {
+        return http != null;
+    }
+
+    public String servidor() {
+        return props.url();
+    }
+
+    public String instancia() {
+        return props.instance();
+    }
+
+    /** Manda uma mensagem de texto para um número já normalizado (55 + DDD + número). */
+    void enviarTexto(String numero, String texto) {
+        exigirConfigurado();
+        try {
+            http.post().uri("/message/sendText/{instancia}", props.instance())
+                    .header("apikey", props.apiKey())
+                    .body(Map.of("number", numero, "text", texto, "delay", MensagemOrcamento.delayDigitando(texto.length())))
+                    .retrieve().toBodilessEntity();
+        } catch (RuntimeException e) {
+            throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui enviar pelo WhatsApp agora. Tente novamente.");
+        }
+    }
+
+    /** Estado da conexão: "open" (conectado), "connecting", "close" ou "desconhecido". */
+    public String estado() {
+        return get("/instance/connectionState/{instancia}").path("instance").path("state").asText("desconhecido");
+    }
+
+    /** QR em base64 (data URL) para parear, ou null quando já conectado. */
+    public String qrCodeBase64() {
+        JsonNode n = get("/instance/connect/{instancia}");
+        String b64 = n.path("base64").asText(null); // formato "conectando/fechado"
+        return b64 != null ? b64 : n.path("qrcode").path("base64").asText(null); // formato aninhado
+    }
+
+    private JsonNode get(String uri) {
+        exigirConfigurado();
+        try {
+            return http.get().uri(uri, props.instance()).header("apikey", props.apiKey()).retrieve().body(JsonNode.class);
+        } catch (RuntimeException e) {
+            throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui falar com a Evolution agora.");
+        }
+    }
+
+    private void exigirConfigurado() {
+        if (http == null) throw new RegraException(HttpStatus.SERVICE_UNAVAILABLE, "WhatsApp não está configurado.");
+    }
+}

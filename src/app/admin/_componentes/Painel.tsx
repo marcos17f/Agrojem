@@ -26,17 +26,19 @@ export function usePainel(): Ctx {
 }
 
 /** Menu por perfil. É só atalho: quem barra de verdade é a API (403), conferindo o perfil em cada chamada. */
-const menu: { href: string; rotulo: string; icone: Parameters<typeof Icone>[0]["nome"]; perfis: Perfil[] }[] = [
-  { href: "/admin/", rotulo: "Início", icone: "software", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/funil/", rotulo: "Funil de vendas", icone: "seta", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/clientes/", rotulo: "Clientes", icone: "semente", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/produtos/", rotulo: "Produtos", icone: "lista", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/categorias/", rotulo: "Categorias", icone: "folha", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/promocoes/", rotulo: "Promoções", icone: "check", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/metricas/", rotulo: "Métricas", icone: "zap", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/loja/", rotulo: "Loja", icone: "pin", perfis: ["ADMIN"] },
-  { href: "/admin/usuarios/", rotulo: "Usuários", icone: "controle", perfis: ["ADMIN"] },
-  { href: "/admin/configuracoes-funil/", rotulo: "Config. do funil", icone: "relogio", perfis: ["ADMIN"] },
+// Emoji + rótulo agrupado. Só páginas que existem no agrojem: nada de item sem tela (link morto).
+const menu: { href: string; rotulo: string; emoji: string; perfis: Perfil[] }[] = [
+  { href: "/admin/", rotulo: "Início", emoji: "🏠", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", perfis: ["ADMIN"] },
+  { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", perfis: ["ADMIN"] },
+  { href: "/admin/usuarios/", rotulo: "Usuários & Equipe", emoji: "👥", perfis: ["ADMIN"] },
+  { href: "/admin/configuracoes-funil/", rotulo: "Configurações do Funil", emoji: "⚙️", perfis: ["ADMIN"] },
 ];
 
 /**
@@ -108,7 +110,7 @@ export function Painel({ children }: { children: ReactNode }) {
                   return (
                     <Link key={m.href} href={m.href} aria-current={ativo ? "page" : undefined}
                       className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${ativo ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
-                      <Icone nome={m.icone} className="size-5" /> {m.rotulo}
+                      <span className="w-5 text-center text-base leading-none" aria-hidden>{m.emoji}</span> {m.rotulo}
                     </Link>
                   );
                 })}

@@ -207,7 +207,8 @@ function Funil() {
       )}
 
       {detalhe && (
-        <Gaveta detalhe={detalhe} admin={admin} fechar={() => setDetalhe(null)} />
+        <Gaveta detalhe={detalhe} admin={admin} fechar={() => setDetalhe(null)}
+          enviarZap={() => executar(detalhe.card, "whatsapp", {}, `Proposta enviada no WhatsApp de ${detalhe.card.cliente.nome}.`)} />
       )}
     </>
   );
@@ -448,7 +449,7 @@ function textoEvento(e: Evento): string {
 }
 
 /** Painel lateral com tudo do orçamento: cliente, itens, datas e histórico. */
-function Gaveta({ detalhe: d, admin, fechar }: { detalhe: Detalhe; admin: boolean; fechar: () => void }) {
+function Gaveta({ detalhe: d, admin, fechar, enviarZap }: { detalhe: Detalhe; admin: boolean; fechar: () => void; enviarZap: () => void }) {
   const c = d.card;
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && fechar();
@@ -469,6 +470,9 @@ function Gaveta({ detalhe: d, admin, fechar }: { detalhe: Detalhe; admin: boolea
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <a href={`https://wa.me/${c.cliente.whatsapp}`} target="_blank" rel="noopener" className="btn-zap !px-4 !py-2 text-sm"><Icone nome="zap" className="size-4" /> Conversar</a>
+          {c.valorProposta != null && (c.podeOperar || admin) && (
+            <button type="button" onClick={enviarZap} className="btn-escuro !px-4 !py-2 text-sm"><Icone nome="zap" className="size-4" /> Enviar proposta</button>
+          )}
           <Link href={`/admin/clientes/${c.cliente.id}/`} className="btn bg-white !px-4 !py-2 text-sm text-tinta ring-1 ring-mata/15 hover:bg-palha">Ficha do cliente</Link>
         </div>
 

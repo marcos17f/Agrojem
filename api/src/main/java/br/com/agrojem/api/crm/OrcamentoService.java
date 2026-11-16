@@ -59,10 +59,11 @@ public class OrcamentoService {
     private final ConfiguracaoCrmRepository configuracoes;
     private final ProdutoRepository produtos;
     private final Logado logado;
+    private final EvolutionService evolution;
 
     OrcamentoService(OrcamentoRepository orcamentos, OrcamentoEventoRepository eventos, ClienteService clientes,
                      CarteiraTransferenciaRepository transferencias, ConfiguracaoCrmRepository configuracoes,
-                     ProdutoRepository produtos, Logado logado) {
+                     ProdutoRepository produtos, Logado logado, EvolutionService evolution) {
         this.orcamentos = orcamentos;
         this.eventos = eventos;
         this.clientes = clientes;
@@ -70,6 +71,7 @@ public class OrcamentoService {
         this.configuracoes = configuracoes;
         this.produtos = produtos;
         this.logado = logado;
+        this.evolution = evolution;
     }
 
     // ---------- leitura ----------
@@ -200,6 +202,19 @@ public class OrcamentoService {
         o.primeiraResposta();
         mudar(o, u, PROPOSTA_ENVIADA, null);
         registrar(o, u, Tipo.VALOR, null, "proposta até " + validade, f.valor(), null);
+        return resposta(o, u);
+    }
+
+    /** Envia a proposta pelo WhatsApp do cliente via Evolution (humanizado). Envio manual: o vendedor decide a hora. */
+    public Detalhe enviarWhatsapp(long id, Long versao) {
+        Usuario u = logado.usuario();
+        Orcamento o = operavel(id, versao, u);
+        if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Registre a proposta antes de enviar pelo WhatsApp.");
+        String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
+        if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
+        String texto = MensagemOrcamento.proposta(o.getCliente().getNome(), o.getItens(),
+                o.getValorProposta(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO));
+        evolution.enviarTexto(numero, texto);
         return resposta(o, u);
     }
 

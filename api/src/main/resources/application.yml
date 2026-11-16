@@ -33,6 +33,10 @@ app:
   admin-inicial:
     email: ${ADMIN_EMAIL:}
     senha: ${ADMIN_SENHA:}
+  evolution: # WhatsApp. URL em branco = envio desligado (dev não quebra).
+    url: ${EVOLUTION_API_URL:}
+    api-key: ${EVOLUTION_API_KEY:}
+    instance: ${EVOLUTION_INSTANCE:}
   imagens:
     armazenamento: ${IMAGENS_ARMAZENAMENTO:local} # local | r2
     pasta-local: ${IMAGENS_PASTA:./uploads}
