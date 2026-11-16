@@ -30,6 +30,7 @@ export function usePainel(): Ctx {
 const menu: { href: string; rotulo: string; emoji: string; perfis: Perfil[] }[] = [
   { href: "/admin/", rotulo: "Início", emoji: "🏠", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", perfis: ["ADMIN", "VENDEDOR"] },
   { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", perfis: ["ADMIN", "VENDEDOR"] },
   { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", perfis: ["ADMIN", "EDITOR"] },

@@ -3,6 +3,8 @@ package br.com.agrojem.api.crm;
 import br.com.agrojem.api.comum.RegraException;
 import com.fasterxml.jackson.databind.JsonNode;
 import java.util.Map;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
@@ -10,6 +12,7 @@ import org.springframework.web.client.RestClient;
 /** Envio e conexão pela Evolution API. URL em branco = desligado (dev não quebra). */
 @Service
 public class EvolutionService {
+    private static final Logger log = LoggerFactory.getLogger(EvolutionService.class);
     private final EvolutionProps props;
     private final RestClient http;
 
@@ -60,6 +63,7 @@ public class EvolutionService {
         try {
             return http.get().uri(uri, props.instance()).header("apikey", props.apiKey()).retrieve().body(JsonNode.class);
         } catch (RuntimeException e) {
+            log.warn("Falha ao chamar a Evolution ({}): {}", uri, e.toString());
             throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui falar com a Evolution agora.");
         }
     }

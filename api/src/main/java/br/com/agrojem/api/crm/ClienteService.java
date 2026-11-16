@@ -126,6 +126,12 @@ public class ClienteService {
         return c;
     }
 
+    /** Contato que chegou pelo WhatsApp: acha pelo número ou cria sem dono, com o nome do perfil (ou o próprio número). */
+    Cliente deWhatsapp(String whatsapp, String nome) {
+        return clientes.findByWhatsapp(whatsapp).orElseGet(() ->
+                clientes.save(new Cliente(nome == null || nome.isBlank() ? "Contato " + whatsapp : nome.trim(), whatsapp, "", Origem.WHATSAPP)));
+    }
+
     /** Ver e editar: administrador, dono da carteira ou cliente sem dono. */
     static boolean podeVer(Usuario u, Cliente c) {
         return Logado.admin(u) || c.getVendedor() == null || c.getVendedor().getId().equals(u.getId());
