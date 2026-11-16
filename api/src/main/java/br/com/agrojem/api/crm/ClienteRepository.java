@@ -10,6 +10,11 @@ import org.springframework.data.repository.query.Param;
 public interface ClienteRepository extends JpaRepository<Cliente, Long> {
     Optional<Cliente> findByWhatsapp(String whatsapp);
 
+    /** Público das campanhas: quem aceitou receber promoções e não foi arquivado (LGPD). */
+    List<Cliente> findByAceitaPromocoesTrueAndArquivadoFalse();
+
+    long countByAceitaPromocoesTrueAndArquivadoFalse();
+
     /**
      * Lista do painel. {@code visivelPara} = id do vendedor logado (só a carteira dele e os sem dono) ou 0 (admin: todos).
      * {@code vendedorId} = filtro por carteira (0 = qualquer; -1 = sem dono). {@code busca} = "%texto%" ou "".

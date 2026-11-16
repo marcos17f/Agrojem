@@ -81,6 +81,7 @@ public class ConversaService {
             if (numero == null) return;
             Cliente c = clientes.deWhatsapp(numero, r.nome());
             mensagens.save(new MensagemWhatsapp(c, true, r.texto(), r.waId(), false));
+            if (r.texto().trim().equalsIgnoreCase("SAIR")) c.consentimento(false, "whatsapp"); // opt-out de promoções (LGPD)
         });
     }
 

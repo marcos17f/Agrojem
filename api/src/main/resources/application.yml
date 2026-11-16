@@ -37,6 +37,7 @@ app:
     url: ${EVOLUTION_API_URL:}
     api-key: ${EVOLUTION_API_KEY:}
     instance: ${EVOLUTION_INSTANCE:}
+  campanhas-limite-dia: ${CAMPANHAS_LIMITE_DIA:200} # teto de mensagens de campanha por dia (anti-ban)
   imagens:
     armazenamento: ${IMAGENS_ARMAZENAMENTO:local} # local | r2
     pasta-local: ${IMAGENS_PASTA:./uploads}

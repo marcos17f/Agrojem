@@ -36,6 +36,7 @@ const menu: { href: string; rotulo: string; emoji: string; perfis: Perfil[] }[] 
   { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", perfis: ["ADMIN"] },
   { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", perfis: ["ADMIN"] },
   { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", perfis: ["ADMIN"] },
