@@ -15,7 +15,7 @@ const SELO: Record<string, { texto: string; cor: string }> = {
 
 /** Conexão do WhatsApp (Evolution): status da instância e QR para parear. Só ADMIN, conferido na API. */
 export default function ConexaoWhatsapp() {
-  const { sessao, avisar } = usePainel();
+  const { sessao, avisar, confirmar } = usePainel();
   const [status, setStatus] = useState<Status | null>(null);
   const [qr, setQr] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
@@ -31,6 +31,21 @@ export default function ConexaoWhatsapp() {
       const r = await api<Qr>("/admin/whatsapp/qr");
       if (r.conectado) { setQr(null); avisar("WhatsApp já está conectado."); }
       else setQr(r.base64 ?? null);
+      verificar();
+    } catch (e) {
+      avisar(mensagemDe(e), "erro");
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function desconectar() {
+    if (!(await confirmar("Desconectar o WhatsApp da loja? Você vai precisar parear de novo pelo QR Code.", "Desconectar"))) return;
+    setOcupado(true);
+    try {
+      await api("/admin/whatsapp/desconectar", { metodo: "POST" });
+      setQr(null);
+      avisar("WhatsApp desconectado. Gere um novo QR para parear.");
       verificar();
     } catch (e) {
       avisar(mensagemDe(e), "erro");
@@ -93,7 +108,15 @@ export default function ConexaoWhatsapp() {
             </div>
           )}
 
-          {conectado && <p className="text-sm text-tinta/65">Tudo certo: o número está conectado e pronto para enviar e receber mensagens.</p>}
+          {conectado && (
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <p className="text-sm text-tinta/65">Tudo certo: o número está conectado e pronto para enviar e receber mensagens.</p>
+              <button type="button" onClick={desconectar} disabled={ocupado}
+                className="btn bg-white !px-4 !py-2 text-sm font-semibold text-red-600 ring-1 ring-red-200 hover:bg-red-50">
+                {ocupado ? "Desconectando…" : "Desconectar / parear outro número"}
+              </button>
+            </div>
+          )}
         </section>
       )}
     </>

@@ -32,4 +32,10 @@ public class WhatsappController {
         if ("open".equals(evolution.estado())) return new Qr(null, true);
         return new Qr(evolution.qrCodeBase64(), false);
     }
+
+    @org.springframework.web.bind.annotation.PostMapping("/desconectar")
+    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    public void desconectar() {
+        evolution.desconectar();
+    }
 }

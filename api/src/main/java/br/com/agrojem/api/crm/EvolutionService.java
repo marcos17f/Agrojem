@@ -58,6 +58,17 @@ public class EvolutionService {
         return b64 != null ? b64 : n.path("qrcode").path("base64").asText(null); // formato aninhado
     }
 
+    /** Desconecta o aparelho da instância (logout): depois dá para parear outro número pelo QR. */
+    public void desconectar() {
+        exigirConfigurado();
+        try {
+            http.delete().uri("/instance/logout/{instancia}", props.instance()).header("apikey", props.apiKey()).retrieve().toBodilessEntity();
+        } catch (RuntimeException e) {
+            log.warn("Falha ao desconectar a Evolution: {}", e.toString());
+            throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui desconectar agora.");
+        }
+    }
+
     private JsonNode get(String uri) {
         exigirConfigurado();
         try {
