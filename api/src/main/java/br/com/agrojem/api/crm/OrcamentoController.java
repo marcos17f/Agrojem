@@ -80,6 +80,11 @@ public class OrcamentoController {
         return servico.enviarWhatsapp(id, versao(form));
     }
 
+    @PostMapping("/{id}/lembrete")
+    public Detalhe lembrete(@PathVariable long id, @RequestBody(required = false) VersaoForm form) {
+        return servico.enviarLembrete(id, versao(form));
+    }
+
     @PostMapping("/{id}/negociacao")
     public Detalhe negociacao(@PathVariable long id, @RequestBody(required = false) VersaoForm form) {
         return servico.negociacao(id, versao(form));

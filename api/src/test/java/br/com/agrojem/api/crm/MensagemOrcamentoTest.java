@@ -39,4 +39,12 @@ class MensagemOrcamentoTest {
         assertThat(texto).contains("1.234,50"); // moeda pt-BR
         assertThat(texto).contains("20/11/2026");
     }
+
+    @Test
+    void lembreteUsaPrimeiroNomeEValidade() {
+        String texto = MensagemOrcamento.lembrete("Maria Souza", LocalDate.of(2026, 11, 25), LocalTime.of(15, 0));
+        assertThat(texto).contains("Boa tarde, Maria!");
+        assertThat(texto).contains("25/11/2026");
+        assertThat(texto).doesNotContain("Souza"); // só o primeiro nome
+    }
 }

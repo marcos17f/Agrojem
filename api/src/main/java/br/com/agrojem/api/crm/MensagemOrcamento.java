@@ -27,11 +27,21 @@ final class MensagemOrcamento {
         return Math.max(1500, Math.min(8000, tamanhoTexto * 40));
     }
 
+    /** Follow-up curto de uma proposta parada: cutuca sem repetir tudo. */
+    static String lembrete(String nomeCliente, LocalDate validade, LocalTime hora) {
+        return saudacao(hora) + "," + primeiroNome(nomeCliente) + "! Passando para saber se ficou alguma dúvida sobre a proposta da Agrojem & Multigrãos."
+                + (validade != null ? " Ela vale até " + DATA.format(validade) + "." : "")
+                + " Qualquer coisa, é só me chamar por aqui. 😊";
+    }
+
+    private static String primeiroNome(String nome) {
+        return nome == null || nome.isBlank() ? "" : " " + nome.trim().split("\\s+")[0];
+    }
+
     static String proposta(String nomeCliente, List<Item> itens, BigDecimal valor, LocalDate validade, LocalTime hora) {
-        String primeiroNome = nomeCliente == null || nomeCliente.isBlank() ? "" : " " + nomeCliente.trim().split("\\s+")[0];
         StringBuilder lista = new StringBuilder();
         for (Item i : itens) lista.append("• ").append(i.quantidade()).append("x ").append(i.produtoNome()).append('\n');
-        return saudacao(hora) + "," + primeiroNome + "! Aqui é da Agrojem & Multigrãos. 🌱\n\n"
+        return saudacao(hora) + "," + primeiroNome(nomeCliente) + "! Aqui é da Agrojem & Multigrãos. 🌱\n\n"
                 + "Segue o seu orçamento:\n\n" + lista
                 + "\nValor: " + NumberFormat.getCurrencyInstance(BR).format(valor)
                 + (validade != null ? "\nVálido até " + DATA.format(validade) : "")

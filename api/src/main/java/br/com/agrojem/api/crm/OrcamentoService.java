@@ -218,6 +218,36 @@ public class OrcamentoService {
         return resposta(o, u);
     }
 
+    /** Dados de um follow-up de proposta parada, com a mensagem já pronta. */
+    public record LembreteDto(long orcamentoId, long versao, String clienteNome, String whatsapp, Frente frente,
+                              java.time.LocalDate validade, java.math.BigDecimal valorProposta, long diasParado,
+                              StatusOrcamento status, String mensagemSugerida) {
+        static LembreteDto de(Orcamento o) {
+            long dias = o.getPropostaEm() == null ? 0 : java.time.Duration.between(o.getPropostaEm(), Instant.now()).toDays();
+            return new LembreteDto(o.getId(), o.getVersao(), o.getCliente().getNome(), o.getCliente().getWhatsapp(),
+                    o.getFrente(), o.getValidadeProposta(), o.getValorProposta(), dias, o.getStatus(),
+                    MensagemOrcamento.lembrete(o.getCliente().getNome(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO)));
+        }
+    }
+
+    /** Propostas em aberto que o usuário pode cutucar (admin: todas; vendedor: as dele). */
+    @Transactional(readOnly = true)
+    public List<LembreteDto> lembretes() {
+        Usuario u = logado.usuario();
+        return orcamentos.paraLembrar().stream().filter(o -> podeOperar(u, o)).map(LembreteDto::de).toList();
+    }
+
+    /** Envia o follow-up curto da proposta pelo WhatsApp (diferente do envio da proposta cheia). */
+    public Detalhe enviarLembrete(long id, Long versao) {
+        Usuario u = logado.usuario();
+        Orcamento o = operavel(id, versao, u);
+        if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Este orçamento não tem proposta para lembrar.");
+        String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
+        if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
+        evolution.enviarTexto(numero, MensagemOrcamento.lembrete(o.getCliente().getNome(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO)));
+        return resposta(o, u);
+    }
+
     /** Ajuste de valor e validade com a proposta na mesa: o valor anterior continua no histórico. */
     public Detalhe ajustarValor(long id, PropostaForm f) {
         Usuario u = logado.usuario();
