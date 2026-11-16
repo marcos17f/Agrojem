@@ -13,6 +13,7 @@ function Formulario() {
   const [erros, setErros] = useState<Record<string, string>>({});
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [verSenha, setVerSenha] = useState(false);
 
   async function entrar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -42,8 +43,12 @@ function Formulario() {
         <input name="email" type="text" autoCapitalize="none" autoComplete="username" className="campo" aria-invalid={!!erros.email} />
       </Campo>
       <Campo rotulo="Senha" erro={erros.senha}>
-        <input name="senha" type="password" autoComplete="current-password" className="campo" aria-invalid={!!erros.senha} />
+        <input name="senha" type={verSenha ? "text" : "password"} autoComplete="current-password" className="campo" aria-invalid={!!erros.senha} />
       </Campo>
+      <label className="flex items-center gap-2 text-sm text-tinta/70">
+        <input type="checkbox" checked={verSenha} onChange={(e) => setVerSenha(e.target.checked)} />
+        Mostrar senha
+      </label>
       {erro && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{erro}</p>}
       <button type="submit" className="btn-escuro w-full" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
     </form>
