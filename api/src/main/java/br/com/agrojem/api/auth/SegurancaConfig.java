@@ -57,7 +57,7 @@ public class SegurancaConfig {
                         .requestMatchers(HttpMethod.POST, "/v1/eventos/clique-whatsapp", "/v1/orcamentos", "/v1/auth/login", "/v1/auth/logout", "/v1/publico/whatsapp/webhook").permitAll()
                         .requestMatchers("/actuator/health", "/v3/api-docs/**", "/docs", "/swagger-ui/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/v1/admin/loja").hasAnyRole("ADMIN", "EDITOR") // EDITOR também lê (formulários usam o WhatsApp)
-                        .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**", "/v1/admin/crm/configuracao/**", "/v1/admin/whatsapp/**", "/v1/admin/crm/campanhas/**").hasRole("ADMIN")
+                        .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**", "/v1/admin/crm/configuracao/**", "/v1/admin/whatsapp/**", "/v1/admin/crm/campanhas/**", "/v1/admin/financeiro/**").hasRole("ADMIN")
                         // CRM: funil e clientes. Dono do card, carteira e frente são conferidos no serviço.
                         .requestMatchers("/v1/admin/crm/**").hasAnyRole("ADMIN", "VENDEDOR")
                         // vendedor consulta o catálogo (montar orçamento), mas não edita

@@ -33,4 +33,15 @@ public interface OrcamentoRepository extends JpaRepository<Orcamento, Long> {
     List<Orcamento> doCliente(@Param("clienteId") long clienteId);
 
     List<Orcamento> findByPedidoIdOrderById(Long pedidoId);
+
+    /** Receita e nº de vendas ganhas no período (pelo fechamento). */
+    @Query("""
+            select coalesce(sum(o.valorFinal), 0) as receita, count(o) as vendas from Orcamento o
+            where o.status = br.com.agrojem.api.crm.StatusOrcamento.GANHO and o.fechadoEm between :inicio and :fim""")
+    VendasGanhas vendasGanhas(@Param("inicio") Instant inicio, @Param("fim") Instant fim);
+
+    interface VendasGanhas {
+        java.math.BigDecimal getReceita();
+        long getVendas();
+    }
 }

@@ -30,6 +30,7 @@ export function usePainel(): Ctx {
 const menu: { href: string; rotulo: string; emoji: string; perfis: Perfil[] }[] = [
   { href: "/admin/", rotulo: "Início", emoji: "🏠", perfis: ["ADMIN", "EDITOR"] },
   { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/agenda/", rotulo: "Agenda", emoji: "📅", perfis: ["ADMIN", "VENDEDOR"] },
   { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", perfis: ["ADMIN", "VENDEDOR"] },
   { href: "/admin/lembretes/", rotulo: "Lembretes & Disparos", emoji: "⏰", perfis: ["ADMIN", "VENDEDOR"] },
   { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", perfis: ["ADMIN", "VENDEDOR"] },
@@ -39,6 +40,7 @@ const menu: { href: string; rotulo: string; emoji: string; perfis: Perfil[] }[] 
   { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", perfis: ["ADMIN"] },
   { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", perfis: ["ADMIN"] },
   { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/financeiro/", rotulo: "Financeiro & Caixa", emoji: "💰", perfis: ["ADMIN"] },
   { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", perfis: ["ADMIN"] },
   { href: "/admin/usuarios/", rotulo: "Usuários & Equipe", emoji: "👥", perfis: ["ADMIN"] },
   { href: "/admin/configuracoes-funil/", rotulo: "Configurações do Funil", emoji: "⚙️", perfis: ["ADMIN"] },
