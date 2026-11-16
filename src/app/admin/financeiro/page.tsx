@@ -63,7 +63,7 @@ export default function Financeiro() {
           <Tile rotulo="Receita (vendas)" valor={reais(r.receita)} />
           <Tile rotulo="Despesas" valor={reais(r.despesas)} sub={`Fixas ${reais(r.despesasFixas)} · Var. ${reais(r.despesasVariaveis)}`} />
           <Tile rotulo={r.lucro >= 0 ? "Lucro" : "Prejuízo"} valor={reais(r.lucro)} destaque={r.lucro >= 0 ? "verde" : "vermelho"} />
-          <Tile rotulo="Margem" valor={r.margem === null ? "—" : `${r.margem}%`} />
+          <Tile rotulo="Margem" valor={r.margem == null ? "—" : `${r.margem}%`} />
           <Tile rotulo="Vendas / Ticket" valor={String(r.vendas)} sub={`ticket ${reais(r.ticketMedio)}`} />
         </section>
       )}

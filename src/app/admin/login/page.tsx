@@ -43,12 +43,24 @@ function Formulario() {
         <input name="email" type="text" autoCapitalize="none" autoComplete="username" className="campo" aria-invalid={!!erros.email} />
       </Campo>
       <Campo rotulo="Senha" erro={erros.senha}>
-        <input name="senha" type={verSenha ? "text" : "password"} autoComplete="current-password" className="campo" aria-invalid={!!erros.senha} />
+        <div className="relative">
+          <input name="senha" type={verSenha ? "text" : "password"} autoComplete="current-password" className="campo pr-11" aria-invalid={!!erros.senha} />
+          <button type="button" onClick={() => setVerSenha((v) => !v)} aria-pressed={verSenha}
+            aria-label={verSenha ? "Ocultar senha" : "Mostrar senha"} title={verSenha ? "Ocultar senha" : "Mostrar senha"}
+            className="absolute inset-y-0 right-0 grid w-11 place-items-center text-tinta/45 transition hover:text-tinta">
+            {verSenha ? (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+                <path d="M3 3l18 18" /><path d="M10.6 10.6a3 3 0 0 0 4.2 4.2" />
+                <path d="M9.9 4.2A10.7 10.7 0 0 1 12 4c6.5 0 10 7 10 7a17.8 17.8 0 0 1-3.2 4.2M6.6 6.6A17.8 17.8 0 0 0 2 11s3.5 7 10 7c1 0 1.9-.1 2.7-.4" />
+              </svg>
+            ) : (
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="size-5">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" />
+              </svg>
+            )}
+          </button>
+        </div>
       </Campo>
-      <label className="flex items-center gap-2 text-sm text-tinta/70">
-        <input type="checkbox" checked={verSenha} onChange={(e) => setVerSenha(e.target.checked)} />
-        Mostrar senha
-      </label>
       {erro && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{erro}</p>}
       <button type="submit" className="btn-escuro w-full" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
     </form>
