@@ -43,8 +43,18 @@ public class FinanceiroController {
 
     @GetMapping
     public PainelDto painel(@RequestParam(required = false) String mes) {
-        YearMonth ym = mes == null || mes.isBlank() ? YearMonth.now(HorasUteis.FUSO) : YearMonth.parse(mes);
+        YearMonth ym = mesOuAtual(mes);
         return new PainelDto(servico.resumo(ym), servico.listar(ym));
+    }
+
+    /** "2026-11" → aquele mês; vazio ou inválido → mês atual (não estoura 500). */
+    private static YearMonth mesOuAtual(String mes) {
+        if (mes == null || mes.isBlank()) return YearMonth.now(HorasUteis.FUSO);
+        try {
+            return YearMonth.parse(mes);
+        } catch (java.time.format.DateTimeParseException e) {
+            return YearMonth.now(HorasUteis.FUSO);
+        }
     }
 
     @PostMapping("/lancamentos")

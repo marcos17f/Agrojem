@@ -72,9 +72,9 @@ public class ConversaService {
     /** Webhook MESSAGES_UPSERT da Evolution. Só aceita se a instância (e a apikey, se vier) baterem com as nossas. */
     @Transactional
     public void receber(JsonNode body) {
-        if (!props.instance().equals(body.path("instance").asText())) return; // outra instância: ignora em silêncio
+        // guarda: instância e apikey do corpo têm que bater com as nossas (webhook é público; a apikey é obrigatória)
         String apikey = body.path("apikey").asText(null);
-        if (apikey != null && !apikey.equals(props.apiKey())) return;
+        if (apikey == null || !apikey.equals(props.apiKey()) || !props.instance().equals(body.path("instance").asText())) return;
         extrair(body.path("data")).ifPresent(r -> {
             if (r.waId() != null && mensagens.existsByWaId(r.waId())) return; // já gravada
             String numero = Whatsapp.normalizar(r.numero());
