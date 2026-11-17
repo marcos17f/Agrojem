@@ -101,7 +101,7 @@ export function Painel({ children }: { children: ReactNode }) {
           children
         ) : (
           <div className="lg:grid lg:min-h-full lg:grid-cols-[16rem_1fr]">
-            <aside className="bg-mata text-white lg:sticky lg:top-0 lg:h-screen">
+            <aside className="bg-mata text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
               <div className="flex items-center justify-between px-5 py-4">
                 <Link href="/admin/" aria-label="Painel"><Logo /></Link>
                 <button type="button" className="rounded-full p-2 hover:bg-white/10 lg:hidden" aria-label="Abrir menu" aria-expanded={menuAberto} onClick={() => setMenuAberto((v) => !v)}>
