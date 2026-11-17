@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { createContext, Fragment, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Icone } from "@/components/Icone";
 import { Logo } from "@/components/Logo";
 import { api } from "../_lib/api";
@@ -26,24 +26,25 @@ export function usePainel(): Ctx {
 }
 
 /** Menu por perfil. É só atalho: quem barra de verdade é a API (403), conferindo o perfil em cada chamada. */
-// Emoji + rótulo agrupado. Só páginas que existem no agrojem: nada de item sem tela (link morto).
-const menu: { href: string; rotulo: string; emoji: string; perfis: Perfil[] }[] = [
-  { href: "/admin/", rotulo: "Início", emoji: "🏠", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/agenda/", rotulo: "Agenda", emoji: "📅", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/lembretes/", rotulo: "Lembretes & Disparos", emoji: "⏰", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", perfis: ["ADMIN"] },
-  { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", perfis: ["ADMIN"] },
-  { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/financeiro/", rotulo: "Financeiro & Caixa", emoji: "💰", perfis: ["ADMIN"] },
-  { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", perfis: ["ADMIN"] },
-  { href: "/admin/usuarios/", rotulo: "Usuários & Equipe", emoji: "👥", perfis: ["ADMIN"] },
-  { href: "/admin/configuracoes-funil/", rotulo: "Configurações do Funil", emoji: "⚙️", perfis: ["ADMIN"] },
+// Emoji + rótulo, em grupos (o cabeçalho do grupo some quando o perfil não vê nenhum item dele).
+// Só páginas que existem no agrojem: nada de item sem tela (link morto).
+const menu: { href: string; rotulo: string; emoji: string; grupo: string; perfis: Perfil[] }[] = [
+  { href: "/admin/", rotulo: "Início", emoji: "🏠", grupo: "Operação", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/agenda/", rotulo: "Agenda", emoji: "📅", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/lembretes/", rotulo: "Lembretes & Disparos", emoji: "⏰", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", grupo: "Clientes & Vendas", perfis: ["ADMIN", "VENDEDOR"] },
+  { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", grupo: "Clientes & Vendas", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", grupo: "Clientes & Vendas", perfis: ["ADMIN"] },
+  { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", grupo: "Catálogo", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", grupo: "Catálogo", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/financeiro/", rotulo: "Financeiro & Caixa", emoji: "💰", grupo: "Gestão", perfis: ["ADMIN"] },
+  { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", grupo: "Gestão", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/usuarios/", rotulo: "Usuários & Equipe", emoji: "👥", grupo: "Gestão", perfis: ["ADMIN"] },
+  { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", grupo: "Configurações", perfis: ["ADMIN"] },
+  { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", grupo: "Configurações", perfis: ["ADMIN"] },
+  { href: "/admin/configuracoes-funil/", rotulo: "Configurações do Funil", emoji: "⚙️", grupo: "Configurações", perfis: ["ADMIN"] },
 ];
 
 /**
@@ -108,15 +109,17 @@ export function Painel({ children }: { children: ReactNode }) {
                 </button>
               </div>
               <nav className={`${menuAberto ? "block" : "hidden"} px-3 pb-4 lg:block`} aria-label="Painel">
-                <p className="rotulo px-3 pb-2 text-broto">Painel</p>
-                {menu.filter((m) => sessao && m.perfis.includes(sessao.perfil)).map((m) => {
+                {menu.filter((m) => sessao && m.perfis.includes(sessao.perfil)).map((m, i, lista) => {
                   // "Início" (/admin/) é prefixo de tudo: só fica ativo na própria página
                   const ativo = m.href === "/admin/" ? caminho.replace(/\/$/, "") === "/admin" : caminho.startsWith(m.href);
                   return (
-                    <Link key={m.href} href={m.href} aria-current={ativo ? "page" : undefined}
-                      className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${ativo ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
-                      <span className="w-5 text-center text-base leading-none" aria-hidden>{m.emoji}</span> {m.rotulo}
-                    </Link>
+                    <Fragment key={m.href}>
+                      {m.grupo !== lista[i - 1]?.grupo && <p className="rotulo px-3 pb-1 pt-4 text-broto first:pt-1">{m.grupo}</p>}
+                      <Link href={m.href} aria-current={ativo ? "page" : undefined}
+                        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${ativo ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
+                        <span className="w-5 text-center text-base leading-none" aria-hidden>{m.emoji}</span> {m.rotulo}
+                      </Link>
+                    </Fragment>
                   );
                 })}
                 <div className="mt-6 border-t border-white/10 px-3 pt-4 text-sm">
