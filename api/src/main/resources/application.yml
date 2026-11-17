@@ -18,6 +18,9 @@ spring:
 server:
   forward-headers-strategy: framework # IP real do cliente atrás do proxy (Next/Vercel)
   error.include-stacktrace: never
+  servlet.encoding:
+    charset: UTF-8
+    force: true
 
 management.endpoints.web.exposure.include: health
 

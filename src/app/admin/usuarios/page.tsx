@@ -76,14 +76,16 @@ export default function UsuariosAdmin() {
           </Campo>
           <Campo rotulo="Perfil" erro={erros.perfil}>
             <select value={form.perfil} onChange={(e) => setForm((f) => ({ ...f, perfil: e.target.value as UsuarioForm["perfil"] }))} className="campo">
-              <option value="EDITOR">Editor</option>
               <option value="VENDEDOR">Vendedor</option>
+              <option value="GERENTE">Gerente</option>
+              <option value="FINANCEIRO">Financeiro</option>
+              <option value="EDITOR">Editor</option>
               <option value="ADMIN">Administrador</option>
             </select>
           </Campo>
-          {form.perfil !== "EDITOR" && (
+          {form.perfil !== "EDITOR" && form.perfil !== "FINANCEIRO" && (
             <fieldset className="space-y-2">
-              <legend className="text-sm font-bold text-tinta/80">Frentes que atende {form.perfil === "ADMIN" && <span className="font-normal text-tinta/55">(opcional)</span>}</legend>
+              <legend className="text-sm font-bold text-tinta/80">Frentes que atende {(form.perfil === "ADMIN" || form.perfil === "GERENTE") && <span className="font-normal text-tinta/55">(opcional)</span>}</legend>
               {LISTA_FRENTES.map((fr) => (
                 <label key={fr} className="flex items-center gap-3 text-sm">
                   <input type="checkbox" checked={form.frentes.includes(fr)} className="size-4 accent-folha"

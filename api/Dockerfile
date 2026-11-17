@@ -8,6 +8,7 @@ COPY src src
 RUN ./mvnw -q package -DskipTests
 
 FROM eclipse-temurin:21-jre
+ENV LANG=C.UTF-8 LC_ALL=C.UTF-8
 WORKDIR /app
 RUN useradd --system --uid 1001 api && mkdir -p /app/uploads && chown api /app/uploads
 COPY --from=build /app/target/api-*.jar app.jar

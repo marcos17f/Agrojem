@@ -56,14 +56,18 @@ public class SegurancaConfig {
                         .requestMatchers(HttpMethod.GET, "/v1/produtos/**", "/v1/categorias", "/v1/promocoes/ativas", "/v1/loja", "/v1/redirecionamentos/**", "/imagens/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/v1/eventos/clique-whatsapp", "/v1/orcamentos", "/v1/auth/login", "/v1/auth/logout", "/v1/publico/whatsapp/webhook").permitAll()
                         .requestMatchers("/actuator/health", "/v3/api-docs/**", "/docs", "/swagger-ui/**").permitAll()
-                        .requestMatchers(HttpMethod.GET, "/v1/admin/loja").hasAnyRole("ADMIN", "EDITOR") // EDITOR também lê (formulários usam o WhatsApp)
-                        .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**", "/v1/admin/crm/configuracao/**", "/v1/admin/whatsapp/**", "/v1/admin/crm/campanhas/**", "/v1/admin/financeiro/**").hasRole("ADMIN")
-                        // CRM: funil e clientes. Dono do card, carteira e frente são conferidos no serviço.
-                        .requestMatchers("/v1/admin/crm/**").hasAnyRole("ADMIN", "VENDEDOR")
+                        .requestMatchers("/v1/admin/nav/**").hasAnyRole("ADMIN", "GERENTE", "VENDEDOR", "FINANCEIRO", "EDITOR")
+                        .requestMatchers(HttpMethod.GET, "/v1/admin/loja").hasAnyRole("ADMIN", "GERENTE", "EDITOR") // GERENTE/EDITOR também lê (formulários usam o WhatsApp)
+                        .requestMatchers("/v1/admin/usuarios/**", "/v1/admin/loja/**", "/v1/admin/crm/configuracao/**", "/v1/admin/whatsapp/**").hasRole("ADMIN")
+                        .requestMatchers("/v1/admin/financeiro/**").hasAnyRole("ADMIN", "FINANCEIRO")
+                        .requestMatchers("/v1/admin/metricas/**", "/v1/admin/metricas.csv").hasAnyRole("ADMIN", "GERENTE", "FINANCEIRO", "EDITOR")
+                        .requestMatchers("/v1/admin/crm/campanhas/**").hasAnyRole("ADMIN", "GERENTE")
+                        // CRM: funil, agenda, conversas, lembretes e clientes. Dono do card, carteira e frente são conferidos no serviço.
+                        .requestMatchers("/v1/admin/crm/**").hasAnyRole("ADMIN", "GERENTE", "VENDEDOR")
                         // vendedor consulta o catálogo (montar orçamento), mas não edita
-                        .requestMatchers(HttpMethod.GET, "/v1/admin/produtos/**", "/v1/admin/categorias/**", "/v1/admin/promocoes/**").hasAnyRole("ADMIN", "EDITOR", "VENDEDOR")
-                        .requestMatchers("/v1/auth/eu").hasAnyRole("ADMIN", "EDITOR", "VENDEDOR")
-                        .requestMatchers("/v1/admin/**").hasAnyRole("ADMIN", "EDITOR")
+                        .requestMatchers(HttpMethod.GET, "/v1/admin/produtos/**", "/v1/admin/categorias/**", "/v1/admin/promocoes/**").hasAnyRole("ADMIN", "GERENTE", "EDITOR", "VENDEDOR")
+                        .requestMatchers("/v1/auth/eu").hasAnyRole("ADMIN", "GERENTE", "VENDEDOR", "FINANCEIRO", "EDITOR")
+                        .requestMatchers("/v1/admin/**").hasAnyRole("ADMIN", "GERENTE", "EDITOR")
                         .anyRequest().denyAll())
                 .oauth2ResourceServer(o -> o
                         .bearerTokenResolver(tokenDoCookie())

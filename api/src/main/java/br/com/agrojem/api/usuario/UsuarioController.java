@@ -93,7 +93,7 @@ public class UsuarioController {
         if (f.perfil() == Perfil.VENDEDOR && frentes.isEmpty()) {
             throw new RegraException(HttpStatus.BAD_REQUEST, "Escolha pelo menos uma frente para o vendedor.");
         }
-        u.setFrentes(f.perfil() == Perfil.EDITOR ? Set.of() : frentes); // editor não atende orçamentos
+        u.setFrentes(f.perfil() == Perfil.EDITOR || f.perfil() == Perfil.FINANCEIRO ? Set.of() : frentes); // editor e financeiro não atendem orçamentos
         if (f.senha() != null && !f.senha().isEmpty()) {
             u.setSenhaHash(senhas.encode(f.senha()));
             u.encerrarSessoes(); // senha nova derruba quem estava logado com a antiga (ex.: senha vazada)

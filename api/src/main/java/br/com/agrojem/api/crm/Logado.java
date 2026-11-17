@@ -21,6 +21,6 @@ public class Logado {
     }
 
     public static boolean admin(Usuario u) {
-        return u.getPerfil() == Perfil.ADMIN;
+        return u.getPerfil() == Perfil.ADMIN || u.getPerfil() == Perfil.GERENTE;
     }
 }

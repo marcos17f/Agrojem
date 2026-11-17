@@ -86,7 +86,7 @@ export const esquemaUsuario = z.object({
   nome: texto("o nome", 100),
   email: z.string().trim().email("e-mail inválido").max(160),
   senha: z.string().max(72, "no máximo 72 caracteres"),
-  perfil: z.enum(["ADMIN", "EDITOR", "VENDEDOR"]),
+  perfil: z.enum(["ADMIN", "GERENTE", "VENDEDOR", "FINANCEIRO", "EDITOR"]),
   frentes: z.array(z.enum(LISTA_FRENTES)),
   ativo: z.boolean(),
 })

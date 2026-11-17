@@ -1,10 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Titulo, usePainel } from "./_componentes/Painel";
 import { api, mensagemDe } from "./_lib/api";
+import type { NavBadges } from "./_lib/nav.config";
 import type { LojaAdmin, Metricas, ProdutoAdmin, PromocaoAdmin } from "./_lib/tipos";
 
 /** AAAA-MM-DD de hoje no fuso da loja. */
@@ -22,13 +22,17 @@ interface Dados {
 /** Tela inicial do painel: o que está trazendo cliente e o que precisa de atenção. Só lê o que as outras telas já usam. */
 export default function AdminInicio() {
   const { avisar, sessao } = usePainel();
-  const router = useRouter();
   const [dados, setDados] = useState<Dados | null>(null);
+  const [badgesCrm, setBadgesCrm] = useState<NavBadges | null>(null);
 
   useEffect(() => {
     if (!sessao) return;
-    // o vendedor não vê catálogo nem métricas: a tela dele é o funil
-    if (sessao.perfil === "VENDEDOR") return router.replace("/admin/funil/");
+    if (sessao.perfil === "VENDEDOR" || sessao.perfil === "FINANCEIRO") {
+      api<NavBadges>("/admin/nav/badges")
+        .then(setBadgesCrm)
+        .catch(() => setBadgesCrm({ funilAbertos: 0, agendaHoje: 0, conversasNaoLidas: 0 }));
+      return;
+    }
     Promise.all([
       api<Metricas>("/admin/metricas?dias=30"),
       api<ProdutoAdmin[]>("/admin/produtos"),
@@ -37,15 +41,42 @@ export default function AdminInicio() {
     ])
       .then(([metricas, produtos, promocoes, loja]) => setDados({ metricas, produtos, promocoes, loja }))
       .catch((e) => avisar(mensagemDe(e), "erro"));
-  }, [avisar, sessao, router]);
+  }, [avisar, sessao]);
 
   const primeiroNome = sessao?.nome.split(" ")[0];
+
+  if (sessao?.perfil === "VENDEDOR") {
+    return (
+      <>
+        <Titulo titulo={primeiroNome ? `Olá, ${primeiroNome}` : "Início"} texto="Resumo da sua operação comercial hoje.">
+          <Link href="/admin/funil/novo/" className="btn-escuro">+ Novo orçamento</Link>
+          <Link href="/admin/produtos/" className="btn bg-palha text-tinta hover:bg-white">Consultar catálogo</Link>
+        </Titulo>
+        <div className="grid gap-4 sm:grid-cols-3">
+          <Cartao rotulo="Negócios em aberto" valor={badgesCrm?.funilAbertos ?? 0} href="/admin/funil/" detalhe="Ver quadro do funil" />
+          <Cartao rotulo="Compromissos de hoje" valor={badgesCrm?.agendaHoje ?? 0} href="/admin/agenda/" detalhe="Ver agenda de visitas e entregas" />
+          <Cartao rotulo="Conversas não lidas" valor={badgesCrm?.conversasNaoLidas ?? 0} href="/admin/conversas/" detalhe="Atender clientes no WhatsApp" />
+        </div>
+      </>
+    );
+  }
+
+  if (sessao?.perfil === "FINANCEIRO") {
+    return (
+      <>
+        <Titulo titulo={primeiroNome ? `Olá, ${primeiroNome}` : "Início"} texto="Acesso rápido à gestão financeira e relatórios.">
+          <Link href="/admin/financeiro/" className="btn-escuro">Abrir Financeiro</Link>
+          <Link href="/admin/relatorios/" className="btn bg-palha text-tinta hover:bg-white">Ver Relatórios</Link>
+        </Titulo>
+      </>
+    );
+  }
 
   return (
     <>
       <Titulo titulo={primeiroNome ? `Olá, ${primeiroNome}` : "Início"} texto="Resumo do site: contatos pelo WhatsApp, catálogo e promoções.">
         <Link href="/admin/produtos/novo/" className="btn-escuro">+ Novo produto</Link>
-        <Link href="/admin/promocoes/nova/" className="btn bg-palha text-tinta hover:bg-white">+ Nova promoção</Link>
+        <Link href="/admin/marketing/promocoes/nova/" className="btn bg-palha text-tinta hover:bg-white">+ Nova promoção</Link>
         <Link href="/" target="_blank" className="btn bg-palha text-tinta hover:bg-white">Ver site</Link>
       </Titulo>
       {!dados ? <p className="text-tinta/60">Carregando…</p> : <Resumo dados={dados} admin={sessao?.perfil === "ADMIN"} />}

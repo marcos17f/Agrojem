@@ -109,7 +109,7 @@ public class ClienteService {
     @Transactional(readOnly = true)
     public List<VendedorDto> vendedores() {
         return usuarios.findAllByOrderByNomeAsc().stream()
-                .filter(x -> x.isAtivo() && x.getPerfil() != Perfil.EDITOR)
+                .filter(x -> x.isAtivo() && x.getPerfil() != Perfil.EDITOR && x.getPerfil() != Perfil.FINANCEIRO)
                 .map(VendedorDto::de).toList();
     }
 
@@ -153,9 +153,9 @@ public class ClienteService {
         return clientes.findById(id).orElseThrow(() -> new NaoEncontradoException("Cliente não encontrado."));
     }
 
-    /** Usuário que pode ter carteira ou orçamento: ativo e vendedor ou administrador. */
+    /** Usuário que pode ter carteira ou orçamento: ativo e vendedor, gerente ou administrador. */
     Usuario vendedor(long id) {
-        return usuarios.findById(id).filter(x -> x.isAtivo() && x.getPerfil() != Perfil.EDITOR)
+        return usuarios.findById(id).filter(x -> x.isAtivo() && x.getPerfil() != Perfil.EDITOR && x.getPerfil() != Perfil.FINANCEIRO)
                 .orElseThrow(() -> new CampoInvalidoException("vendedorId", "escolha um vendedor ativo"));
     }
 

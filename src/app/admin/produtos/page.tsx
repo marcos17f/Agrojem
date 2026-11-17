@@ -9,7 +9,8 @@ import { api, mensagemDe } from "../_lib/api";
 import type { CategoriaAdmin, ProdutoAdmin } from "../_lib/tipos";
 
 export default function ProdutosAdmin() {
-  const { avisar, confirmar } = usePainel();
+  const { avisar, confirmar, sessao } = usePainel();
+  const somenteLeitura = sessao?.perfil === "VENDEDOR";
   const [lista, setLista] = useState<ProdutoAdmin[] | null>(null);
   const [categorias, setCategorias] = useState<CategoriaAdmin[]>([]);
   const [busca, setBusca] = useState("");
@@ -69,7 +70,7 @@ export default function ProdutosAdmin() {
   return (
     <>
       <Titulo titulo="Produtos" texto="Produto desativado some do site, mas não é apagado.">
-        <Link href="/admin/produtos/novo/" className="btn-escuro">+ Novo produto</Link>
+        {!somenteLeitura && <Link href="/admin/produtos/novo/" className="btn-escuro">+ Novo produto</Link>}
       </Titulo>
 
       <div className="mb-6 grid gap-3 sm:grid-cols-[1fr_auto_auto]">
@@ -97,19 +98,25 @@ export default function ProdutosAdmin() {
                 {p.imagem ? <Image src={p.imagem} alt="" fill sizes="64px" className="object-cover" /> : <Icone nome={p.icone} className="m-4 size-8 text-white/80" />}
               </div>
               <div className="min-w-0 flex-1">
-                <Link href={`/admin/produtos/${p.id}/`} className="font-extrabold hover:text-folha">{p.nome}</Link>
+                {somenteLeitura ? (
+                  <p className="font-extrabold">{p.nome}</p>
+                ) : (
+                  <Link href={`/admin/produtos/${p.id}/`} className="font-extrabold hover:text-folha">{p.nome}</Link>
+                )}
                 <p className="truncate text-xs text-tinta/60">{nomeCategoria(p.categoria)} · {p.marca} · /produtos/{p.slug}/</p>
                 <p className="mt-1 flex flex-wrap gap-1.5 text-[11px] font-bold">
                   <span className={`rounded-full px-2 py-0.5 ${p.ativo ? "bg-broto/40 text-mata" : "bg-palha text-tinta/70"}`}>{p.ativo ? "Ativo" : "Inativo"}</span>
                   {p.destaque && <span className="rounded-full bg-agua/15 px-2 py-0.5 text-anil">Destaque</span>}
                 </p>
               </div>
-              <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
-                <button type="button" onClick={() => alternarDestaque(p)} className="btn bg-palha !px-3 !py-2 text-xs text-tinta hover:bg-areia" aria-pressed={p.destaque}>{p.destaque ? "★ Destaque" : "☆ Destacar"}</button>
-                <button type="button" onClick={() => duplicar(p)} className="btn bg-palha !px-3 !py-2 text-xs text-tinta hover:bg-areia">Duplicar</button>
-                <button type="button" onClick={() => alternarAtivo(p)} className="btn bg-palha !px-3 !py-2 text-xs text-tinta hover:bg-areia">{p.ativo ? "Desativar" : "Ativar"}</button>
-                <Link href={`/admin/produtos/${p.id}/`} className="btn-escuro !px-4 !py-2 text-xs">Editar</Link>
-              </div>
+              {!somenteLeitura && (
+                <div className="flex w-full flex-wrap gap-2 sm:w-auto sm:flex-nowrap">
+                  <button type="button" onClick={() => alternarDestaque(p)} className="btn bg-palha !px-3 !py-2 text-xs text-tinta hover:bg-areia" aria-pressed={p.destaque}>{p.destaque ? "★ Destaque" : "☆ Destacar"}</button>
+                  <button type="button" onClick={() => duplicar(p)} className="btn bg-palha !px-3 !py-2 text-xs text-tinta hover:bg-areia">Duplicar</button>
+                  <button type="button" onClick={() => alternarAtivo(p)} className="btn bg-palha !px-3 !py-2 text-xs text-tinta hover:bg-areia">{p.ativo ? "Desativar" : "Ativar"}</button>
+                  <Link href={`/admin/produtos/${p.id}/`} className="btn-escuro !px-4 !py-2 text-xs">Editar</Link>
+                </div>
+              )}
             </li>
           ))}
         </ul>

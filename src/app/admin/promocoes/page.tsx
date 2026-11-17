@@ -38,7 +38,7 @@ export default function PromocoesAdmin() {
   return (
     <>
       <Titulo titulo="Promoções" texto="Aparecem em /promocoes, numa faixa na home e com selo nos produtos, só entre o início e o fim.">
-        <Link href="/admin/promocoes/nova/" className="btn-escuro">+ Nova promoção</Link>
+        <Link href="/admin/marketing/promocoes/nova/" className="btn-escuro">+ Nova promoção</Link>
       </Titulo>
       {lista === null ? (
         <p className="text-tinta/60">Carregando…</p>
@@ -49,12 +49,12 @@ export default function PromocoesAdmin() {
           {lista.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center gap-4 rounded-2xl bg-white p-4 ring-1 ring-mata/10">
               <div className="min-w-0 flex-1">
-                <Link href={`/admin/promocoes/${p.id}/`} className="font-extrabold hover:text-folha">{p.titulo}</Link>
+                <Link href={`/admin/marketing/promocoes/${p.id}/`} className="font-extrabold hover:text-folha">{p.titulo}</Link>
                 <p className="text-xs text-tinta/60">{p.condicao} · {dataBr(p.inicio)} a {dataBr(p.fim)} · {p.produtos.length} produto(s)</p>
               </div>
               <span className={`rounded-full px-3 py-1 text-xs font-bold capitalize ${cores[p.status]}`}>{p.status}</span>
               <button type="button" onClick={() => alternar(p)} className="btn bg-palha !px-4 !py-2 text-xs text-tinta hover:bg-areia">{p.ativa ? "Desativar" : "Ativar"}</button>
-              <Link href={`/admin/promocoes/${p.id}/`} className="btn-escuro !px-4 !py-2 text-xs">Editar</Link>
+              <Link href={`/admin/marketing/promocoes/${p.id}/`} className="btn-escuro !px-4 !py-2 text-xs">Editar</Link>
             </li>
           ))}
         </ul>

@@ -4,7 +4,7 @@ import type { Frente } from "./crm";
 
 /** Formatos que a API devolve para o painel (mesmos nomes do back). */
 
-export type Perfil = "ADMIN" | "EDITOR" | "VENDEDOR";
+export type Perfil = "ADMIN" | "GERENTE" | "VENDEDOR" | "FINANCEIRO" | "EDITOR";
 
 export interface Sessao {
   id: number;
@@ -12,6 +12,8 @@ export interface Sessao {
   email: string;
   perfil: Perfil;
   frentes: Frente[];
+  modulos?: string[];
+  permissoes?: string[];
 }
 
 export type ProdutoAdmin = Produto & { id: number; ativo: boolean; destaque: boolean; ordem: number; fotos: Foto[]; versao: number };

@@ -8,12 +8,14 @@
     "prebuild": "node scripts/imagens.mjs",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "node --test src/app/admin/_lib/nav.config.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
     "@fontsource/anton": "^5.3.0",
     "@next/third-parties": "^15.5.29",
+    "lucide-react": "^1.74.0",
     "next": "^15.5.29",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",

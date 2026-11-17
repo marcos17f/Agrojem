@@ -19,8 +19,8 @@ import java.util.Set;
 
 @Entity
 public class Usuario {
-    /** ADMIN: tudo + usuários e loja. EDITOR: produtos, categorias e promoções. VENDEDOR: funil e clientes das suas frentes. */
-    public enum Perfil { ADMIN, EDITOR, VENDEDOR }
+    /** ADMIN: tudo. GERENTE: operação, marketing, catálogo e relatórios. VENDEDOR: CRM e leitura de catálogo. FINANCEIRO: financeiro e relatórios. EDITOR: catálogo, marketing e relatórios. */
+    public enum Perfil { ADMIN, GERENTE, VENDEDOR, FINANCEIRO, EDITOR }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)

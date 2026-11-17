@@ -18,7 +18,7 @@ services:
         value: 0.0.0.0
       # plano grátis: 512 MB e CPU fraca. Limita a memória e usa só o compilador rápido (sobe em menos tempo).
       - key: JAVA_TOOL_OPTIONS
-        value: "-XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -Djava.net.preferIPv4Stack=true"
+        value: "-Dfile.encoding=UTF-8 -Dsun.jnu.encoding=UTF-8 -XX:MaxRAMPercentage=70 -XX:+UseSerialGC -Xss512k -XX:TieredStopAtLevel=1 -Djava.net.preferIPv4Stack=true"
       # documentação da API (Swagger) fechada em produção
       - key: SPRINGDOC_API_DOCS_ENABLED
         value: "false"

@@ -52,7 +52,7 @@ export function FormPromocao({ id }: { id?: string }) {
     try {
       const salva = await api<PromocaoAdmin>(id ? `/admin/promocoes/${id}` : "/admin/promocoes", { metodo: id ? "PUT" : "POST", corpo: dados.data });
       avisar(salva.status === "vigente" ? "Promoção salva e no ar." : `Promoção salva (${salva.status}).`);
-      if (!id) router.replace(`/admin/promocoes/${salva.id}/`);
+      if (!id) router.replace(`/admin/marketing/promocoes/${salva.id}/`);
       else setForm(daPromocao(salva)); // guarda a versão nova para o próximo salvar
     } catch (err) {
       if (err instanceof ErroApi) setErros(err.campos);
@@ -67,7 +67,7 @@ export function FormPromocao({ id }: { id?: string }) {
   return (
     <form onSubmit={salvar} noValidate className="max-w-4xl space-y-8">
       <Titulo titulo={id ? "Editar promoção" : "Nova promoção"}>
-        <Link href="/admin/promocoes/" className="btn bg-palha text-tinta hover:bg-areia">Voltar</Link>
+        <Link href="/admin/marketing/promocoes/" className="btn bg-palha text-tinta hover:bg-areia">Voltar</Link>
       </Titulo>
 
       <Bloco titulo="Oferta">
@@ -126,7 +126,7 @@ export function FormPromocao({ id }: { id?: string }) {
       </Bloco>
 
       <div className="sticky bottom-0 -mx-4 flex justify-end gap-2 border-t border-mata/10 bg-areia/95 px-4 py-4 backdrop-blur sm:-mx-8 sm:px-8">
-        <Link href="/admin/promocoes/" className="btn bg-palha text-tinta hover:bg-white">Cancelar</Link>
+        <Link href="/admin/marketing/promocoes/" className="btn bg-palha text-tinta hover:bg-white">Cancelar</Link>
         <button type="submit" className="btn-escuro" disabled={salvando}>{salvando ? "Salvando…" : id ? "Salvar alterações" : "Criar promoção"}</button>
       </div>
     </form>

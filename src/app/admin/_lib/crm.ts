@@ -6,7 +6,13 @@ export const LISTA_FRENTES = Object.keys(FRENTES) as Frente[];
 /** Ícone de cada frente no funil (nomes do componente Icone). */
 export const ICONE_FRENTE = { GURGUEIA: "semente", DRONES: "drone", IRRIGACAO: "gota" } as const satisfies Record<Frente, string>;
 
-export const PERFIS = { ADMIN: "Administrador", EDITOR: "Editor", VENDEDOR: "Vendedor" } as const;
+export const PERFIS = {
+  ADMIN: "Administrador",
+  GERENTE: "Gerente",
+  VENDEDOR: "Vendedor",
+  FINANCEIRO: "Financeiro",
+  EDITOR: "Editor",
+} as const;
 
 export const STATUS = {
   NOVO: "Novo",
@@ -42,7 +48,7 @@ export interface Pessoa {
 }
 
 export interface Vendedor extends Pessoa {
-  perfil: "ADMIN" | "VENDEDOR";
+  perfil: "ADMIN" | "GERENTE" | "VENDEDOR";
   frentes: Frente[];
 }
 
