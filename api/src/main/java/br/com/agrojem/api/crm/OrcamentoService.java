@@ -60,10 +60,11 @@ public class OrcamentoService {
     private final ProdutoRepository produtos;
     private final Logado logado;
     private final EvolutionService evolution;
+    private final MensagemWhatsappRepository mensagensWhatsapp;
 
     OrcamentoService(OrcamentoRepository orcamentos, OrcamentoEventoRepository eventos, ClienteService clientes,
                      CarteiraTransferenciaRepository transferencias, ConfiguracaoCrmRepository configuracoes,
-                     ProdutoRepository produtos, Logado logado, EvolutionService evolution) {
+                     ProdutoRepository produtos, Logado logado, EvolutionService evolution, MensagemWhatsappRepository mensagensWhatsapp) {
         this.orcamentos = orcamentos;
         this.eventos = eventos;
         this.clientes = clientes;
@@ -72,6 +73,13 @@ public class OrcamentoService {
         this.produtos = produtos;
         this.logado = logado;
         this.evolution = evolution;
+        this.mensagensWhatsapp = mensagensWhatsapp;
+    }
+
+    /** Envia pelo WhatsApp e registra no chat do cliente (histórico completo de cada cliente). */
+    private void enviarERegistrar(Cliente cliente, String numero, String texto) {
+        evolution.enviarTexto(numero, texto);
+        mensagensWhatsapp.save(new MensagemWhatsapp(cliente, false, texto, null, true));
     }
 
     // ---------- leitura ----------
@@ -214,7 +222,7 @@ public class OrcamentoService {
         if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
         String texto = MensagemOrcamento.proposta(o.getCliente().getNome(), o.getItens(),
                 o.getValorProposta(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO));
-        evolution.enviarTexto(numero, texto);
+        enviarERegistrar(o.getCliente(), numero, texto);
         return resposta(o, u);
     }
 
@@ -244,7 +252,7 @@ public class OrcamentoService {
         if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Este orçamento não tem proposta para lembrar.");
         String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
         if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
-        evolution.enviarTexto(numero, MensagemOrcamento.lembrete(o.getCliente().getNome(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO)));
+        enviarERegistrar(o.getCliente(), numero, MensagemOrcamento.lembrete(o.getCliente().getNome(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO)));
         return resposta(o, u);
     }
 
