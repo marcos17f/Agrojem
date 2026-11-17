@@ -10,6 +10,9 @@ import org.springframework.data.repository.query.Param;
 public interface MensagemWhatsappRepository extends JpaRepository<MensagemWhatsapp, Long> {
     boolean existsByWaId(String waId);
 
+    /** Já existe esta mesma saída recente? (eco do webhook de algo que o próprio sistema enviou sem id). */
+    boolean existsByClienteIdAndEntradaFalseAndTextoAndCriadaEmAfter(long clienteId, String texto, Instant desde);
+
     List<MensagemWhatsapp> findByClienteIdOrderByCriadaEmAsc(long clienteId);
 
     @Modifying

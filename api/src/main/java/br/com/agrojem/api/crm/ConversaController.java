@@ -37,6 +37,14 @@ public class ConversaController {
         return servico.historico(clienteId);
     }
 
+    public record FotoDto(String url) {}
+
+    /** Foto de perfil do WhatsApp do cliente; url null = sem foto (o painel mostra as iniciais). */
+    @GetMapping("/{clienteId}/foto")
+    public FotoDto foto(@PathVariable long clienteId) {
+        return new FotoDto(servico.foto(clienteId));
+    }
+
     @PostMapping("/{clienteId}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void responder(@PathVariable long clienteId, @Valid @RequestBody ResponderForm form) {

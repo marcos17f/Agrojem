@@ -26,7 +26,7 @@ public class MensagemWhatsapp {
     @Column(columnDefinition = "text")
     private String texto;
 
-    /** Id da mensagem na Evolution (só na entrada): evita gravar duas vezes o mesmo webhook. */
+    /** Id da mensagem no WhatsApp (entrada e saída, quando conhecido): evita gravar duas vezes a mesma mensagem. */
     private String waId;
 
     private boolean lida;

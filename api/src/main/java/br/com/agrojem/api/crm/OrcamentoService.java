@@ -78,8 +78,11 @@ public class OrcamentoService {
 
     /** Envia pelo WhatsApp e registra no chat do cliente (histórico completo de cada cliente). */
     private void enviarERegistrar(Cliente cliente, String numero, String texto) {
-        evolution.enviarTexto(numero, texto);
-        mensagensWhatsapp.save(new MensagemWhatsapp(cliente, false, texto, null, true));
+        String waId = evolution.enviarTexto(numero, texto);
+        // o eco do webhook pode ter chegado antes e já gravado esta mensagem
+        if (waId == null || !mensagensWhatsapp.existsByWaId(waId)) {
+            mensagensWhatsapp.save(new MensagemWhatsapp(cliente, false, texto, waId, true));
+        }
     }
 
     // ---------- leitura ----------

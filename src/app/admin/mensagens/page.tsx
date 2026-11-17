@@ -8,6 +8,49 @@ import { dataHoraBr, telefone } from "../_lib/crm";
 type Conversa = { clienteId: number; nome: string; whatsapp: string; ultimoTexto: string; ultimoEm: string; naoLidas: number };
 type Mensagem = { entrada: boolean; texto: string; em: string };
 
+/** Fotos já pedidas nesta sessão do painel (null = sem foto), para não repetir a chamada a cada recarga da lista. */
+const fotos = new Map<number, Promise<string | null>>();
+function fotoDe(clienteId: number): Promise<string | null> {
+  let p = fotos.get(clienteId);
+  if (!p) {
+    p = api<{ url: string | null }>(`/admin/crm/conversas/${clienteId}/foto`).then((r) => r.url).catch(() => null);
+    fotos.set(clienteId, p);
+  }
+  return p;
+}
+
+function iniciais(nome: string) {
+  const partes = nome.trim().split(/\s+/).filter((p) => /\p{L}/u.test(p));
+  const primeira = partes[0]?.[0] ?? "";
+  const ultima = partes.length > 1 ? (partes[partes.length - 1]?.[0] ?? "") : "";
+  return (primeira + ultima).toUpperCase() || "?";
+}
+
+/** Foto do perfil do WhatsApp; sem foto (ou se a URL temporária expirou) mostra as iniciais. */
+function Avatar({ clienteId, nome, tamanho = "h-10 w-10" }: { clienteId: number; nome: string; tamanho?: string }) {
+  const [url, setUrl] = useState<string | null>(null);
+  const [falhou, setFalhou] = useState(false);
+  useEffect(() => {
+    let vivo = true;
+    setUrl(null);
+    setFalhou(false);
+    fotoDe(clienteId).then((u) => { if (vivo) setUrl(u); });
+    return () => { vivo = false; };
+  }, [clienteId]);
+
+  return (
+    <span className={`${tamanho} grid shrink-0 place-items-center overflow-hidden rounded-full bg-mata/10 text-sm font-bold text-mata`}>
+      {url && !falhou ? (
+        // <img> e não next/image: a URL é do WhatsApp, temporária, e não vale passar pelo otimizador da Vercel
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={url} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" onError={() => setFalhou(true)} />
+      ) : (
+        <span aria-hidden="true">{iniciais(nome)}</span>
+      )}
+    </span>
+  );
+}
+
 /** Caixa de WhatsApp: conversas à esquerda, histórico e resposta à direita. Recebe pelo webhook, responde pela Evolution. */
 export default function Mensagens() {
   const { avisar } = usePainel();
@@ -58,7 +101,8 @@ export default function Mensagens() {
           {conversas?.length === 0 && <p className="p-4 text-sm text-tinta/60">Nenhuma conversa ainda. Elas aparecem quando um cliente escreve no WhatsApp.</p>}
           {conversas?.map((c) => (
             <button key={c.clienteId} type="button" onClick={() => abrir(c)}
-              className={`flex w-full items-start gap-2 rounded-2xl px-3 py-2.5 text-left transition ${atual?.clienteId === c.clienteId ? "bg-palha" : "hover:bg-palha/60"}`}>
+              className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition ${atual?.clienteId === c.clienteId ? "bg-palha" : "hover:bg-palha/60"}`}>
+              <Avatar clienteId={c.clienteId} nome={c.nome} />
               <div className="min-w-0 flex-1">
                 <p className="truncate font-bold">{c.nome}</p>
                 <p className="truncate text-sm text-tinta/60">{c.ultimoTexto}</p>
@@ -73,9 +117,12 @@ export default function Mensagens() {
             <p className="grid flex-1 place-items-center p-8 text-sm text-tinta/60">Selecione uma conversa para responder.</p>
           ) : (
             <>
-              <header className="border-b border-mata/10 px-5 py-3">
-                <p className="font-extrabold">{atual.nome}</p>
-                <p className="text-xs text-tinta/60">{telefone(atual.whatsapp)}</p>
+              <header className="flex items-center gap-3 border-b border-mata/10 px-5 py-3">
+                <Avatar clienteId={atual.clienteId} nome={atual.nome} tamanho="h-11 w-11" />
+                <div className="min-w-0">
+                  <p className="truncate font-extrabold">{atual.nome}</p>
+                  <p className="text-xs text-tinta/60">{telefone(atual.whatsapp)}</p>
+                </div>
               </header>
               <div className="flex-1 space-y-2 overflow-y-auto p-5">
                 {historico.map((m, i) => (

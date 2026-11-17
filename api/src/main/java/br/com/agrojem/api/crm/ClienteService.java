@@ -14,6 +14,7 @@ import br.com.agrojem.api.usuario.UsuarioRepository;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
+import java.util.Optional;
 import org.springframework.data.domain.Limit;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
@@ -127,6 +128,11 @@ public class ClienteService {
     }
 
     /** Contato que chegou pelo WhatsApp: acha pelo número ou cria sem dono, com o nome do perfil (ou o próprio número). */
+    /** Só busca (não cria): usado para mensagens que a loja mandou pelo celular. */
+    Optional<Cliente> porWhatsapp(String whatsapp) {
+        return clientes.findByWhatsapp(whatsapp);
+    }
+
     Cliente deWhatsapp(String whatsapp, String nome) {
         return clientes.findByWhatsapp(whatsapp).orElseGet(() ->
                 clientes.save(new Cliente(nome == null || nome.isBlank() ? "Contato " + whatsapp : nome.trim(), whatsapp, "", Origem.WHATSAPP)));

@@ -4,9 +4,12 @@ import br.com.agrojem.api.comum.RegraException;
 import br.com.agrojem.api.crm.MensagemWhatsappRepository.ConversaView;
 import br.com.agrojem.api.usuario.Usuario;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -42,8 +45,16 @@ public class ConversaService {
         }
     }
 
-    /** O que interessa de uma mensagem recebida. */
-    record Recebida(String numero, String nome, String texto, String waId) {}
+    /** O que interessa de uma mensagem do webhook. daLoja = enviada pelo número da loja (fromMe). */
+    record Recebida(String numero, String nome, String texto, String waId, boolean daLoja) {}
+
+    /** Janela para reconhecer o eco de uma mensagem que o próprio sistema gravou sem id. */
+    private static final Duration ECO_JANELA = Duration.ofMinutes(2);
+
+    /** A URL que o WhatsApp devolve é assinada e expira em alguns dias; 6 h fica bem dentro disso. */
+    private static final Duration FOTO_VALIDADE = Duration.ofHours(6);
+    private record FotoEmCache(String url, Instant valeAte) {}
+    private final Map<String, FotoEmCache> fotos = new ConcurrentHashMap<>();
 
     @Transactional(readOnly = true)
     public List<ConversaDto> conversas() {
@@ -59,14 +70,34 @@ public class ConversaService {
         return mensagens.findByClienteIdOrderByCriadaEmAsc(clienteId).stream().map(MensagemDto::de).toList();
     }
 
+    /**
+     * Foto de perfil do WhatsApp do cliente (ou null). Guardada em memória por algumas horas — inclusive o "sem foto" —
+     * para não consultar o WhatsApp a cada abertura do painel (menos carga e menos risco de bloqueio do número).
+     */
+    @Transactional(readOnly = true)
+    public String foto(long clienteId) {
+        Cliente c = clientes.visivel(clienteId, logado.usuario());
+        String numero = Whatsapp.normalizar(c.getWhatsapp());
+        if (numero == null || !evolution.configurado()) return null;
+        Instant agora = Instant.now();
+        FotoEmCache f = fotos.get(numero);
+        if (f != null && f.valeAte().isAfter(agora)) return f.url();
+        String url = evolution.fotoPerfil(numero);
+        fotos.put(numero, new FotoEmCache(url, agora.plus(FOTO_VALIDADE)));
+        return url;
+    }
+
     @Transactional
     public void responder(long clienteId, String texto) {
         Usuario u = logado.usuario();
         Cliente c = clientes.visivel(clienteId, u);
         String numero = Whatsapp.normalizar(c.getWhatsapp());
         if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
-        evolution.enviarTexto(numero, texto);
-        mensagens.save(new MensagemWhatsapp(c, false, texto, null, true));
+        String waId = evolution.enviarTexto(numero, texto);
+        // o eco do webhook (fromMe) pode ter chegado antes e já gravado esta mensagem
+        if (waId == null || !mensagens.existsByWaId(waId)) {
+            mensagens.save(new MensagemWhatsapp(c, false, texto, waId, true));
+        }
     }
 
     /** Webhook MESSAGES_UPSERT da Evolution. Só aceita se a instância (e a apikey, se vier) baterem com as nossas. */
@@ -79,26 +110,43 @@ public class ConversaService {
             if (r.waId() != null && mensagens.existsByWaId(r.waId())) return; // já gravada
             String numero = Whatsapp.normalizar(r.numero());
             if (numero == null) return;
+            if (r.daLoja()) {
+                registrarEnviadaPelaLoja(numero, r);
+                return;
+            }
             Cliente c = clientes.deWhatsapp(numero, r.nome());
             mensagens.save(new MensagemWhatsapp(c, true, r.texto(), r.waId(), false));
             if (r.texto().trim().equalsIgnoreCase("SAIR")) c.consentimento(false, "whatsapp"); // opt-out de promoções (LGPD)
         });
     }
 
-    /** Pura (testável): tira número, nome, texto e id do payload. Ignora o que a loja enviou, grupos e não-texto. */
+    /**
+     * Resposta que a loja mandou fora do painel (celular / WhatsApp Web): entra no chat como saída.
+     * Só para quem já é cliente — o celular da loja também tem conversas pessoais, que não viram cadastro.
+     */
+    private void registrarEnviadaPelaLoja(String numero, Recebida r) {
+        clientes.porWhatsapp(numero).ifPresent(c -> {
+            // eco de algo que o próprio sistema acabou de enviar e gravou sem id: não duplica
+            if (mensagens.existsByClienteIdAndEntradaFalseAndTextoAndCriadaEmAfter(
+                    c.getId(), r.texto(), Instant.now().minus(ECO_JANELA))) return;
+            mensagens.save(new MensagemWhatsapp(c, false, r.texto(), r.waId(), true));
+        });
+    }
+
+    /** Pura (testável): tira número, nome, texto, id e se foi a loja que mandou. Ignora grupos, status e não-texto. */
     static Optional<Recebida> extrair(JsonNode data) {
         JsonNode key = data.path("key");
-        if (key.path("fromMe").asBoolean(false)) return Optional.empty(); // enviada pela própria loja
+        boolean daLoja = key.path("fromMe").asBoolean(false);
         String jid = key.path("remoteJid").asText("");
-        if (jid.endsWith("@g.us")) return Optional.empty(); // grupo: não responde
+        if (jid.endsWith("@g.us") || jid.endsWith("@broadcast")) return Optional.empty(); // grupo / status: fora do chat
         String numero = jid.replaceAll("@.*", "").replaceAll("\\D", "");
         if (numero.isBlank()) return Optional.empty();
         JsonNode msg = data.path("message");
         String texto = msg.path("conversation").asText(null);
         if (texto == null) texto = msg.path("extendedTextMessage").path("text").asText(null);
         if (texto == null || texto.isBlank()) return Optional.empty(); // só texto por enquanto
-        String nome = data.path("pushName").asText(null);
+        String nome = daLoja ? null : data.path("pushName").asText(null); // na enviada, pushName é o nome da própria loja
         String waId = key.path("id").asText(null);
-        return Optional.of(new Recebida(numero, nome, texto, waId));
+        return Optional.of(new Recebida(numero, nome, texto, waId, daLoja));
     }
 }

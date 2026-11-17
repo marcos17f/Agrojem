@@ -33,14 +33,19 @@ public class EvolutionService {
         return props.instance();
     }
 
-    /** Manda uma mensagem de texto para um número já normalizado (55 + DDD + número). */
-    void enviarTexto(String numero, String texto) {
+    /**
+     * Manda uma mensagem de texto para um número já normalizado (55 + DDD + número).
+     * Devolve o id da mensagem no WhatsApp (key.id), ou null se a Evolution não informar — serve para o
+     * eco do webhook (fromMe) não gravar a mesma mensagem duas vezes.
+     */
+    String enviarTexto(String numero, String texto) {
         exigirConfigurado();
         try {
-            http.post().uri("/message/sendText/{instancia}", props.instance())
+            JsonNode resposta = http.post().uri("/message/sendText/{instancia}", props.instance())
                     .header("apikey", props.apiKey())
                     .body(Map.of("number", numero, "text", texto, "delay", MensagemOrcamento.delayDigitando(texto.length())))
-                    .retrieve().toBodilessEntity();
+                    .retrieve().body(JsonNode.class);
+            return resposta == null ? null : resposta.path("key").path("id").asText(null);
         } catch (RuntimeException e) {
             throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui enviar pelo WhatsApp agora. Tente novamente.");
         }
@@ -66,6 +71,25 @@ public class EvolutionService {
         } catch (RuntimeException e) {
             log.warn("Falha ao desconectar a Evolution: {}", e.toString());
             throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui desconectar agora.");
+        }
+    }
+
+    /**
+     * URL da foto de perfil do WhatsApp (temporária, assinada pelo WhatsApp), ou null se o contato não tem foto,
+     * esconde pela privacidade ou a Evolution falhou. Nunca lança: foto é enfeite, não pode quebrar o chat.
+     */
+    public String fotoPerfil(String numero) {
+        if (http == null) return null;
+        try {
+            JsonNode n = http.post().uri("/chat/fetchProfilePictureUrl/{instancia}", props.instance())
+                    .header("apikey", props.apiKey())
+                    .body(Map.of("number", numero))
+                    .retrieve().body(JsonNode.class);
+            String url = n == null ? null : n.path("profilePictureUrl").asText(null);
+            return url != null && url.startsWith("https://") ? url : null;
+        } catch (RuntimeException e) {
+            log.warn("Falha ao buscar foto de perfil na Evolution: {}", e.toString());
+            return null;
         }
     }
 

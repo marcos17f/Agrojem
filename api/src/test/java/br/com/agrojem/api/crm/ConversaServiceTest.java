@@ -39,11 +39,23 @@ class ConversaServiceTest {
     }
 
     @Test
-    void ignoraEnviadaPelaLojaGrupoESemTexto() throws Exception {
-        assertThat(extrair("""
-                {"key":{"remoteJid":"5586@s.whatsapp.net","fromMe":true,"id":"1"},"message":{"conversation":"oi"}}""")).isEmpty();
+    void enviadaPelaLojaViraSaidaSemNome() throws Exception {
+        var r = extrair("""
+                {"key":{"remoteJid":"558681640402@s.whatsapp.net","fromMe":true,"id":"LOJA1"},
+                 "pushName":"Agrojem","message":{"conversation":"Temos sim, não é caro • 👍"}}""");
+        assertThat(r).isPresent();
+        assertThat(r.get().daLoja()).isTrue();
+        assertThat(r.get().nome()).isNull(); // pushName da enviada é o da loja, não do cliente
+        assertThat(r.get().texto()).isEqualTo("Temos sim, não é caro • 👍");
+        assertThat(r.get().waId()).isEqualTo("LOJA1");
+    }
+
+    @Test
+    void ignoraGrupoStatusESemTexto() throws Exception {
         assertThat(extrair("""
                 {"key":{"remoteJid":"123456@g.us","fromMe":false,"id":"2"},"message":{"conversation":"oi grupo"}}""")).isEmpty();
+        assertThat(extrair("""
+                {"key":{"remoteJid":"status@broadcast","fromMe":true,"id":"4"},"message":{"conversation":"meu status"}}""")).isEmpty();
         assertThat(extrair("""
                 {"key":{"remoteJid":"5586@s.whatsapp.net","fromMe":false,"id":"3"},"message":{"imageMessage":{}}}""")).isEmpty();
     }
