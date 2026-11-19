@@ -28,6 +28,25 @@ class AuthIT extends TesteIntegracao {
     }
 
     @Test
+    void pingEhPublicoENaoExigeSessao() throws Exception {
+        mvc.perform(get("/v1/ping"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.ok").value(true));
+        mvc.perform(get("/actuator/health"))
+                .andExpect(status().isOk());
+    }
+
+    @Test
+    void emailInexistenteRetorna401ComMesmaMensagem() throws Exception {
+        mvc.perform(post("/v1/auth/login")
+                        .with(r -> { r.setRemoteAddr("10.9.8.7"); return r; })
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"nao-existe@teste.local\",\"senha\":\"qualquer-senha\"}"))
+                .andExpect(status().isUnauthorized())
+                .andExpect(jsonPath("$.detail").value("E-mail ou senha incorretos."));
+    }
+
+    @Test
     void semSessaoNaoEntraNoAdmin() throws Exception {
         mvc.perform(get("/v1/admin/produtos")).andExpect(status().isUnauthorized())
                 .andExpect(jsonPath("$.detail").value("Faça login para continuar."));

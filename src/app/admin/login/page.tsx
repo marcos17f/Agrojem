@@ -1,19 +1,59 @@
 "use client";
 
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import { Logo } from "@/components/Logo";
-import { Campo } from "../_componentes/Painel";
-import { api, mensagemDe } from "../_lib/api";
+import { Campo, usePainel } from "../_componentes/Painel";
+import { api, ErroApi, mensagemDe } from "../_lib/api";
 import { errosDe, esquemaLogin } from "../_lib/esquemas";
+import type { Sessao } from "../_lib/tipos";
+
+const STATUS_ACORDANDO = new Set([0, 502, 503, 504]);
 
 function Formulario() {
   const router = useRouter();
+  const { definirSessao } = usePainel();
   const volta = useSearchParams().get("volta");
   const [erros, setErros] = useState<Record<string, string>>({});
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const [demorando, setDemorando] = useState(false);
+  const [aquecendo, setAquecendo] = useState(false);
   const [verSenha, setVerSenha] = useState(false);
+
+  // Acorda a API (Render) e o banco (Neon) em background assim que a tela abre, enquanto o usuário digita.
+  useEffect(() => {
+    const ctrl = new AbortController();
+    let ativo = true;
+    const aviso = window.setTimeout(() => {
+      if (ativo) setAquecendo(true);
+    }, 2500);
+
+    async function aquecer() {
+      try {
+        for (let tentativa = 1; tentativa <= 2 && ativo; tentativa++) {
+          const r = await fetch("/api/saude/", { cache: "no-store", signal: ctrl.signal });
+          if (r.ok) break;
+          const dados = (await r.json().catch(() => ({}))) as { acordando?: boolean };
+          if (!dados.acordando) break;
+        }
+      } catch {
+        // silencioso: nunca trava o formulário de login
+      } finally {
+        if (ativo) {
+          window.clearTimeout(aviso);
+          setAquecendo(false);
+        }
+      }
+    }
+
+    void aquecer();
+    return () => {
+      ativo = false;
+      window.clearTimeout(aviso);
+      ctrl.abort();
+    };
+  }, []);
 
   async function entrar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -22,13 +62,32 @@ function Formulario() {
     if (!dados.success) return setErros(errosDe(dados.error));
     setErros({});
     setEnviando(true);
+    setDemorando(false);
+    const timerDemora = window.setTimeout(() => setDemorando(true), 3000);
     try {
-      await api("/auth/login", { metodo: "POST", corpo: dados.data });
+      let sessao: Sessao;
+      try {
+        sessao = await api<Sessao>("/auth/login", { metodo: "POST", corpo: dados.data });
+      } catch (err) {
+        // Se a 1ª chamada expirou no proxy enquanto o Render terminava o cold start, tenta 1x automaticamente.
+        if (err instanceof ErroApi && STATUS_ACORDANDO.has(err.status)) {
+          setDemorando(true);
+          await new Promise((r) => window.setTimeout(r, 1500));
+          sessao = await api<Sessao>("/auth/login", { metodo: "POST", corpo: dados.data });
+        } else {
+          throw err;
+        }
+      }
+      // Aproveita a sessão já devolvida pelo login para evitar um GET /auth/eu extra na entrada do painel.
+      definirSessao(sessao);
       // só aceita voltar para dentro do painel (evita redirecionar para outro site)
       router.replace(volta?.startsWith("/admin/") ? volta : "/admin/");
     } catch (err) {
       setErro(mensagemDe(err));
       setEnviando(false);
+    } finally {
+      window.clearTimeout(timerDemora);
+      setDemorando(false);
     }
   }
 
@@ -61,8 +120,15 @@ function Formulario() {
           </button>
         </div>
       </Campo>
+      {aquecendo && !enviando && (
+        <p role="status" className="rounded-xl bg-palha/80 px-4 py-2.5 text-xs font-semibold text-mata">
+          Preparando o servidor em segundo plano… você já pode digitar seus dados.
+        </p>
+      )}
       {erro && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{erro}</p>}
-      <button type="submit" className="btn-escuro w-full" disabled={enviando}>{enviando ? "Entrando…" : "Entrar"}</button>
+      <button type="submit" className="btn-escuro w-full" disabled={enviando}>
+        {enviando ? (demorando ? "Acordando servidor, aguarde…" : "Entrando…") : "Entrar"}
+      </button>
     </form>
   );
 }

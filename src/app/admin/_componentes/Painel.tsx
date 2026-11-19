@@ -56,6 +56,7 @@ import type { Perfil, Sessao } from "../_lib/tipos";
 type Aviso = { id: number; texto: string; tipo: "ok" | "erro" };
 type Ctx = {
   sessao: Sessao | null;
+  definirSessao: (sessao: Sessao | null) => void;
   avisar: (texto: string, tipo?: Aviso["tipo"]) => void;
   confirmar: (pergunta: string, botao?: string) => Promise<boolean>;
 };
@@ -143,8 +144,8 @@ export function Painel({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (!naLogin) api<Sessao>("/auth/eu").then(setSessao).catch(() => {});
-  }, [naLogin]);
+    if (!naLogin && !sessao) api<Sessao>("/auth/eu").then(setSessao).catch(() => {});
+  }, [naLogin, sessao]);
 
   // Carrega preferência de recolhimento da sidebar por usuário
   useEffect(() => {
@@ -263,6 +264,7 @@ export function Painel({ children }: { children: ReactNode }) {
 
   async function sair() {
     await api("/auth/logout", { metodo: "POST" }).catch(() => {});
+    setSessao(null);
     router.replace("/admin/login/");
   }
 
@@ -345,7 +347,7 @@ export function Painel({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Contexto.Provider value={{ sessao, avisar, confirmar }}>
+    <Contexto.Provider value={{ sessao, definirSessao: setSessao, avisar, confirmar }}>
       <div className="fixed inset-0 z-[80] overflow-y-auto bg-areia text-tinta">
         {naLogin ? (
           children

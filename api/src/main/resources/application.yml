@@ -1,12 +1,19 @@
 spring:
   application.name: agrojem-api
+  jmx.enabled: false
   datasource:
     url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/agrojem}
     username: ${DATABASE_USER:agrojem}
     password: ${DATABASE_PASSWORD:agrojem}
+    hikari:
+      minimum-idle: 1
+      maximum-pool-size: 5
+      connection-timeout: 15000
+      idle-timeout: 180000 # 3 min (< max-lifetime): solta conexões ociosas antes do auto-suspend do Neon
+      max-lifetime: 240000 # 4 min (< 5 min do auto-suspend do Neon): evita usar conexão morta
   jpa:
     open-in-view: false
-    hibernate.ddl-auto: validate
+    hibernate.ddl-auto: ${JPA_DDL_AUTO:validate}
   servlet.multipart:
     max-file-size: ${IMAGEM_TAMANHO_MAXIMO:8MB}
     max-request-size: ${IMAGEM_TAMANHO_MAXIMO:8MB}

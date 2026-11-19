@@ -1,5 +1,8 @@
 import { API_URL } from "@/lib/api";
 
+/** Garante tempo suficiente para a API acordar no plano grátis (Render) sem a função da Vercel cortar antes. */
+export const maxDuration = 60;
+
 /**
  * Proxy do navegador para a API: o painel e o registro de cliques chamam /api/v1/... no próprio domínio do site.
  * Assim o cookie de sessão (httpOnly) fica no domínio do site — o middleware enxerga — e não precisa de CORS.
@@ -20,13 +23,22 @@ async function repassar(req: Request, { params }: Contexto) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? req.headers.get("x-real-ip");
   if (ip) cabecalhos.set("x-forwarded-for", ip);
 
-  const resposta = await fetch(`${API_URL}/v1/${caminho.map(encodeURIComponent).join("/")}${url.search}`, {
-    method: req.method,
-    headers: cabecalhos,
-    body: req.method === "GET" || req.method === "HEAD" ? undefined : await req.arrayBuffer(),
-    cache: "no-store",
-    redirect: "manual",
-  });
+  let resposta: Response;
+  try {
+    resposta = await fetch(`${API_URL}/v1/${caminho.map(encodeURIComponent).join("/")}${url.search}`, {
+      method: req.method,
+      headers: cabecalhos,
+      body: req.method === "GET" || req.method === "HEAD" ? undefined : await req.arrayBuffer(),
+      cache: "no-store",
+      redirect: "manual",
+      signal: AbortSignal.timeout(55_000),
+    });
+  } catch {
+    return Response.json(
+      { title: "Servidor acordando", detail: "O servidor está iniciando. Aguarde alguns segundos e tente novamente." },
+      { status: 503 },
+    );
+  }
 
   const volta = new Headers();
   for (const nome of ["content-type", "content-disposition", "set-cookie"]) {

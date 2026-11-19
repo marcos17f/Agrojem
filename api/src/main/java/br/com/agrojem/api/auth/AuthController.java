@@ -42,8 +42,11 @@ public class AuthController {
         }
     }
 
-    /** Hash de uma senha qualquer: compara mesmo quando o e-mail não existe, para o tempo de resposta não entregar quem tem conta. */
-    private final String hashFalso;
+    /**
+     * Hash BCrypt (custo 12) pré-computado: compara mesmo quando o e-mail não existe, para o tempo de resposta não
+     * entregar quem tem conta — sem desperdiçar CPU no boot (crítico em 0.1 vCPU do plano grátis).
+     */
+    private static final String HASH_FALSO = "$2a$12$R9h/cIPz0gi.URNNX3kh2Ozzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz";
 
     private final UsuarioRepository usuarios;
     private final PasswordEncoder senhas;
@@ -57,7 +60,6 @@ public class AuthController {
         this.jwt = jwt;
         this.limitador = limitador;
         this.validade = Duration.ofHours(props.jwtHoras());
-        this.hashFalso = senhas.encode(java.util.UUID.randomUUID().toString());
     }
 
     @PostMapping("/v1/auth/login")
@@ -65,7 +67,7 @@ public class AuthController {
         String ip = req.getRemoteAddr();
         limitador.verificar("login", ip, 5, Duration.ofMinutes(15));
         Optional<Usuario> achado = usuarios.findByEmailIgnoreCase(form.email().trim());
-        boolean senhaOk = senhas.matches(form.senha(), achado.map(Usuario::getSenhaHash).orElse(hashFalso));
+        boolean senhaOk = senhas.matches(form.senha(), achado.map(Usuario::getSenhaHash).orElse(HASH_FALSO));
         Usuario u = achado.filter(x -> senhaOk && x.isAtivo())
                 .orElseThrow(() -> new RegraException(HttpStatus.UNAUTHORIZED, "E-mail ou senha incorretos."));
         limitador.limpar("login", ip);
