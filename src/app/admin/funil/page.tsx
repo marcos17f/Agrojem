@@ -10,7 +10,7 @@ import { api, ErroApi, mensagemDe } from "../_lib/api";
 import { errosDe, esquemaGanho, esquemaPerdido, esquemaProposta, esquemaReabrir } from "../_lib/esquemas";
 import {
   ALERTAS, FORMAS_PAGAMENTO, FRENTES, ICONE_FRENTE, LISTA_FRENTES, LISTA_STATUS, MOTIVOS_PERDA, ORIGENS, STATUS,
-  dataBr, dataHoraBr, diaLoja, haQuanto, lerReais, reais, reaisCurto, telefone,
+  dataBr, dataHoraBr, diaLoja, ehGestor, haQuanto, lerReais, reais, reaisCurto, telefone,
   type Card, type Detalhe, type Evento, type Quadro, type Status, type Vendedor,
 } from "../_lib/crm";
 import type { Sessao } from "../_lib/tipos";
@@ -44,6 +44,8 @@ function Funil() {
   const [quadro, setQuadro] = useState<Quadro | null>(null);
   const [vendedores, setVendedores] = useState<Vendedor[]>([]);
   const [filtros, setFiltros] = useState({ frente: "", vendedor: "", origem: "", meuFoco: false });
+  const [busca, setBusca] = useState("");
+  const [soAlertas, setSoAlertas] = useState(false);
   const [recolhidas, setRecolhidas] = useState<Status[]>([]);
   const [acao, setAcao] = useState<{ tipo: Acao; card: Card } | null>(null);
   const [detalhe, setDetalhe] = useState<Detalhe | null>(null);
@@ -114,11 +116,19 @@ function Funil() {
 
   const porStatus = useMemo(() => {
     const m = new Map<Status, Card[]>(LISTA_STATUS.map((s) => [s, []]));
-    quadro?.cards.forEach((c) => m.get(c.status)!.push(c));
+    const termo = busca.trim().toLowerCase();
+    quadro?.cards.forEach((c) => {
+      if (soAlertas && c.alertas.length === 0) return;
+      if (termo) {
+        const alvo = `${c.cliente.nome} ${c.cliente.cidade} ${c.cliente.whatsapp} ${c.itens.map((i) => i.produtoNome).join(" ")}`.toLowerCase();
+        if (!alvo.includes(termo)) return;
+      }
+      m.get(c.status)!.push(c);
+    });
     return m;
-  }, [quadro]);
+  }, [quadro, busca, soAlertas]);
 
-  const admin = sessao?.perfil === "ADMIN";
+  const admin = ehGestor(sessao?.perfil);
   const n = quadro?.numeros;
 
   return (
@@ -136,6 +146,8 @@ function Funil() {
       </section>
 
       <div className="mb-5 flex flex-wrap items-center gap-2">
+        <input type="search" aria-label="Buscar no funil" value={busca} onChange={(e) => setBusca(e.target.value)}
+          placeholder="Buscar produtor, cidade ou produto…" className="campo !w-56 !py-2 text-sm" />
         <select aria-label="Filtrar por frente" value={filtros.frente} onChange={(e) => setFiltros((f) => ({ ...f, frente: e.target.value }))} className="campo !w-auto !py-2 text-sm">
           <option value="">Todas as frentes</option>
           {LISTA_FRENTES.map((f) => <option key={f} value={f}>{FRENTES[f]}</option>)}
@@ -152,6 +164,10 @@ function Funil() {
         <button type="button" aria-pressed={filtros.meuFoco} onClick={() => setFiltros((f) => ({ ...f, meuFoco: !f.meuFoco }))}
           className={`btn !px-4 !py-2 text-sm ${filtros.meuFoco ? "bg-mata text-white" : "bg-white text-tinta ring-1 ring-mata/15 hover:bg-palha"}`}>
           <Icone nome="check" className="size-4" /> Meu foco
+        </button>
+        <button type="button" aria-pressed={soAlertas} onClick={() => setSoAlertas((v) => !v)}
+          className={`btn !px-4 !py-2 text-sm ${soAlertas ? "bg-amber-600 text-white" : "bg-white text-tinta ring-1 ring-mata/15 hover:bg-palha"}`}>
+          Só alertas
         </button>
         <span className="ml-auto flex items-center gap-2 text-xs text-tinta/55">
           Atualizado {haQuanto(new Date(atualizadoEm).toISOString())}
@@ -202,7 +218,7 @@ function Funil() {
 
       {acao && (
         <JanelaAcao acao={acao} validadePadraoDias={quadro?.validadePadraoDias ?? 7}
-          vendedores={vendedores.filter((v) => v.perfil === "ADMIN" || v.frentes.includes(acao.card.frente))}
+          vendedores={vendedores.filter((v) => ehGestor(v.perfil) || v.frentes.includes(acao.card.frente))}
           fechar={() => setAcao(null)} executar={executar} />
       )}
 
@@ -234,7 +250,7 @@ function CardOrcamento({ card: c, sessao, vendedores, abrir, assumir, negociar, 
   voltar: () => void;
   acao: (tipo: Acao) => void;
 }) {
-  const admin = sessao?.perfil === "ADMIN";
+  const admin = ehGestor(sessao?.perfil);
   const podeAssumir = c.status === "NOVO" && (admin || !!sessao?.frentes.includes(c.frente));
   const valor = c.status === "GANHO" ? c.valorFinal : c.valorProposta;
   const itens = c.itens.slice(0, 2).map((i) => `${i.quantidade}x ${i.produtoNome}`).join(" · ") + (c.itens.length > 2 ? ` +${c.itens.length - 2}` : "");

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Titulo, usePainel } from "../_componentes/Painel";
 import { api, mensagemDe } from "../_lib/api";
-import { dataBr, reais, telefone, FRENTES } from "../_lib/crm";
+import { dataBr, diaLoja, reais, telefone, FRENTES } from "../_lib/crm";
 import type { Frente, Status } from "../_lib/crm";
 
 type Lembrete = {
@@ -35,7 +35,8 @@ export default function Lembretes() {
     }
   }
 
-  const vencida = (d: string) => new Date(d) < new Date(new Date().toDateString());
+  const hoje = diaLoja();
+  const vencida = (d: string) => d.slice(0, 10) < hoje;
 
   return (
     <>

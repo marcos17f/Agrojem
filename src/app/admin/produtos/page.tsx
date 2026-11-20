@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { Icone } from "@/components/Icone";
 import { Titulo, usePainel } from "../_componentes/Painel";
@@ -10,6 +11,7 @@ import type { CategoriaAdmin, ProdutoAdmin } from "../_lib/tipos";
 
 export default function ProdutosAdmin() {
   const { avisar, confirmar, sessao } = usePainel();
+  const router = useRouter();
   const somenteLeitura = sessao?.perfil === "VENDEDOR";
   const [lista, setLista] = useState<ProdutoAdmin[] | null>(null);
   const [categorias, setCategorias] = useState<CategoriaAdmin[]>([]);
@@ -59,7 +61,7 @@ export default function ProdutosAdmin() {
     try {
       const copia = await api<ProdutoAdmin>(`/admin/produtos/${p.id}/duplicar`, { metodo: "POST" });
       avisar("Cópia criada (desativada). Revise e ative quando estiver pronta.");
-      window.location.href = `/admin/produtos/${copia.id}/`;
+      router.push(`/admin/produtos/${copia.id}/`);
     } catch (e) {
       avisar(mensagemDe(e), "erro");
     }

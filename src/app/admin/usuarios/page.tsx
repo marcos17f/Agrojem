@@ -16,6 +16,7 @@ export default function UsuariosAdmin() {
   const [editando, setEditando] = useState<number | null>(null);
   const [form, setForm] = useState<UsuarioForm>(vazio);
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [salvando, setSalvando] = useState(false);
 
   const carregar = useCallback(() => {
     api<UsuarioAdmin[]>("/admin/usuarios").then(setLista).catch((e) => avisar(mensagemDe(e), "erro"));
@@ -35,6 +36,7 @@ export default function UsuariosAdmin() {
     const dados = esquemaUsuario.safeParse(form);
     if (!dados.success) return setErros(errosDe(dados.error));
     if ((!editando || form.senha) && form.senha.length < 10) return setErros({ senha: "a senha precisa ter pelo menos 10 caracteres" });
+    setSalvando(true);
     try {
       await api(editando ? `/admin/usuarios/${editando}` : "/admin/usuarios", { metodo: editando ? "PUT" : "POST", corpo: dados.data });
       avisar(editando ? "Usuário salvo." : "Usuário criado. Passe o e-mail e a senha para a pessoa.");
@@ -43,6 +45,8 @@ export default function UsuariosAdmin() {
     } catch (err) {
       if (err instanceof ErroApi) setErros(err.campos);
       avisar(mensagemDe(err), "erro");
+    } finally {
+      setSalvando(false);
     }
   }
 
@@ -99,7 +103,7 @@ export default function UsuariosAdmin() {
             <input type="checkbox" checked={form.ativo} onChange={(e) => setForm((f) => ({ ...f, ativo: e.target.checked }))} className="size-4 accent-folha" /> Ativo (pode entrar no painel)
           </label>
           <div className="flex gap-2">
-            <button type="submit" className="btn-escuro flex-1">{editando ? "Salvar" : "Criar"}</button>
+            <button type="submit" disabled={salvando} className="btn-escuro flex-1">{salvando ? "Salvando…" : editando ? "Salvar" : "Criar"}</button>
             {editando && <button type="button" onClick={() => editar(null)} className="btn bg-palha text-tinta">Cancelar</button>}
           </div>
         </form>

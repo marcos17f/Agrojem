@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Icone } from "./Icone";
 import { useOrcamento } from "./OrcamentoProvider";
 import { linkWhatsApp } from "@/lib/whatsapp";
@@ -34,6 +34,14 @@ export function ListaOrcamento() {
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
   const whatsapp = useWhatsApp();
+
+  // Acorda a API (Render) em background enquanto o visitante preenche os dados, evitando timeout de 4 s no envio.
+  useEffect(() => {
+    if (itens.length === 0) return;
+    const ctrl = new AbortController();
+    fetch("/api/saude/", { cache: "no-store", signal: ctrl.signal }).catch(() => {});
+    return () => ctrl.abort();
+  }, [itens.length]);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

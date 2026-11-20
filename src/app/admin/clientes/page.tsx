@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState } from "react";
 import { Titulo, usePainel } from "../_componentes/Painel";
 import { FormCliente, clienteVazio } from "../_componentes/FormCliente";
 import { api, mensagemDe } from "../_lib/api";
-import { ORIGENS, telefone, type ClienteResumo, type Vendedor } from "../_lib/crm";
+import { ORIGENS, ehGestor, telefone, type ClienteResumo, type Vendedor } from "../_lib/crm";
 import type { ClienteForm } from "../_lib/esquemas";
 
 /** Lista de clientes. O vendedor recebe da API só a carteira dele e os sem dono. */
@@ -19,7 +19,7 @@ export default function ClientesAdmin() {
   const [arquivados, setArquivados] = useState(false);
   const [vendedores, setVendedores] = useState<Vendedor[]>([]);
   const [novo, setNovo] = useState(false);
-  const admin = sessao?.perfil === "ADMIN";
+  const admin = ehGestor(sessao?.perfil);
 
   const carregar = useCallback(() => {
     const q = new URLSearchParams();

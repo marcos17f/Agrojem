@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Campo, Titulo, usePainel } from "../_componentes/Painel";
 import { api, ErroApi, mensagemDe } from "../_lib/api";
-import { dataHoraBr } from "../_lib/crm";
+import { dataHoraBr, ehGestor } from "../_lib/crm";
 
 type Status = "RASCUNHO" | "ENVIANDO" | "CONCLUIDA";
 type Campanha = { id: number; titulo: string; status: Status; total: number; enviados: number; criadaEm: string };
@@ -30,7 +30,19 @@ export default function Campanhas() {
   }, [avisar]);
   useEffect(() => { carregar(); }, [carregar]);
 
-  if (sessao && sessao.perfil !== "ADMIN") return <p className="text-tinta/60">Só administradores enviam campanhas.</p>;
+  // Atualiza a barra de progresso ao vivo só enquanto houver campanha em envio e a aba estiver visível.
+  const temEmAndamento = lista.some((c) => c.status === "ENVIANDO");
+  useEffect(() => {
+    if (!temEmAndamento) return;
+    const t = window.setInterval(() => {
+      if (document.visibilityState === "visible") {
+        api<Campanha[]>("/admin/crm/campanhas").then(setLista).catch(() => {});
+      }
+    }, 10_000);
+    return () => window.clearInterval(t);
+  }, [temEmAndamento]);
+
+  if (sessao && !ehGestor(sessao.perfil)) return <p className="text-tinta/60">Só administradores e gerentes enviam campanhas.</p>;
 
   async function disparar(e: FormEvent) {
     e.preventDefault();

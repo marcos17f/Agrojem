@@ -1,6 +1,7 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import Link from "next/link";
+import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Titulo, usePainel } from "../_componentes/Painel";
 import { api, mensagemDe } from "../_lib/api";
 import { dataHoraBr, telefone } from "../_lib/crm";
@@ -57,13 +58,33 @@ export default function Mensagens() {
   const [conversas, setConversas] = useState<Conversa[] | null>(null);
   const [atual, setAtual] = useState<Conversa | null>(null);
   const [historico, setHistorico] = useState<Mensagem[]>([]);
+  const [busca, setBusca] = useState("");
+  const [soNaoLidas, setSoNaoLidas] = useState(false);
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
+  const fimChat = useRef<HTMLDivElement>(null);
 
   const carregar = useCallback(() => {
     api<Conversa[]>("/admin/crm/conversas").then(setConversas).catch((e) => avisar(mensagemDe(e), "erro"));
   }, [avisar]);
   useEffect(() => { carregar(); }, [carregar]);
+
+  // Atualização automática leve (10s) só com a aba visível, tanto na lista quanto na conversa aberta.
+  useEffect(() => {
+    const t = window.setInterval(() => {
+      if (document.visibilityState !== "visible") return;
+      api<Conversa[]>("/admin/crm/conversas").then(setConversas).catch(() => {});
+      if (atual) {
+        api<Mensagem[]>(`/admin/crm/conversas/${atual.clienteId}`).then(setHistorico).catch(() => {});
+      }
+    }, 10_000);
+    return () => window.clearInterval(t);
+  }, [atual]);
+
+  // Mantém a rolagem no fim da conversa quando chegam mensagens novas.
+  useEffect(() => {
+    fimChat.current?.scrollIntoView({ behavior: "smooth" });
+  }, [historico.length, atual?.clienteId]);
 
   async function abrir(c: Conversa) {
     setAtual(c);
@@ -76,9 +97,8 @@ export default function Mensagens() {
     }
   }
 
-  async function responder(e: FormEvent) {
-    e.preventDefault();
-    if (!atual || !texto.trim()) return;
+  async function enviarMensagem() {
+    if (!atual || !texto.trim() || enviando) return;
     setEnviando(true);
     try {
       await api(`/admin/crm/conversas/${atual.clienteId}`, { metodo: "POST", corpo: { texto: texto.trim() } });
@@ -92,24 +112,61 @@ export default function Mensagens() {
     }
   }
 
+  function responder(e: FormEvent) {
+    e.preventDefault();
+    void enviarMensagem();
+  }
+
+  function aoTeclar(e: KeyboardEvent<HTMLTextAreaElement>) {
+    if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      void enviarMensagem();
+    }
+  }
+
+  const filtradas = useMemo(() => {
+    if (!conversas) return null;
+    const termo = busca.trim().toLowerCase();
+    const digitos = busca.replace(/\D/g, "");
+    return conversas.filter((c) => {
+      if (soNaoLidas && c.naoLidas <= 0) return false;
+      if (!termo) return true;
+      return c.nome.toLowerCase().includes(termo) || (digitos.length >= 3 && c.whatsapp.includes(digitos));
+    });
+  }, [conversas, busca, soNaoLidas]);
+
   return (
     <>
       <Titulo titulo="Mensagens & Chat" texto="Atendimento no WhatsApp pelo painel. As mensagens recebidas chegam pela Evolution." />
       <div className="grid gap-4 lg:grid-cols-[22rem_1fr]">
-        <aside className="max-h-[70vh] overflow-y-auto rounded-3xl bg-white p-2 ring-1 ring-mata/10">
-          {conversas === null && <p className="p-4 text-sm text-tinta/60">Carregando…</p>}
-          {conversas?.length === 0 && <p className="p-4 text-sm text-tinta/60">Nenhuma conversa ainda. Elas aparecem quando um cliente escreve no WhatsApp.</p>}
-          {conversas?.map((c) => (
-            <button key={c.clienteId} type="button" onClick={() => abrir(c)}
-              className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition ${atual?.clienteId === c.clienteId ? "bg-palha" : "hover:bg-palha/60"}`}>
-              <Avatar clienteId={c.clienteId} nome={c.nome} />
-              <div className="min-w-0 flex-1">
-                <p className="truncate font-bold">{c.nome}</p>
-                <p className="truncate text-sm text-tinta/60">{c.ultimoTexto}</p>
-              </div>
-              {c.naoLidas > 0 && <span className="mt-0.5 rounded-full bg-folha px-2 py-0.5 text-xs font-bold text-white">{c.naoLidas}</span>}
+        <aside className="flex max-h-[70vh] flex-col rounded-3xl bg-white p-2 ring-1 ring-mata/10">
+          <div className="mb-2 flex items-center gap-1.5 px-1 pt-1">
+            <input type="search" aria-label="Buscar conversa" value={busca} onChange={(e) => setBusca(e.target.value)}
+              placeholder="Buscar nome ou WhatsApp…" className="campo !py-1.5 text-sm" />
+            <button type="button" aria-pressed={soNaoLidas} onClick={() => setSoNaoLidas((v) => !v)}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-bold transition ${soNaoLidas ? "bg-folha text-white" : "bg-palha text-tinta/75 hover:bg-areia"}`}>
+              Não lidas
             </button>
-          ))}
+          </div>
+          <div className="flex-1 overflow-y-auto">
+            {filtradas === null && <p className="p-4 text-sm text-tinta/60">Carregando…</p>}
+            {filtradas?.length === 0 && (
+              <p className="p-4 text-sm text-tinta/60">
+                {conversas?.length ? "Nenhuma conversa com esse filtro." : "Nenhuma conversa ainda. Elas aparecem quando um cliente escreve no WhatsApp."}
+              </p>
+            )}
+            {filtradas?.map((c) => (
+              <button key={c.clienteId} type="button" onClick={() => abrir(c)}
+                className={`flex w-full items-center gap-3 rounded-2xl px-3 py-2.5 text-left transition ${atual?.clienteId === c.clienteId ? "bg-palha" : "hover:bg-palha/60"}`}>
+                <Avatar clienteId={c.clienteId} nome={c.nome} />
+                <div className="min-w-0 flex-1">
+                  <p className="truncate font-bold">{c.nome}</p>
+                  <p className="truncate text-sm text-tinta/60">{c.ultimoTexto}</p>
+                </div>
+                {c.naoLidas > 0 && <span className="mt-0.5 rounded-full bg-folha px-2 py-0.5 text-xs font-bold text-white">{c.naoLidas}</span>}
+              </button>
+            ))}
+          </div>
         </aside>
 
         <section className="flex max-h-[70vh] flex-col rounded-3xl bg-white ring-1 ring-mata/10">
@@ -117,11 +174,15 @@ export default function Mensagens() {
             <p className="grid flex-1 place-items-center p-8 text-sm text-tinta/60">Selecione uma conversa para responder.</p>
           ) : (
             <>
-              <header className="flex items-center gap-3 border-b border-mata/10 px-5 py-3">
+              <header className="flex flex-wrap items-center gap-3 border-b border-mata/10 px-5 py-3">
                 <Avatar clienteId={atual.clienteId} nome={atual.nome} tamanho="h-11 w-11" />
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="truncate font-extrabold">{atual.nome}</p>
                   <p className="text-xs text-tinta/60">{telefone(atual.whatsapp)}</p>
+                </div>
+                <div className="flex gap-2">
+                  <Link href={`/admin/clientes/${atual.clienteId}/`} className="rounded-full bg-palha px-3 py-1.5 text-xs font-bold text-tinta hover:bg-areia">Ficha</Link>
+                  <Link href={`/admin/funil/novo/?cliente=${atual.clienteId}`} className="rounded-full bg-mata px-3 py-1.5 text-xs font-bold text-white hover:bg-folha">+ Orçamento</Link>
                 </div>
               </header>
               <div className="flex-1 space-y-2 overflow-y-auto p-5">
@@ -133,9 +194,11 @@ export default function Mensagens() {
                     </div>
                   </div>
                 ))}
+                <div ref={fimChat} />
               </div>
               <form onSubmit={responder} className="flex items-end gap-2 border-t border-mata/10 p-3">
-                <textarea value={texto} onChange={(e) => setTexto(e.target.value)} rows={2} placeholder="Escreva uma mensagem…"
+                <textarea value={texto} onChange={(e) => setTexto(e.target.value)} onKeyDown={aoTeclar} rows={2}
+                  placeholder="Escreva uma mensagem… (Enter envia, Shift+Enter quebra linha)"
                   className="campo flex-1 resize-none" />
                 <button type="submit" disabled={enviando || !texto.trim()} className="btn-escuro !px-5 !py-2.5">{enviando ? "…" : "Enviar"}</button>
               </form>

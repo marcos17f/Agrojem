@@ -3,40 +3,51 @@
 import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Campo, Titulo, usePainel } from "../_componentes/Painel";
 import { api, ErroApi, mensagemDe } from "../_lib/api";
-import { dataBr, reais } from "../_lib/crm";
+import { dataBr, diaLoja, lerReais, reais } from "../_lib/crm";
 
 type Tipo = "FIXA" | "VARIAVEL";
 type Resumo = { receita: number; despesasFixas: number; despesasVariaveis: number; despesas: number; lucro: number; margem: number | null; vendas: number; ticketMedio: number };
 type Lancamento = { id: number; descricao: string; valor: number; tipo: Tipo; data: string };
 type Painel = { resumo: Resumo; lancamentos: Lancamento[] };
 
-const hojeMes = () => new Date().toISOString().slice(0, 7);
+const hojeMes = () => diaLoja().slice(0, 7);
 
-/** Financeiro & Caixa: receita das vendas ganhas menos as despesas lançadas. Só ADMIN. */
+/** Financeiro & Caixa: receita das vendas ganhas menos as despesas lançadas. ADMIN e FINANCEIRO. */
 export default function Financeiro() {
   const { sessao, avisar, confirmar } = usePainel();
-  const [mes, setMes] = useState(hojeMes());
+  const [mes, setMes] = useState(hojeMes);
   const [dados, setDados] = useState<Painel | null>(null);
-  const [form, setForm] = useState({ descricao: "", valor: "", tipo: "VARIAVEL" as Tipo, data: new Date().toISOString().slice(0, 10) });
+  const [form, setForm] = useState(() => ({ descricao: "", valor: "", tipo: "VARIAVEL" as Tipo, data: diaLoja() }));
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [salvando, setSalvando] = useState(false);
 
   const carregar = useCallback(() => {
     api<Painel>(`/admin/financeiro?mes=${mes}`).then(setDados).catch((e) => avisar(mensagemDe(e), "erro"));
   }, [mes, avisar]);
   useEffect(() => { carregar(); }, [carregar]);
 
-  if (sessao && sessao.perfil !== "ADMIN") return <p className="text-tinta/60">Só administradores veem o financeiro.</p>;
+  if (sessao && sessao.perfil !== "ADMIN" && sessao.perfil !== "FINANCEIRO") {
+    return <p className="text-tinta/60">Só administradores e o financeiro veem esta área.</p>;
+  }
 
   async function lancar(e: FormEvent) {
     e.preventDefault();
     setErros({});
+    const valor = lerReais(form.valor);
+    if (!Number.isFinite(valor) || valor <= 0) {
+      return setErros({ valor: "informe um valor maior que zero" });
+    }
+    setSalvando(true);
     try {
-      await api("/admin/financeiro/lancamentos", { metodo: "POST", corpo: { ...form, valor: Number(form.valor.replace(",", ".")) } });
+      await api("/admin/financeiro/lancamentos", { metodo: "POST", corpo: { ...form, valor } });
+      avisar("Despesa lançada.");
       setForm({ ...form, descricao: "", valor: "" });
       carregar();
     } catch (err) {
       if (err instanceof ErroApi) setErros(err.campos);
       avisar(mensagemDe(err), "erro");
+    } finally {
+      setSalvando(false);
     }
   }
 
@@ -88,7 +99,7 @@ export default function Financeiro() {
           <Campo rotulo="Data" erro={erros.data}>
             <input type="date" value={form.data} onChange={(e) => setForm({ ...form, data: e.target.value })} className="campo" />
           </Campo>
-          <button type="submit" className="btn-escuro w-full">Lançar despesa</button>
+          <button type="submit" disabled={salvando} className="btn-escuro w-full">{salvando ? "Lançando…" : "Lançar despesa"}</button>
         </form>
 
         <section className="rounded-3xl bg-white p-2 ring-1 ring-mata/10">

@@ -7,7 +7,7 @@ import { Titulo, usePainel } from "./Painel";
 import { FormCliente } from "./FormCliente";
 import { api, mensagemDe } from "../_lib/api";
 import type { ClienteForm } from "../_lib/esquemas";
-import { CULTURAS, FRENTES, ORIGENS, STATUS, dataBr, dataHoraBr, reais, telefone, type Cliente, type Vendedor } from "../_lib/crm";
+import { CULTURAS, FRENTES, ORIGENS, STATUS, dataBr, dataHoraBr, ehGestor, reais, telefone, type Cliente, type Vendedor } from "../_lib/crm";
 
 /** Ficha: dados, orçamentos (abertos e fechados), total comprado, carteira e o histórico dela. */
 export function FichaCliente({ id }: { id: string }) {
@@ -15,7 +15,7 @@ export function FichaCliente({ id }: { id: string }) {
   const [c, setC] = useState<Cliente | null>(null);
   const [editando, setEditando] = useState(false);
   const [vendedores, setVendedores] = useState<Vendedor[]>([]);
-  const admin = sessao?.perfil === "ADMIN";
+  const admin = ehGestor(sessao?.perfil);
 
   const carregar = useCallback(() => {
     api<Cliente>(`/admin/crm/clientes/${id}`).then(setC).catch((e) => avisar(mensagemDe(e), "erro"));

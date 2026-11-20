@@ -140,11 +140,16 @@ const moedaCurta = new Intl.NumberFormat("pt-BR", { style: "currency", currency:
 export const reais = (v?: number | null) => (v == null ? "—" : moeda.format(v));
 export const reaisCurto = (v?: number | null) => (v == null ? "—" : v >= 100_000 ? moedaCurta.format(v) : moeda.format(v));
 
-/** "185.000,50", "185000.50" ou "R$ 185.000" → 185000.5; vazio ou inválido → NaN. */
+/** Perfis com visão gerencial no CRM (espelha Logado.admin no backend). */
+export const ehGestor = (perfil?: string | null) => perfil === "ADMIN" || perfil === "GERENTE";
+
+/** "185.000,50", "185000.50", "185.000" ou "R$ 185.000" → 185000.5 / 185000; vazio ou inválido → NaN. */
 export function lerReais(texto: string): number {
   const limpo = texto.replace(/[R$\s]/g, "");
   if (!limpo) return NaN;
-  return Number(limpo.includes(",") ? limpo.replace(/\./g, "").replace(",", ".") : limpo);
+  if (limpo.includes(",")) return Number(limpo.replace(/\./g, "").replace(",", "."));
+  if (/^\d{1,3}(\.\d{3})+$/.test(limpo)) return Number(limpo.replace(/\./g, ""));
+  return Number(limpo);
 }
 
 /** "5500900000001" → "(00) 90000-0001". */

@@ -9,7 +9,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "test": "node --test src/app/admin/_lib/nav.config.test.ts"
+    "test": "node --test src/app/admin/_lib/nav.config.test.ts src/app/admin/_lib/crm.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.3.0",
