@@ -18,8 +18,11 @@ Este manual explica, passo a passo, como cuidar do site sozinho: cadastrar produ
 
 | Perfil | Pode fazer |
 |---|---|
-| **Administrador** | Tudo: produtos, categorias, promoções, métricas, dados da loja e usuários |
-| **Editor** | Produtos, categorias, promoções e métricas |
+| **Administrador** | Tudo: CRM completo, campanhas, produtos, categorias, promoções, financeiro, relatórios, dados da loja, WhatsApp e usuários |
+| **Gerente** | CRM completo (inclusive redistribuir e reabrir orçamentos e transferir carteiras), campanhas, produtos, categorias, promoções e relatórios |
+| **Vendedor** | Funil (sua carteira e fila das suas frentes), agenda própria, conversas dos seus clientes, cadastro de clientes e consulta ao catálogo |
+| **Financeiro** | Financeiro & Caixa (DRE e despesas) e Relatórios |
+| **Editor** | Produtos, categorias, promoções e relatórios |
 
 Para sair, use o botão **Sair** no menu. Depois de 8 horas, o painel pede o login de novo.
 
@@ -112,7 +115,7 @@ São até 6 fotos por produto. Prefira fotos na horizontal, bem iluminadas e com
 - Aparece uma faixa verde na página inicial e o link **Promoções** no menu.
 - Os produtos vinculados mostram o selo **Promoção**.
 
-Quando a data de fim passa, o site tira a promoção sozinho na madrugada seguinte. Para encerrar antes, toque em **Desativar** na lista.
+Quando a data de fim passa, o site tira a promoção sozinho na manhã seguinte (07:10). Para encerrar antes, toque em **Desativar** na lista.
 
 [PRINT: página /promocoes no site]
 
@@ -164,10 +167,21 @@ O painel não deixa ficar sem nenhum administrador ativo.
 
 ---
 
+## 8. CRM, Chat, Agenda, Campanhas e Financeiro
+
+- **Funil de vendas (`/admin/funil/`):** mostra os orçamentos por etapa. Use a **busca** (produtor, cidade ou produto), o botão **Meu foco** e o filtro **Só alertas** (Esfriando, Sem resposta ou Proposta vencida) para priorizar atendimentos.
+- **Conversas WhatsApp (`/admin/conversas/`):** atualiza sozinha a cada 10 segundos com a aba aberta. Pressione **Enter** para enviar (**Shift + Enter** quebra linha). Use a busca, o filtro **Não lidas** e os atalhos **Ficha** e **+ Orçamento** no topo da conversa.
+- **Agenda (`/admin/agenda/`):** visitas técnicas, entregas e instalações. Cada vendedor vê e gerencia apenas os próprios compromissos; Administrador e Gerente veem a agenda completa da equipe.
+- **Campanhas (`/admin/marketing/campanhas/`):** enviadas somente para clientes que aceitaram promoções (LGPD), apenas **dentro do expediente** da loja, com intervalo anti-ban e registro automático no chat do cliente. A barra de progresso atualiza ao vivo.
+- **Financeiro & Caixa (`/admin/financeiro/`):** acessível por **Administrador** e **Financeiro**. Aceita valores no formato brasileiro (ex.: `1.500,00`) e calcula lucro, margem e ticket médio do mês no fuso da loja.
+
+---
+
 ## Problemas comuns
 
 | O que aconteceu | O que fazer |
 |---|---|
+| Apareceu "Preparando o servidor" ou "Acordando servidor, aguarde…" no login | Fora do horário comercial o servidor gratuito entra em repouso. Pode digitar seus dados normalmente: o painel já começa a acordar o servidor assim que a tela abre e tenta de novo sozinho se precisar |
 | "Muitas tentativas" no login | Espere 15 minutos e tente de novo |
 | Mudei algo e o site não mudou | Espere 1 minuto e recarregue a página. Se continuar, avise o suporte técnico |
 | "A foto passou de 8 MB" | Diminua a foto (ex.: mande pelo WhatsApp para você mesmo e baixe de novo) |

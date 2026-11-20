@@ -3,6 +3,7 @@
 Site único das duas marcas (Agrojem Gurguéia Vale / Agrojem Drones + Multigrãos Irrigação), Bom Jesus – PI, com painel para a loja cuidar de produtos, promoções e dados sozinha.
 
 - **Quem usa o painel:** [`docs/manual-do-painel.md`](docs/manual-do-painel.md) (passo a passo em linguagem simples)
+- **Arquitetura, segurança e operação:** [`docs/arquitetura-e-operacao.md`](docs/arquitetura-e-operacao.md) (ADRs, matriz RBAC, runbook e roadmap)
 - **Detalhes da API:** [`api/README.md`](api/README.md)
 
 ## Visão geral
@@ -69,6 +70,7 @@ src/
       _componentes/           Painel (menu, avisos, confirmação), formulários, envio de foto
       _lib/                   cliente da API, tipos, validações (Zod com as mesmas regras da API)
     api/revalidar/            webhook que a API chama depois de salvar
+    api/saude/                aquecimento da API + banco em background (login e /orcamento)
     api/v1/[...caminho]/      proxy do painel para a API (mantém o cookie de sessão no mesmo domínio)
     sitemap.ts robots.ts manifest.ts
   middleware.ts               protege /admin (sem sessão → login) e marca o painel como noindex
@@ -88,11 +90,18 @@ specs/                        especificação e plano (Spec Kit)
 ## Regras de negócio principais
 
 - **Produto nunca é apagado**, só desativado: mantém métricas e links antigos. Trocar o endereço (slug) redireciona o antigo com 308.
-- **Promoção** vale entre início e fim (fuso da loja). Um job às 00:05 desativa as vencidas e atualiza o site. Enquanto vale, aparece em `/promocoes`, na faixa da home, no menu e como selo nos produtos.
+- **Promoção** vale entre início e fim (fuso da loja). Um job às 07:10 desativa as vencidas e atualiza o site. Enquanto vale, aparece em `/promocoes`, na faixa da home, no menu e como selo nos produtos.
 - **Edição simultânea:** quem salva com uma versão antiga recebe aviso em vez de apagar o trabalho do outro.
-- **Perfis:** ADMIN faz tudo; EDITOR não mexe em usuários nem nos dados da loja. Sempre existe pelo menos um ADMIN ativo.
+- **Perfis (RBAC):** `ADMIN` faz tudo; `GERENTE` opera CRM, campanhas, catálogo e relatórios; `VENDEDOR` opera sua carteira/funil/agenda/chat e consulta o catálogo; `FINANCEIRO` acessa Financeiro e Relatórios; `EDITOR` cuida de produtos, categorias, promoções e métricas. Sempre existe pelo menos um `ADMIN` ativo.
 - **Sessão:** 8 h, em cookie httpOnly. Desativar um usuário ou trocar a senha dele derruba os logins abertos na hora.
-- **Cliques no WhatsApp** são contados sem nenhum dado pessoal (nem IP) e apagados após 400 dias. O GA4 só carrega com aceite.
+- **Cliques no WhatsApp** são contados sem nenhum dado pessoal (nem IP) e apagados após 400 dias (job às 07:20). O GA4 só carrega com aceite.
+- **Campanhas WhatsApp:** só para clientes que aceitaram promoções (LGPD), com opt-out por `SAIR`, envio espaçado (15–35 s) **apenas dentro do expediente configurado** e registro automático no chat do cliente. Sem campanha ativa, o agendador não consulta o banco (protege a cota do Neon Free).
+
+## Operação no plano grátis (Vercel + Render + Neon)
+
+- **Keep-alive sem gastar banco:** configure um cron gratuito (ex.: `cron-job.org`) apontando para `GET https://<sua-api>/v1/ping` a cada **10 minutos** no horário comercial (ex.: `07h–20h`, seg–sáb, `America/Sao_Paulo`, timeout `30s`). O `/v1/ping` mantém o Render acordado **sem consultar o PostgreSQL (Neon)**.
+- **Pré-aquecimento automático:** ao abrir `/admin/login/` ou `/orcamento/`, o site chama `GET /api/saude/` em background para acordar API + Neon enquanto a pessoa digita.
+- **Render (`render.yaml`):** usa JAR extraído no `Dockerfile`, `S3Client` do R2 *lazy*, `JPA_DDL_AUTO=none` e pool Hikari enxuto (`minimum-idle=1`, `max-lifetime=240000`) para reduzir o *cold start* na CPU de 0.1 vCPU.
 
 ## Comandos
 
