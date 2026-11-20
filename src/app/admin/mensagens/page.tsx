@@ -65,7 +65,12 @@ export default function Mensagens() {
   const fimChat = useRef<HTMLDivElement>(null);
 
   const carregar = useCallback(() => {
-    api<Conversa[]>("/admin/crm/conversas").then(setConversas).catch((e) => avisar(mensagemDe(e), "erro"));
+    api<Conversa[]>("/admin/crm/conversas")
+      .then((lista) => {
+        if (lista.length === 0) fotos.clear();
+        setConversas(lista);
+      })
+      .catch((e) => avisar(mensagemDe(e), "erro"));
   }, [avisar]);
   useEffect(() => { carregar(); }, [carregar]);
 

@@ -40,13 +40,26 @@ export default function ConexaoWhatsapp() {
   }
 
   async function desconectar() {
-    if (!(await confirmar("Desconectar o WhatsApp da loja? Você vai precisar parear de novo pelo QR Code.", "Desconectar"))) return;
+    if (!(await confirmar("Desconectar o WhatsApp da loja e limpar as conversas do chat? Clientes e orçamentos continuam salvos; ao reconectar, só as novas mensagens aparecem.", "Desconectar e limpar"))) return;
     setOcupado(true);
     try {
       await api("/admin/whatsapp/desconectar", { metodo: "POST" });
       setQr(null);
-      avisar("WhatsApp desconectado. Gere um novo QR para parear.");
+      avisar("WhatsApp desconectado e chat limpo. Gere um novo QR para parear.");
       verificar();
+    } catch (e) {
+      avisar(mensagemDe(e), "erro");
+    } finally {
+      setOcupado(false);
+    }
+  }
+
+  async function limparChat() {
+    if (!(await confirmar("Limpar todas as conversas do chat do painel? Clientes e orçamentos continuam salvos.", "Limpar chat"))) return;
+    setOcupado(true);
+    try {
+      await api("/admin/whatsapp/conversas", { metodo: "DELETE" });
+      avisar("Conversas do chat limpas.");
     } catch (e) {
       avisar(mensagemDe(e), "erro");
     } finally {
@@ -104,6 +117,12 @@ export default function ConexaoWhatsapp() {
                 <li>2. Menu <b>⋮</b> (Android) ou <b>Configurações</b> (iPhone) → <b>Aparelhos conectados</b>.</li>
                 <li>3. <b>Conectar um aparelho</b> e aponte a câmera para o QR ao lado.</li>
                 <li className="pt-1 text-xs text-tinta/55">Assim que parear, clique em “Verificar” e o selo fica verde.</li>
+                <li className="pt-3">
+                  <button type="button" onClick={limparChat} disabled={ocupado}
+                    className="btn bg-white !px-3.5 !py-1.5 text-xs font-semibold text-red-600 ring-1 ring-red-200 hover:bg-red-50">
+                    Limpar conversas antigas do chat
+                  </button>
+                </li>
               </ol>
             </div>
           )}

@@ -1,6 +1,8 @@
 package br.com.agrojem.api.crm;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
 import br.com.agrojem.api.crm.ConversaService.Recebida;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -70,5 +72,16 @@ class ConversaServiceTest {
         assertThat(ConversaService.webhookAutorizado(errado, "segredo-real", "agrojem")).isFalse();
         assertThat(ConversaService.webhookAutorizado(vazio, "", "agrojem")).isFalse();
         assertThat(ConversaService.webhookAutorizado(valido, "segredo-real", "")).isFalse();
+    }
+
+    @Test
+    void limparTudoRemoveMensagensEmLote() {
+        MensagemWhatsappRepository mensagens = mock(MensagemWhatsappRepository.class);
+        ConversaService servico = new ConversaService(
+                mensagens, mock(ClienteService.class), mock(EvolutionService.class), new EvolutionProps("", "", ""), mock(Logado.class));
+
+        servico.limparTudo();
+
+        verify(mensagens).deleteAllInBatch();
     }
 }

@@ -170,7 +170,7 @@ O painel não deixa ficar sem nenhum administrador ativo.
 ## 8. CRM, Chat, Agenda, Campanhas e Financeiro
 
 - **Funil de vendas (`/admin/funil/`):** mostra os orçamentos por etapa. Use a **busca** (produtor, cidade ou produto), o botão **Meu foco** e o filtro **Só alertas** (Esfriando, Sem resposta ou Proposta vencida) para priorizar atendimentos.
-- **Conversas WhatsApp (`/admin/conversas/`):** atualiza sozinha a cada 10 segundos com a aba aberta. Pressione **Enter** para enviar (**Shift + Enter** quebra linha). Use a busca, o filtro **Não lidas** e os atalhos **Ficha** e **+ Orçamento** no topo da conversa.
+- **Conversas WhatsApp (`/admin/conversas/`):** atualiza sozinha a cada 10 segundos com a aba aberta. Pressione **Enter** para enviar (**Shift + Enter** quebra linha). Use a busca, o filtro **Não lidas** e os atalhos **Ficha** e **+ Orçamento** no topo da conversa. Ao desconectar o WhatsApp em **Configurações → WhatsApp**, o chat é limpo automaticamente (clientes e orçamentos continuam salvos) e volta a carregar apenas as novas mensagens após reconectar.
 - **Agenda (`/admin/agenda/`):** visitas técnicas, entregas e instalações. Cada vendedor vê e gerencia apenas os próprios compromissos; Administrador e Gerente veem a agenda completa da equipe.
 - **Campanhas (`/admin/marketing/campanhas/`):** enviadas somente para clientes que aceitaram promoções (LGPD), apenas **dentro do expediente** da loja, com intervalo anti-ban e registro automático no chat do cliente. A barra de progresso atualiza ao vivo.
 - **Financeiro & Caixa (`/admin/financeiro/`):** acessível por **Administrador** e **Financeiro**. Aceita valores no formato brasileiro (ex.: `1.500,00`) e calcula lucro, margem e ticket médio do mês no fuso da loja.

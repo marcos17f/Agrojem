@@ -107,6 +107,13 @@ public class ConversaService {
         }
     }
 
+    /** Limpa o histórico do chat e o cache de fotos (usado ao desconectar o WhatsApp; clientes e orçamentos continuam salvos). */
+    @Transactional
+    public void limparTudo() {
+        mensagens.deleteAllInBatch();
+        fotos.clear();
+    }
+
     /** Webhook MESSAGES_UPSERT da Evolution. Só aceita se a instância e a apikey configuradas baterem com as da loja. */
     @Transactional
     public void receber(JsonNode body) {

@@ -3,6 +3,7 @@ package br.com.agrojem.api;
 import static org.hamcrest.Matchers.containsInAnyOrder;
 import static org.hamcrest.Matchers.hasItem;
 import static org.hamcrest.Matchers.not;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -116,5 +117,12 @@ class CrmAcessoIT extends TesteIntegracao {
         mvc.perform(get("/v1/admin/crm/agenda").cookie(admin()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[*].id", hasItem(compId)));
+    }
+
+    @Test
+    void limparConversasDoWhatsappEhExclusivoDeAdmin() throws Exception {
+        Cookie vendedor = novoUsuario("VENDEDOR", "DRONES");
+        mvc.perform(delete("/v1/admin/whatsapp/conversas").cookie(vendedor)).andExpect(status().isForbidden());
+        mvc.perform(delete("/v1/admin/whatsapp/conversas").cookie(admin())).andExpect(status().isNoContent());
     }
 }

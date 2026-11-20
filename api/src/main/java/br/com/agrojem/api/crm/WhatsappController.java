@@ -1,17 +1,23 @@
 package br.com.agrojem.api.crm;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Conexão do WhatsApp (Evolution): status da instância e QR para parear. Só ADMIN (regra no SegurancaConfig). */
+/** Conexão do WhatsApp (Evolution): status da instância, QR para parear e limpeza do chat. Só ADMIN (regra no SegurancaConfig). */
 @RestController
 @RequestMapping("/v1/admin/whatsapp")
 public class WhatsappController {
     private final EvolutionService evolution;
+    private final ConversaService conversas;
 
-    WhatsappController(EvolutionService evolution) {
+    WhatsappController(EvolutionService evolution, ConversaService conversas) {
         this.evolution = evolution;
+        this.conversas = conversas;
     }
 
     public record Status(boolean configurado, String servidor, String instancia, String estado, long latenciaMs) {}
@@ -33,9 +39,18 @@ public class WhatsappController {
         return new Qr(evolution.qrCodeBase64(), false);
     }
 
-    @org.springframework.web.bind.annotation.PostMapping("/desconectar")
-    @org.springframework.web.bind.annotation.ResponseStatus(org.springframework.http.HttpStatus.NO_CONTENT)
+    /** Desconecta o aparelho na Evolution e limpa as conversas do chat (clientes e orçamentos continuam intactos). */
+    @PostMapping("/desconectar")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     public void desconectar() {
         evolution.desconectar();
+        conversas.limparTudo();
+    }
+
+    /** Permite ao administrador limpar o chat mesmo quando o aparelho já foi desconectado pelo celular. */
+    @DeleteMapping("/conversas")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void limparConversas() {
+        conversas.limparTudo();
     }
 }
