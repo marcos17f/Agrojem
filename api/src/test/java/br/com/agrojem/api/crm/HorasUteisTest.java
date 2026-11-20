@@ -46,4 +46,14 @@ class HorasUteisTest {
     void fimAntesDoInicioEZero() {
         assertThat(HorasUteis.entre(em("2026-11-11T10:00"), em("2026-11-11T09:00"), LOJA)).isEqualTo(Duration.ZERO);
     }
+
+    @Test
+    void identificaSeMomentoEstaDentroDoExpediente() {
+        assertThat(HorasUteis.dentroDoExpediente(em("2026-11-11T07:30"), LOJA)).isTrue();
+        assertThat(HorasUteis.dentroDoExpediente(em("2026-11-11T14:00"), LOJA)).isTrue();
+        assertThat(HorasUteis.dentroDoExpediente(em("2026-11-11T07:29"), LOJA)).isFalse();
+        assertThat(HorasUteis.dentroDoExpediente(em("2026-11-11T18:00"), LOJA)).isFalse();
+        assertThat(HorasUteis.dentroDoExpediente(em("2026-11-11T00:05"), LOJA)).isFalse();
+        assertThat(HorasUteis.dentroDoExpediente(em("2026-11-15T10:00"), LOJA)).isFalse(); // domingo
+    }
 }

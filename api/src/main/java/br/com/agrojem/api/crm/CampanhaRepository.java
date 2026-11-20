@@ -11,6 +11,8 @@ import org.springframework.data.repository.query.Param;
 public interface CampanhaRepository extends JpaRepository<Campanha, Long> {
     List<Campanha> findAllByOrderByIdDesc();
 
+    boolean existsByStatus(StatusCampanha status);
+
     /** A próxima campanha cujo horário de envio já chegou (fila do agendador). */
     @Query("""
             select c from Campanha c

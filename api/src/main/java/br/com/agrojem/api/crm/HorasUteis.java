@@ -35,4 +35,18 @@ public final class HorasUteis {
         }
         return total;
     }
+
+    /** Informa se {@code momento} cai dentro de algum intervalo configurado no expediente da loja. */
+    public static boolean dentroDoExpediente(Instant momento, List<Expediente> expediente) {
+        ZonedDateTime agora = momento.atZone(FUSO);
+        int dia = agora.getDayOfWeek().getValue();
+        LocalTime hora = agora.toLocalTime();
+        for (Expediente e : expediente) {
+            if (e.dia() != dia) continue;
+            LocalTime abre = LocalTime.parse(e.inicio());
+            LocalTime fecha = LocalTime.parse(e.fim());
+            if (!hora.isBefore(abre) && hora.isBefore(fecha)) return true;
+        }
+        return false;
+    }
 }

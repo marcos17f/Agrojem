@@ -20,7 +20,8 @@ public class RetencaoCliques {
         this.jdbc = jdbc;
     }
 
-    @Scheduled(cron = "0 15 3 * * *", zone = "America/Fortaleza")
+    /** Roda às 07:20 (horário da loja, quando a API está acordada no plano grátis). */
+    @Scheduled(cron = "0 20 7 * * *", zone = "America/Fortaleza")
     public int apagarAntigos() {
         int apagados = jdbc.sql("DELETE FROM evento_clique WHERE ocorrido_em < now() - make_interval(days => ?)").param(DIAS).update();
         log.info("Retenção: {} clique(s) com mais de {} dias apagado(s).", apagados, DIAS);

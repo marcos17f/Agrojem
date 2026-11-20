@@ -59,4 +59,16 @@ class ConversaServiceTest {
         assertThat(extrair("""
                 {"key":{"remoteJid":"5586@s.whatsapp.net","fromMe":false,"id":"3"},"message":{"imageMessage":{}}}""")).isEmpty();
     }
+
+    @Test
+    void webhookExigeChaveEInstanciaConfiguradasENaoAceitaVazio() throws Exception {
+        JsonNode valido = json.readTree("{\"apikey\":\"segredo-real\",\"instance\":\"agrojem\"}");
+        JsonNode vazio = json.readTree("{\"apikey\":\"\",\"instance\":\"agrojem\"}");
+        JsonNode errado = json.readTree("{\"apikey\":\"errada\",\"instance\":\"agrojem\"}");
+
+        assertThat(ConversaService.webhookAutorizado(valido, "segredo-real", "agrojem")).isTrue();
+        assertThat(ConversaService.webhookAutorizado(errado, "segredo-real", "agrojem")).isFalse();
+        assertThat(ConversaService.webhookAutorizado(vazio, "", "agrojem")).isFalse();
+        assertThat(ConversaService.webhookAutorizado(valido, "segredo-real", "")).isFalse();
+    }
 }

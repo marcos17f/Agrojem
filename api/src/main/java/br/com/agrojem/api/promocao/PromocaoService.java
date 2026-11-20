@@ -79,8 +79,8 @@ public class PromocaoService {
         return salvar(p);
     }
 
-    /** Job diário (00:05 no horário da loja): desativa as vencidas e revalida o site (também liga as que começam hoje). */
-    @Scheduled(cron = "0 5 0 * * *", zone = "America/Fortaleza")
+    /** Job diário (07:10 no horário da loja — com a API acordada no plano grátis): desativa vencidas e revalida o site. */
+    @Scheduled(cron = "0 10 7 * * *", zone = "America/Fortaleza")
     public void virarODia() {
         int desativadas = promocoes.desativarVencidas(hoje());
         log.info("Virada do dia: {} promoção(ões) vencida(s) desativada(s).", desativadas);

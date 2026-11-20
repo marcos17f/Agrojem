@@ -305,7 +305,8 @@ public class OrcamentoService {
         Orcamento o = operavel(id, versao, u);
         StatusOrcamento anterior = Funil.anterior(o.getStatus());
         if (anterior == NOVO) {
-            registrar(o, u, Tipo.RESPONSAVEL, o.getVendedor().getNome(), "fila", null, "devolvido para a fila");
+            String de = o.getVendedor() == null ? "fila" : o.getVendedor().getNome();
+            registrar(o, u, Tipo.RESPONSAVEL, de, "fila", null, "devolvido para a fila");
             o.devolverParaFila();
         }
         mudar(o, u, anterior, "voltou uma etapa");

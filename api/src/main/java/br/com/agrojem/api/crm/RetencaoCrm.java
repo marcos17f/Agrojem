@@ -26,7 +26,8 @@ public class RetencaoCrm {
         this.configuracoes = configuracoes;
     }
 
-    @Scheduled(cron = "0 30 3 * * *", zone = "America/Fortaleza")
+    /** Roda às 07:30 (horário da loja, quando a API está acordada no plano grátis). */
+    @Scheduled(cron = "0 30 7 * * *", zone = "America/Fortaleza")
     @Transactional
     public int aplicar() {
         Instant corte = ZonedDateTime.now(HorasUteis.FUSO).minusMonths(configuracoes.atual().getRetencaoMeses()).toInstant();

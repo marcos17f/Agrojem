@@ -9,8 +9,10 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 import java.nio.charset.StandardCharsets;
+import java.sql.Timestamp;
 import java.time.Duration;
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.List;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
@@ -41,6 +43,7 @@ public class EventoController {
 
     public record Metricas(int dias, long total, List<Contagem> porDia, List<Contagem> porOrigem, List<Contagem> porSetor, List<ProdutoContagem> produtos) {}
 
+    private static final ZoneId FUSO = ZoneId.of("America/Fortaleza");
     private static final String DIA = "(ocorrido_em at time zone 'America/Fortaleza')::date";
     private final JdbcClient db;
     private final Limitador limitador;
@@ -63,8 +66,8 @@ public class EventoController {
 
     @GetMapping("/v1/admin/metricas")
     public Metricas metricas(@RequestParam(defaultValue = "30") int dias) {
-        LocalDate desde = desde(dias);
-        String filtro = " from evento_clique where " + DIA + " >= ? ";
+        Timestamp desde = desdeInstant(dias);
+        String filtro = " from evento_clique where ocorrido_em >= ? ";
         return new Metricas(periodo(dias),
                 db.sql("select count(*)" + filtro).param(desde).query(Long.class).single(),
                 contar("to_char(" + DIA + ", 'YYYY-MM-DD')", filtro, desde),
@@ -74,7 +77,7 @@ public class EventoController {
                         select x.slug, coalesce(p.nome, x.slug) as nome, count(*) as cliques
                         from evento_clique e cross join lateral jsonb_array_elements_text(e.produtos) as x(slug)
                         left join produto p on p.slug = x.slug
-                        where (e.ocorrido_em at time zone 'America/Fortaleza')::date >= ?
+                        where e.ocorrido_em >= ?
                         group by x.slug, p.nome order by cliques desc, nome limit 20""")
                         .param(desde).query(ProdutoContagem.class).list());
     }
@@ -82,11 +85,11 @@ public class EventoController {
     /** CSV com ";" e BOM: abre certo no Excel em português. */
     @GetMapping("/v1/admin/metricas.csv")
     public ResponseEntity<byte[]> csv(@RequestParam(defaultValue = "30") int dias) {
-        StringBuilder csv = new StringBuilder("﻿dia;origem;setor;produtos;cliques\n");
+        StringBuilder csv = new StringBuilder("\uFEFFdia;origem;setor;produtos;cliques\n");
         db.sql("select dia, origem, setor, produtos, count(*) as cliques from (select to_char(" + DIA + ", 'YYYY-MM-DD') as dia, origem, "
                         + "coalesce(setor, '') as setor, coalesce((select string_agg(v, ',') from jsonb_array_elements_text(produtos) v), '') as produtos "
-                        + "from evento_clique where " + DIA + " >= ?) t group by 1, 2, 3, 4 order by 1, 2, 3, 4")
-                .param(desde(dias))
+                        + "from evento_clique where ocorrido_em >= ?) t group by 1, 2, 3, 4 order by 1, 2, 3, 4")
+                .param(desdeInstant(dias))
                 .query((rs, n) -> csv.append(rs.getString("dia")).append(';').append(rs.getString("origem")).append(';')
                         .append(rs.getString("setor")).append(';').append(rs.getString("produtos"))
                         .append(';').append(rs.getLong("cliques")).append('\n'))
@@ -97,7 +100,7 @@ public class EventoController {
                 .body(csv.toString().getBytes(StandardCharsets.UTF_8));
     }
 
-    private List<Contagem> contar(String coluna, String filtro, LocalDate desde) {
+    private List<Contagem> contar(String coluna, String filtro, Timestamp desde) {
         return db.sql("select " + coluna + " as chave, count(*) as cliques" + filtro + "group by 1 order by " + (coluna.startsWith("to_char") ? "1" : "2 desc"))
                 .param(desde).query(Contagem.class).list();
     }
@@ -107,7 +110,9 @@ public class EventoController {
         return dias == 90 || dias == 365 ? dias : 30;
     }
 
-    private static LocalDate desde(int dias) {
-        return LocalDate.now(java.time.ZoneId.of("America/Fortaleza")).minusDays(periodo(dias) - 1L);
+    /** Início do dia local convertido para Instant/Timestamp: permite usar índice B-tree em ocorrido_em. */
+    private static Timestamp desdeInstant(int dias) {
+        LocalDate inicio = LocalDate.now(FUSO).minusDays(periodo(dias) - 1L);
+        return Timestamp.from(inicio.atStartOfDay(FUSO).toInstant());
     }
 }

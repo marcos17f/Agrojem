@@ -1,12 +1,15 @@
 package br.com.agrojem.api;
 
 import static org.hamcrest.Matchers.containsInAnyOrder;
+import static org.hamcrest.Matchers.hasItem;
+import static org.hamcrest.Matchers.not;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
+import com.jayway.jsonpath.JsonPath;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.http.MediaType;
@@ -80,5 +83,38 @@ class CrmAcessoIT extends TesteIntegracao {
                         .content("{\"nome\":\"Sem frente\",\"descricao\":\"x\",\"ordem\":9}"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.campos.frente").value("escolha a frente"));
+    }
+
+    @Test
+    void agendaIsolaCompromissosPorVendedorEImpedeAlteracaoDeOutro() throws Exception {
+        Cookie v1 = novoUsuario("VENDEDOR", "DRONES");
+        Cookie v2 = novoUsuario("VENDEDOR", "DRONES");
+
+        String clienteJson = mvc.perform(post("/v1/admin/crm/clientes").cookie(v1).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Fazenda Isolada\",\"whatsapp\":\"" + numeroFicticio()
+                                + "\",\"cidade\":\"Bom Jesus\",\"uf\":\"PI\",\"origem\":\"VISITA\",\"aceitaPromocoes\":false}"))
+                .andExpect(status().isCreated()).andReturn().getResponse().getContentAsString();
+        int clienteId = JsonPath.read(clienteJson, "$.id");
+
+        String compJson = mvc.perform(post("/v1/admin/crm/agenda").cookie(v1).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"clienteId\":" + clienteId + ",\"tipo\":\"VISITA\",\"quando\":\"2026-12-01T14:00:00Z\",\"observacao\":\"teste\"}"))
+                .andExpect(status().isOk()).andReturn().getResponse().getContentAsString();
+        int compId = JsonPath.read(compJson, "$.id");
+
+        // v1 vê o próprio compromisso; v2 não vê nem pode alterar o status dele
+        mvc.perform(get("/v1/admin/crm/agenda").cookie(v1))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", hasItem(compId)));
+        mvc.perform(get("/v1/admin/crm/agenda").cookie(v2))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", not(hasItem(compId))));
+        mvc.perform(post("/v1/admin/crm/agenda/" + compId + "/status").cookie(v2).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"CANCELADO\"}"))
+                .andExpect(status().isForbidden());
+
+        // admin vê e consegue operar normalmente
+        mvc.perform(get("/v1/admin/crm/agenda").cookie(admin()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[*].id", hasItem(compId)));
     }
 }

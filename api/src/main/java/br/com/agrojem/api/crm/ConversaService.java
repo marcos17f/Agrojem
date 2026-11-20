@@ -4,6 +4,8 @@ import br.com.agrojem.api.comum.RegraException;
 import br.com.agrojem.api.crm.MensagemWhatsappRepository.ConversaView;
 import br.com.agrojem.api.usuario.Usuario;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
@@ -53,6 +55,7 @@ public class ConversaService {
 
     /** A URL que o WhatsApp devolve é assinada e expira em alguns dias; 6 h fica bem dentro disso. */
     private static final Duration FOTO_VALIDADE = Duration.ofHours(6);
+    private static final int FOTOS_MAXIMO = 500;
     private record FotoEmCache(String url, Instant valeAte) {}
     private final Map<String, FotoEmCache> fotos = new ConcurrentHashMap<>();
 
@@ -83,6 +86,10 @@ public class ConversaService {
         FotoEmCache f = fotos.get(numero);
         if (f != null && f.valeAte().isAfter(agora)) return f.url();
         String url = evolution.fotoPerfil(numero);
+        if (fotos.size() >= FOTOS_MAXIMO) {
+            fotos.values().removeIf(v -> !v.valeAte().isAfter(agora));
+            if (fotos.size() >= FOTOS_MAXIMO) fotos.clear();
+        }
         fotos.put(numero, new FotoEmCache(url, agora.plus(FOTO_VALIDADE)));
         return url;
     }
@@ -100,12 +107,10 @@ public class ConversaService {
         }
     }
 
-    /** Webhook MESSAGES_UPSERT da Evolution. Só aceita se a instância (e a apikey, se vier) baterem com as nossas. */
+    /** Webhook MESSAGES_UPSERT da Evolution. Só aceita se a instância e a apikey configuradas baterem com as da loja. */
     @Transactional
     public void receber(JsonNode body) {
-        // guarda: instância e apikey do corpo têm que bater com as nossas (webhook é público; a apikey é obrigatória)
-        String apikey = body.path("apikey").asText(null);
-        if (apikey == null || !apikey.equals(props.apiKey()) || !props.instance().equals(body.path("instance").asText())) return;
+        if (!webhookAutorizado(body, props.apiKey(), props.instance())) return;
         extrair(body.path("data")).ifPresent(r -> {
             if (r.waId() != null && mensagens.existsByWaId(r.waId())) return; // já gravada
             String numero = Whatsapp.normalizar(r.numero());
@@ -118,6 +123,15 @@ public class ConversaService {
             mensagens.save(new MensagemWhatsapp(c, true, r.texto(), r.waId(), false));
             if (r.texto().trim().equalsIgnoreCase("SAIR")) c.consentimento(false, "whatsapp"); // opt-out de promoções (LGPD)
         });
+    }
+
+    /** Pura (testável): exige apikey e instância configuradas (não vazias) e compara o segredo em tempo constante. */
+    static boolean webhookAutorizado(JsonNode body, String chaveEsperada, String instanciaEsperada) {
+        if (chaveEsperada == null || chaveEsperada.isBlank() || instanciaEsperada == null || instanciaEsperada.isBlank()) return false;
+        String apikey = body.path("apikey").asText(null);
+        String instancia = body.path("instance").asText(null);
+        if (apikey == null || !instanciaEsperada.equals(instancia)) return false;
+        return MessageDigest.isEqual(apikey.getBytes(StandardCharsets.UTF_8), chaveEsperada.getBytes(StandardCharsets.UTF_8));
     }
 
     /**
