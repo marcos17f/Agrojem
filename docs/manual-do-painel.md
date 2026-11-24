@@ -8,7 +8,7 @@ Este manual explica, passo a passo, como cuidar do site sozinho: cadastrar produ
 
 ## 1. Entrar no painel
 
-1. Abra o navegador (no computador ou no celular) e acesse **www.agrojemmultigraos.com.br/admin** (`PENDENTE:` confirmar o domínio final).
+1. Abra o navegador (no computador ou no celular) e acesse **agrojem.abase89.com.br/admin**.
 2. Digite seu **e-mail** (ou nome de usuário) e sua **senha** e toque em **Entrar**. O painel abre na tela **Início**.
 3. Se errar a senha 5 vezes seguidas, o painel bloqueia novas tentativas por 15 minutos. É uma proteção contra invasão. Espere e tente de novo.
 

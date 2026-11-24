@@ -11,11 +11,11 @@
     "<meta name=\"theme-color\" content=\"#0b2a19\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
     "<meta name=\"twitter:description\" content=\"O drone agrícola de maior capacidade da DJI, feito para grandes áreas e safras com prazo apertado. DJI Agriculture. Orçamento rápido pelo WhatsApp na Agrojem &amp; Multigrãos.\">",
-    "<meta name=\"twitter:image\" content=\"https://www.agrojemmultigraos.com.br/img/dji-agras-t100.webp\">",
+    "<meta name=\"twitter:image\" content=\"https://agrojem.abase89.com.br/img/dji-agras-t100.webp\">",
     "<meta name=\"twitter:title\" content=\"DJI Agras T100 em Bom Jesus (PI)\">",
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
     "<meta property=\"og:description\" content=\"O drone agrícola de maior capacidade da DJI, feito para grandes áreas e safras com prazo apertado. DJI Agriculture. Orçamento rápido pelo WhatsApp na Agrojem &amp; Multigrãos.\">",
-    "<meta property=\"og:image\" content=\"https://www.agrojemmultigraos.com.br/img/dji-agras-t100.webp\">",
+    "<meta property=\"og:image\" content=\"https://agrojem.abase89.com.br/img/dji-agras-t100.webp\">",
     "<meta property=\"og:image:alt\" content=\"DJI Agras T100 em Bom Jesus (PI)\">",
     "<meta property=\"og:image:height\" content=\"630\">",
     "<meta property=\"og:image:width\" content=\"1200\">",
@@ -23,10 +23,10 @@
     "<meta property=\"og:site_name\" content=\"Agrojem &amp; Multigrãos\">",
     "<meta property=\"og:title\" content=\"DJI Agras T100 em Bom Jesus (PI) | Agrojem &amp; Multigrãos\">",
     "<meta property=\"og:type\" content=\"website\">",
-    "<meta property=\"og:url\" content=\"https://www.agrojemmultigraos.com.br/produtos/dji-agras-t100/\">"
+    "<meta property=\"og:url\" content=\"https://agrojem.abase89.com.br/produtos/dji-agras-t100/\">"
   ],
   "links": [
-    "<link rel=\"canonical\" href=\"https://www.agrojemmultigraos.com.br/produtos/dji-agras-t100/\">",
+    "<link rel=\"canonical\" href=\"https://agrojem.abase89.com.br/produtos/dji-agras-t100/\">",
     "<link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\" sizes=\"any\">",
     "<link rel=\"manifest\" href=\"/manifest.webmanifest\">"
   ],
@@ -41,10 +41,10 @@
         "name": "DJI Agriculture"
       },
       "category": "drones",
-      "image": "https://www.agrojemmultigraos.com.br/img/dji-agras-t100.webp",
-      "url": "https://www.agrojemmultigraos.com.br/produtos/dji-agras-t100/",
+      "image": "https://agrojem.abase89.com.br/img/dji-agras-t100.webp",
+      "url": "https://agrojem.abase89.com.br/produtos/dji-agras-t100/",
       "seller": {
-        "@id": "https://www.agrojemmultigraos.com.br/#loja"
+        "@id": "https://agrojem.abase89.com.br/#loja"
       }
     },
     {
@@ -55,19 +55,19 @@
           "@type": "ListItem",
           "position": 1,
           "name": "Início",
-          "item": "https://www.agrojemmultigraos.com.br/"
+          "item": "https://agrojem.abase89.com.br/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Produtos",
-          "item": "https://www.agrojemmultigraos.com.br/produtos/"
+          "item": "https://agrojem.abase89.com.br/produtos/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "DJI Agras T100",
-          "item": "https://www.agrojemmultigraos.com.br/produtos/dji-agras-t100/"
+          "item": "https://agrojem.abase89.com.br/produtos/dji-agras-t100/"
         }
       ]
     },
@@ -77,7 +77,7 @@
         "Store",
         "LocalBusiness"
       ],
-      "@id": "https://www.agrojemmultigraos.com.br/#loja",
+      "@id": "https://agrojem.abase89.com.br/#loja",
       "name": "Agrojem Gurguéia Vale & Multigrãos Irrigação",
       "alternateName": [
         "Agrojem Gurguéia Vale",
@@ -85,9 +85,9 @@
         "Multigrãos Irrigação"
       ],
       "description": "Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos agrícolas e eucalipto tratado em Bom Jesus (PI). Revenda autorizada DJI Agriculture e Senninger.",
-      "url": "https://www.agrojemmultigraos.com.br",
-      "image": "https://www.agrojemmultigraos.com.br/img/loja-agrojem-multigraos-bom-jesus.webp",
-      "logo": "https://www.agrojemmultigraos.com.br/icon.svg",
+      "url": "https://agrojem.abase89.com.br",
+      "image": "https://agrojem.abase89.com.br/img/loja-agrojem-multigraos-bom-jesus.webp",
+      "logo": "https://agrojem.abase89.com.br/icon.svg",
       "telephone": "+5586981640402",
       "priceRange": "$$",
       "address": {
