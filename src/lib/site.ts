@@ -30,10 +30,10 @@ export const site = {
   },
   // Aproximado (centro de Bom Jesus). Confirmar o ponto exato no Google Maps antes de publicar.
   geo: { lat: -9.0743, lng: -44.3587 },
-  // PROVISÓRIO: confirmar o horário real com a loja antes de publicar.
+  // Horário confirmado pela loja.
   horario: [
-    { dias: "Segunda a sexta", horas: "07:30 – 18:00" },
-    { dias: "Sábado", horas: "07:30 – 12:00" },
+    { dias: "Segunda a sexta", horas: "07:30 – 12:00 e 13:30 – 17:00" },
+    { dias: "Sábado", horas: "08:00 – 12:00" },
   ],
   // PROVISÓRIO: validar com a loja quais cidades eles atendem de fato.
   regiaoAtendida: [
