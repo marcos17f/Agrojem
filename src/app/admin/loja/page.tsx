@@ -54,10 +54,10 @@ export default function LojaAdminPage() {
 
       <Bloco titulo="WhatsApp">
         <div className="grid gap-4 sm:grid-cols-2">
-          <Campo rotulo="Número (só dígitos, com 55 e DDD)" erro={erros.whatsapp} ajuda="Ex.: 5586981640402">
+          <Campo rotulo="Número (só dígitos, com 55 e DDD)" erro={erros.whatsapp} ajuda="Ex.: 5589981350004">
             <input value={form.whatsapp} onChange={(e) => mudar((l) => ({ ...l, whatsapp: e.target.value.replace(/\D/g, "") }))} className="campo font-mono" inputMode="numeric" />
           </Campo>
-          <Campo rotulo="Como aparece no site" erro={erros.telefoneExibicao} ajuda="Ex.: (86) 98164-0402">
+          <Campo rotulo="Como aparece no site" erro={erros.telefoneExibicao} ajuda="Ex.: (89) 98135-0004">
             <input value={form.telefoneExibicao} onChange={(e) => mudar((l) => ({ ...l, telefoneExibicao: e.target.value }))} className="campo" />
           </Campo>
         </div>
