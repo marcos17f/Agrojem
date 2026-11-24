@@ -14,3 +14,10 @@ playwright-report/
 # variáveis de ambiente (segredos)
 .env
 .env*.local
+
+# credenciais e lixo de máquina: nunca vão para o git
+api/CREDENCIAIS.md
+api/resetar-senha-teste.sql
+hs_err_pid*.log
+*.jks
+*.cer
