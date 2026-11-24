@@ -21,7 +21,7 @@ export const site = {
     multigraos: "https://www.instagram.com/multigraosirrigacaopiaui/",
   },
   endereco: {
-    rua: "Av. Ademar Diógenes, 864 – Edifício Ferrari",
+    rua: "Av. Ademar Diógenes, 884 – Edifício Ferrari",
     bairro: "São Pedro",
     cidade: "Bom Jesus",
     uf: "PI",
@@ -51,9 +51,9 @@ export const site = {
 export const enderecoCompleto = `${site.endereco.rua}, ${site.endereco.bairro}, ${site.endereco.cidade} – ${site.endereco.uf}`;
 
 export const mapaEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(
-  `Av. Ademar Diógenes, 864, ${site.endereco.cidade} - ${site.endereco.uf}`,
+  `Av. Ademar Diógenes, 884, ${site.endereco.cidade} - ${site.endereco.uf}`,
 )}&output=embed`;
 
 export const mapaLinkUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-  `Agrojem Av. Ademar Diógenes 864 Bom Jesus PI`,
+  `Agrojem Av. Ademar Diógenes 884 Bom Jesus PI`,
 )}`;
