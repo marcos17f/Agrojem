@@ -64,7 +64,7 @@ public class AuthController {
 
     @PostMapping("/v1/auth/login")
     public ResponseEntity<SessaoDto> login(@Valid @RequestBody LoginForm form, HttpServletRequest req) {
-        String ip = req.getRemoteAddr();
+        String ip = limitador.ip(req);
         limitador.verificar("login", ip, 5, Duration.ofMinutes(15));
         Optional<Usuario> achado = usuarios.findByEmailIgnoreCase(form.email().trim());
         boolean senhaOk = senhas.matches(form.senha(), achado.map(Usuario::getSenhaHash).orElse(HASH_FALSO));

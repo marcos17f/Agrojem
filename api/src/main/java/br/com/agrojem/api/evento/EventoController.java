@@ -58,7 +58,7 @@ public class EventoController {
     @PostMapping("/v1/eventos/clique-whatsapp")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void clique(@Valid @RequestBody CliqueForm form, HttpServletRequest req) throws JsonProcessingException {
-        limitador.verificar("clique", req.getRemoteAddr(), 20, Duration.ofMinutes(1));
+        limitador.verificar("clique", limitador.ip(req), 20, Duration.ofMinutes(1));
         db.sql("insert into evento_clique (origem, setor, produtos) values (?, ?, ?::jsonb)")
                 .params(form.origem(), form.setor(), json.writeValueAsString(form.produtos() == null ? List.of() : form.produtos()))
                 .update();

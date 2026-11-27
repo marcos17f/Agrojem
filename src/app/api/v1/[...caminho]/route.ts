@@ -22,6 +22,12 @@ async function repassar(req: Request, { params }: Contexto) {
   // IP real do visitante para o rate limit da API (ela só guarda o hash, nunca o IP)
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? req.headers.get("x-real-ip");
   if (ip) cabecalhos.set("x-forwarded-for", ip);
+  // a API só confia neste IP junto com o segredo compartilhado; sem isso ela veria sempre o IP do proxy (limite vira global)
+  const segredo = process.env.REVALIDATE_SECRET;
+  if (ip && segredo) {
+    cabecalhos.set("x-ip-cliente", ip);
+    cabecalhos.set("x-proxy-segredo", segredo);
+  }
 
   let resposta: Response;
   try {
