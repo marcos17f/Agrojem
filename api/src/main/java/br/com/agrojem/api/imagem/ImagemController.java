@@ -30,7 +30,8 @@ public class ImagemController {
 
     static final List<Integer> LARGURAS = List.of(640, 1080, 1920);
     private static final int LARGURA_MAXIMA = 2400;
-    private static final long PIXELS_MAXIMOS = 40_000_000L; // evita "bomba" de descompressão (ex.: PNG minúsculo de 50.000 x 50.000)
+    // evita "bomba" de descompressão (ex.: PNG minúsculo de 50.000 x 50.000). 25 MP = câmeras de 24 MP; 4 bytes/pixel cabem nos 512 MB do Render
+    private static final long PIXELS_MAXIMOS = 25_000_000L;
 
     private final ArmazenamentoImagens armazenamento;
     private final String urlPublica;
@@ -46,7 +47,8 @@ public class ImagemController {
         byte[] bytes = arquivo.getBytes();
         String tipo = tipoReal(bytes);
         if (tipo == null) throw new RegraException(HttpStatus.UNSUPPORTED_MEDIA_TYPE, "Envie uma foto JPG, PNG ou WebP.");
-        if (!tipo.equals("webp")) conferirDimensoes(bytes);
+        if (tipo.equals("webp")) conferirDimensoesWebp(bytes);
+        else conferirDimensoes(bytes);
 
         ImmutableImage original;
         try {
@@ -77,6 +79,30 @@ public class ImagemController {
         if (Arrays.equals(Arrays.copyOf(b, 8), new byte[] {(byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'})) return "png";
         if (b[0] == 'R' && b[1] == 'I' && b[2] == 'F' && b[3] == 'F' && b[8] == 'W' && b[9] == 'E' && b[10] == 'B' && b[11] == 'P') return "webp";
         return null;
+    }
+
+    /** WebP não tem leitor no ImageIO: lê largura x altura do cabeçalho (VP8X, VP8L ou VP8) antes de decodificar. */
+    private static void conferirDimensoesWebp(byte[] bytes) {
+        long[] d = dimensoesWebp(bytes);
+        if (d == null) throw new RegraException(HttpStatus.BAD_REQUEST, "Não foi possível ler a foto.");
+        if (d[0] * d[1] > PIXELS_MAXIMOS) throw new RegraException(HttpStatus.BAD_REQUEST, "A foto tem resolução grande demais.");
+    }
+
+    /** Pura (testável): {largura, altura} lidas só do cabeçalho do WebP, ou null se o formato não for reconhecido. */
+    static long[] dimensoesWebp(byte[] b) {
+        if (b.length < 30) return null;
+        return switch (new String(b, 12, 4, java.nio.charset.StandardCharsets.US_ASCII)) {
+            case "VP8X" -> new long[] {1 + le(b, 24, 3), 1 + le(b, 27, 3)}; // estendido: 24 bits cada
+            case "VP8L" -> (b[20] & 0xFF) != 0x2F ? null : new long[] {1 + (le(b, 21, 4) & 0x3FFF), 1 + ((le(b, 21, 4) >> 14) & 0x3FFF)}; // sem perdas: 14 bits cada
+            case "VP8 " -> (b[23] & 0xFF) != 0x9D || b[24] != 0x01 || b[25] != 0x2A ? null : new long[] {le(b, 26, 2) & 0x3FFF, le(b, 28, 2) & 0x3FFF}; // com perdas
+            default -> null;
+        };
+    }
+
+    private static long le(byte[] b, int inicio, int bytes) {
+        long v = 0;
+        for (int i = bytes - 1; i >= 0; i--) v = (v << 8) | (b[inicio + i] & 0xFF);
+        return v;
     }
 
     /** Lê só o cabeçalho (largura x altura) antes de decodificar a imagem inteira. */
