@@ -23,6 +23,8 @@ import org.testcontainers.containers.PostgreSQLContainer;
         "app.admin-inicial.email=admin@teste.local",
         "app.admin-inicial.senha=senha-de-teste-123",
         "app.site-url=http://localhost:1",
+        "app.evolution.api-key=chave-de-teste",
+        "app.evolution.instance=agrojem",
         "app.imagens.pasta-local=target/uploads-teste"})
 @AutoConfigureMockMvc
 @Import(TesteIntegracao.Containers.class)

@@ -7,11 +7,15 @@ import com.fasterxml.jackson.databind.JsonNode;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.time.Duration;
+import java.text.Normalizer;
 import java.time.Instant;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.stream.Stream;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,14 +28,16 @@ public class ConversaService {
     private final EvolutionService evolution;
     private final EvolutionProps props;
     private final Logado logado;
+    private final OrcamentoService orcamentos;
 
     ConversaService(MensagemWhatsappRepository mensagens, ClienteService clientes, EvolutionService evolution,
-                    EvolutionProps props, Logado logado) {
+                    EvolutionProps props, Logado logado, OrcamentoService orcamentos) {
         this.mensagens = mensagens;
         this.clientes = clientes;
         this.evolution = evolution;
         this.props = props;
         this.logado = logado;
+        this.orcamentos = orcamentos;
     }
 
     public record ConversaDto(Long clienteId, String nome, String whatsapp, String ultimoTexto, Instant ultimoEm, long naoLidas) {
@@ -126,10 +132,43 @@ public class ConversaService {
                 registrarEnviadaPelaLoja(numero, r);
                 return;
             }
+            // o número da loja também recebe conversa pessoal e spam: desconhecido só vira cliente se pedir atendimento
+            if (clientes.porWhatsapp(numero).isEmpty() && !pedeAtendimento(r.texto())) return;
             Cliente c = clientes.deWhatsapp(numero, r.nome());
             mensagens.save(new MensagemWhatsapp(c, true, r.texto(), r.waId(), false));
-            if (r.texto().trim().equalsIgnoreCase("SAIR")) c.consentimento(false, "whatsapp"); // opt-out de promoções (LGPD)
+            if (pedeSaida(r.texto())) c.consentimento(false, "whatsapp"); // opt-out de promoções (LGPD)
+            if (pedeAtendimento(r.texto())) orcamentos.abrirDoWhatsapp(c, frenteDe(r.texto()), r.texto().trim());
         });
+    }
+
+    /** Pura (testável): drone → DRONES; irrigação → IRRIGACAO; o resto cai na Gurguéia (loja geral), como a categoria padrão. */
+    static Frente frenteDe(String texto) {
+        String t = simples(texto);
+        if (Stream.of("drone", "dji", "agras", "mavic").anyMatch(t::contains)) return Frente.DRONES;
+        if (Stream.of("irrigacao", "pivo", "bomba", "aspersor", "gotejamento").anyMatch(t::contains)) return Frente.IRRIGACAO;
+        return Frente.GURGUEIA;
+    }
+
+    /** shortcut: lista fixa no código; se a loja quiser mexer sozinha, mover para a configuração do CRM. */
+    private static final List<String> PALAVRAS_DE_ATENDIMENTO = List.of(
+            "orcamento", "cotacao", "preco", "valor", "quanto", "comprar", "catalogo", "produto",
+            "drone", "irrigacao", "pivo", "bomba", "aspersor", "gotejamento");
+
+    /** Pura (testável): sem acento e em minúsculas, para "Orçamento", "ORCAMENTO" e "orçamento" valerem igual. */
+    private static String simples(String texto) {
+        return Normalizer.normalize(texto, Normalizer.Form.NFD).replaceAll("\\p{M}", "").toLowerCase(Locale.ROOT);
+    }
+
+    /** Pura (testável): a mensagem pede orçamento, preço ou produto? */
+    static boolean pedeAtendimento(String texto) {
+        String t = simples(texto);
+        return PALAVRAS_DE_ATENDIMENTO.stream().anyMatch(t::contains);
+    }
+
+    /** Pura (testável): "SAIR", "sair.", "Parar de enviar", "pare" ou "STOP" no começo da mensagem tiram a pessoa das campanhas. */
+    static boolean pedeSaida(String texto) {
+        String primeira = simples(texto).replaceFirst("^[^a-z]+", "").split("[^a-z]+", 2)[0];
+        return Set.of("sair", "parar", "pare", "stop").contains(primeira);
     }
 
     /** Pura (testável): exige apikey e instância configuradas (não vazias) e compara o segredo em tempo constante. */
@@ -159,6 +198,7 @@ public class ConversaService {
         JsonNode key = data.path("key");
         boolean daLoja = key.path("fromMe").asBoolean(false);
         String jid = key.path("remoteJid").asText("");
+        if (jid.endsWith("@lid")) jid = key.path("remoteJidAlt").asText(""); // @lid é um id interno do WhatsApp; o telefone vem em remoteJidAlt
         if (jid.endsWith("@g.us") || jid.endsWith("@broadcast")) return Optional.empty(); // grupo / status: fora do chat
         String numero = jid.replaceAll("@.*", "").replaceAll("\\D", "");
         if (numero.isBlank()) return Optional.empty();

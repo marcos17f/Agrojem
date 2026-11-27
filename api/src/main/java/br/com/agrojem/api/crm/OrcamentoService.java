@@ -166,6 +166,17 @@ public class OrcamentoService {
                 responsavel == null ? "fila da frente" : "atribuído a " + responsavel.getNome());
     }
 
+    /**
+     * Mensagem de WhatsApp pedindo orçamento: abre o card em "Novo" (ou direto com o dono da carteira). Um por cliente
+     * enquanto houver card em andamento, para a conversa seguinte não gerar duplicata. A mensagem vai na observação.
+     */
+    void abrirDoWhatsapp(Cliente cliente, Frente frente, String texto) {
+        if (orcamentos.existsByClienteIdAndArquivadoFalseAndStatusNotIn(cliente.getId(), List.of(GANHO, PERDIDO))) return;
+        Orcamento o = new Orcamento(cliente, frente, Origem.WHATSAPP, null);
+        o.observacao(texto.length() > 500 ? texto.substring(0, 500) : texto); // a coluna aceita 1000; folga para o futuro
+        abrir(o, daCarteira(cliente, frente), null);
+    }
+
     /** Dono da carteira, se ele atende a frente; senão null (fila aberta da frente). */
     Usuario daCarteira(Cliente c, Frente frente) {
         Usuario v = c.getVendedor();

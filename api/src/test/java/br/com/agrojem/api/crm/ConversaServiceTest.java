@@ -1,8 +1,11 @@
 package br.com.agrojem.api.crm;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
 
 import br.com.agrojem.api.crm.ConversaService.Recebida;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -78,10 +81,103 @@ class ConversaServiceTest {
     void limparTudoRemoveMensagensEmLote() {
         MensagemWhatsappRepository mensagens = mock(MensagemWhatsappRepository.class);
         ConversaService servico = new ConversaService(
-                mensagens, mock(ClienteService.class), mock(EvolutionService.class), new EvolutionProps("", "", ""), mock(Logado.class));
+                mensagens, mock(ClienteService.class), mock(EvolutionService.class), new EvolutionProps("", "", ""), mock(Logado.class),
+                mock(OrcamentoService.class));
 
         servico.limparTudo();
 
         verify(mensagens).deleteAllInBatch();
+    }
+
+    @Test
+    void contatoLidUsaOTelefoneDeRemoteJidAltEIgnoraSemEle() throws Exception {
+        var comAlt = extrair("""
+                {"key":{"remoteJid":"184738291029384@lid","remoteJidAlt":"558681640402@s.whatsapp.net","fromMe":false,"id":"L1"},
+                 "message":{"conversation":"oi"}}""");
+        assertThat(comAlt).isPresent();
+        assertThat(comAlt.get().numero()).isEqualTo("558681640402");
+        assertThat(extrair("""
+                {"key":{"remoteJid":"184738291029384@lid","fromMe":false,"id":"L2"},"message":{"conversation":"oi"}}""")).isEmpty();
+    }
+
+    @Test
+    void pedeSaidaAceitaVariacoesEIgnoraSairNoMeioDaFrase() {
+        for (String t : new String[] {"SAIR", "sair.", " Sair por favor", "Parar de enviar", "pare", "STOP", "!!sair"}) {
+            assertThat(ConversaService.pedeSaida(t)).as(t).isTrue();
+        }
+        for (String t : new String[] {"quero sair do pivô", "obrigado", "pareceu bom", "", "!!!"}) {
+            assertThat(ConversaService.pedeSaida(t)).as(t).isFalse();
+        }
+    }
+
+    @Test
+    void pedeAtendimentoIgnoraAcentoEMaiuscula() {
+        assertThat(ConversaService.pedeAtendimento("Quero um ORÇAMENTO de drone")).isTrue();
+        assertThat(ConversaService.pedeAtendimento("qual o preço da bomba?")).isTrue();
+        assertThat(ConversaService.pedeAtendimento("oi, tudo bem? bom dia")).isFalse();
+    }
+
+    private record Montagem(ConversaService servico, MensagemWhatsappRepository mensagens, ClienteService clientes, OrcamentoService orcamentos) {}
+
+    private Montagem montar() {
+        MensagemWhatsappRepository mensagens = mock(MensagemWhatsappRepository.class);
+        ClienteService clientes = mock(ClienteService.class);
+        OrcamentoService orcamentos = mock(OrcamentoService.class);
+        var servico = new ConversaService(mensagens, clientes, mock(EvolutionService.class),
+                new EvolutionProps("", "chave", "agrojem"), mock(Logado.class), orcamentos);
+        return new Montagem(servico, mensagens, clientes, orcamentos);
+    }
+
+    @Test
+    void frenteDeEscolhePelaPalavra() {
+        assertThat(ConversaService.frenteDe("preço do drone Agras T25")).isEqualTo(Frente.DRONES);
+        assertThat(ConversaService.frenteDe("orçamento de um pivô")).isEqualTo(Frente.IRRIGACAO);
+        assertThat(ConversaService.frenteDe("quanto custa o eucalipto?")).isEqualTo(Frente.GURGUEIA);
+    }
+
+    private JsonNode webhook(String texto) throws Exception {
+        return json.readTree("""
+                {"apikey":"chave","instance":"agrojem","data":{
+                  "key":{"remoteJid":"5586981640402@s.whatsapp.net","fromMe":false,"id":"W1"},
+                  "pushName":"Maria","message":{"conversation":"%s"}}}""".formatted(texto));
+    }
+
+    @Test
+    void desconhecidoSemPedirNadaNaoViraClienteNemMensagem() throws Exception {
+        var m = montar();
+        when(m.clientes.porWhatsapp("5586981640402")).thenReturn(Optional.empty());
+
+        m.servico.receber(webhook("oi, tudo bem?"));
+
+        verify(m.clientes, never()).deWhatsapp(any(), any());
+        verify(m.mensagens, never()).save(any());
+        verify(m.orcamentos, never()).abrirDoWhatsapp(any(), any(), any());
+    }
+
+    @Test
+    void desconhecidoQuePedeOrcamentoViraClienteEMensagem() throws Exception {
+        var m = montar();
+        when(m.clientes.porWhatsapp("5586981640402")).thenReturn(Optional.empty());
+        Cliente maria = mock(Cliente.class);
+        when(m.clientes.deWhatsapp("5586981640402", "Maria")).thenReturn(maria);
+
+        m.servico.receber(webhook("quero um orçamento de drone"));
+
+        verify(m.mensagens).save(any(MensagemWhatsapp.class));
+        verify(m.orcamentos).abrirDoWhatsapp(maria, Frente.DRONES, "quero um orçamento de drone");
+    }
+
+    @Test
+    void clienteExistenteQueDizSairPerdeOConsentimento() throws Exception {
+        var m = montar();
+        Cliente maria = mock(Cliente.class);
+        when(m.clientes.porWhatsapp("5586981640402")).thenReturn(Optional.of(maria));
+        when(m.clientes.deWhatsapp("5586981640402", "Maria")).thenReturn(maria);
+
+        m.servico.receber(webhook("Sair."));
+
+        verify(m.mensagens).save(any(MensagemWhatsapp.class));
+        verify(maria).consentimento(false, "whatsapp");
+        verify(m.orcamentos, never()).abrirDoWhatsapp(any(), any(), any());
     }
 }

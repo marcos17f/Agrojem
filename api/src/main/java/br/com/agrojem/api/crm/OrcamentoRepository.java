@@ -34,6 +34,9 @@ public interface OrcamentoRepository extends JpaRepository<Orcamento, Long> {
 
     List<Orcamento> findByPedidoIdOrderById(Long pedidoId);
 
+    /** O cliente já tem card em andamento? (fechado = Ganho/Perdido). */
+    boolean existsByClienteIdAndArquivadoFalseAndStatusNotIn(Long clienteId, java.util.Collection<StatusOrcamento> fechados);
+
     /** Receita e nº de vendas ganhas no período [inicio, fim) (evita dupla contagem às 00:00 do dia 1º). */
     @Query("""
             select coalesce(sum(o.valorFinal), 0) as receita, count(o) as vendas from Orcamento o
