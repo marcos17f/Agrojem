@@ -1,14 +1,15 @@
-# API no Render (plano grátis) com banco no Neon. No Render: New → Blueprint → este repositório.
+# API no Render (plano Starter, sempre ligada) com banco no Neon. No Render: New → Blueprint → este repositório.
 # Os campos "sync: false" são pedidos na tela do Render; nada de segredo fica no código.
 services:
   - type: web
     name: agrojem-api
     runtime: docker
-    plan: free
+    plan: starter # não dorme: o webhook do WhatsApp responde a qualquer hora
     region: virginia # mesma região do banco no Neon (AWS us-east-1)
     rootDir: api
     branch: main
-    # sem health check: a API leva ~100 s para subir na CPU do plano grátis e o Render desistia do deploy
+    # a versão nova só entra no ar depois de saudável; a antiga segue atendendo (sem perder mensagem do WhatsApp no deploy)
+    healthCheckPath: /actuator/health
     envVars:
       - key: PORT
         value: "8080"
