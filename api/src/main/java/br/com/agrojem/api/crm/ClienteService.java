@@ -57,32 +57,35 @@ public class ClienteService {
 
     @Transactional(readOnly = true)
     public ClienteDto ficha(long id) {
-        clientes.flush(); // a versão só sobe no flush: a ficha devolvida depois de salvar leva a versão nova
-        Cliente c = visivel(id, logado.usuario());
-        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(id).stream().map(TransferenciaDto::de).toList(),
-                orcamentos.doCliente(id));
+        Usuario u = logado.usuario();
+        Cliente c = visivel(id, u);
+        List<Orcamento> orcs = orcamentos.doCliente(id).stream().filter(o -> OrcamentoService.podeVer(u, o)).toList();
+        return ClienteDto.de(c, transferencias.findByClienteIdOrderByIdDesc(id).stream().map(TransferenciaDto::de).toList(), orcs);
     }
 
     public ClienteDto criar(ClienteForm f) {
         Usuario u = logado.usuario();
-        String whatsapp = whatsappUnico(f.whatsapp(), null);
+        String whatsapp = whatsappUnico(f.whatsapp(), null, u);
         Cliente c = new Cliente(f.nome().trim(), whatsapp, f.cidade().trim(), f.origem());
         preencher(c, f);
         // vendedor que cadastra fica com o cliente; o administrador escolhe (ou deixa sem dono)
         c.setVendedor(Logado.admin(u) ? (f.vendedorId() == null ? null : vendedor(f.vendedorId())) : u);
         clientes.save(c);
         if (c.getVendedor() != null) transferencias.save(new CarteiraTransferencia(c, null, c.getVendedor(), u));
+        clientes.flush();
         return ficha(c.getId());
     }
 
     public ClienteDto editar(long id, ClienteForm f) {
-        Cliente c = visivel(id, logado.usuario());
+        Usuario u = logado.usuario();
+        Cliente c = visivel(id, u);
         RegraException.conferirVersao(f.versao(), c.getVersao());
-        c.setWhatsapp(whatsappUnico(f.whatsapp(), c.getId()));
+        c.setWhatsapp(whatsappUnico(f.whatsapp(), c.getId(), u));
         c.setNome(f.nome().trim());
         c.setCidade(f.cidade().trim());
         c.setOrigem(f.origem());
         preencher(c, f);
+        clientes.flush(); // a versão só sobe no flush: a ficha devolvida leva a versão nova
         return ficha(id);
     }
 
@@ -97,12 +100,14 @@ public class ClienteService {
             c.setVendedor(para);
             transferencias.save(new CarteiraTransferencia(c, de, para, u));
         }
+        clientes.flush();
         return ficha(id);
     }
 
     public ClienteDto arquivar(long id, boolean arquivado) {
         if (!Logado.admin(logado.usuario())) throw new RegraException(HttpStatus.FORBIDDEN, "Só o administrador arquiva clientes.");
         buscar(id).setArquivado(arquivado);
+        clientes.flush();
         return ficha(id);
     }
 
@@ -114,28 +119,36 @@ public class ClienteService {
     }
 
     /**
-     * Cliente do pedido público: acha pelo WhatsApp (nunca duplica) ou cria sem dono. Dados de um cliente existente
-     * não são sobrescritos pelo site (qualquer pessoa pode digitar qualquer número); só o aceite de promoções entra.
+     * Cliente do pedido público: acha pelo WhatsApp (nunca duplica) ou cria sem dono.
+     * LGPD: dados e consentimento de um cliente já cadastrado não são sobrescritos pela rota pública (qualquer pessoa
+     * pode digitar o número de terceiro); o aceite pelo site só vale na criação do cadastro novo.
      */
     Cliente doPedidoDoSite(String nome, String whatsapp, String cidade, String uf, boolean aceitaPromocoes) {
-        Cliente c = clientes.findByWhatsapp(whatsapp).orElseGet(() -> {
+        travarWhatsapp(whatsapp);
+        return clientes.findByWhatsapp(whatsapp).orElseGet(() -> {
             Cliente novo = new Cliente(nome, whatsapp, cidade, Origem.SITE);
             novo.setUf(uf);
+            if (aceitaPromocoes) novo.consentimento(true, "site");
             return clientes.save(novo);
         });
-        if (aceitaPromocoes && !c.isAceitaPromocoes()) c.consentimento(true, "site");
-        return c;
     }
 
-    /** Contato que chegou pelo WhatsApp: acha pelo número ou cria sem dono, com o nome do perfil (ou o próprio número). */
+    /** Serializa operações concorrentes sobre o mesmo WhatsApp (webhook / pedido do site) até o commit. */
+    void travarWhatsapp(String whatsapp) {
+        clientes.travarPorWhatsapp(whatsapp);
+    }
+
     /** Só busca (não cria): usado para mensagens que a loja mandou pelo celular. */
     Optional<Cliente> porWhatsapp(String whatsapp) {
         return clientes.findByWhatsapp(whatsapp);
     }
 
+    /** Contato que chegou pelo WhatsApp: acha pelo número ou cria sem dono, com o nome do perfil (ou o próprio número). */
     Cliente deWhatsapp(String whatsapp, String nome) {
-        return clientes.findByWhatsapp(whatsapp).orElseGet(() ->
-                clientes.save(new Cliente(nome == null || nome.isBlank() ? "Contato " + whatsapp : nome.trim(), whatsapp, "", Origem.WHATSAPP)));
+        return clientes.findByWhatsapp(whatsapp).orElseGet(() -> {
+            String n = nome == null || nome.isBlank() ? "Contato " + whatsapp : ConversaService.truncar(nome.trim(), 120);
+            return clientes.save(new Cliente(n, whatsapp, "", Origem.WHATSAPP));
+        });
     }
 
     /** Ver e editar: administrador, dono da carteira ou cliente sem dono. */
@@ -159,11 +172,14 @@ public class ClienteService {
                 .orElseThrow(() -> new CampoInvalidoException("vendedorId", "escolha um vendedor ativo"));
     }
 
-    private String whatsappUnico(String digitado, Long ignorar) {
+    private String whatsappUnico(String digitado, Long ignorar, Usuario u) {
         String w = Whatsapp.normalizar(digitado);
         if (w == null) throw new CampoInvalidoException("whatsapp", "WhatsApp inválido: informe DDD + número");
         clientes.findByWhatsapp(w).filter(x -> !x.getId().equals(ignorar)).ifPresent(x -> {
-            throw new RegraException(HttpStatus.CONFLICT, "Já existe o cliente %s (nº %d) com este WhatsApp.".formatted(x.getNome(), x.getId()));
+            String msg = podeVer(u, x)
+                    ? "Já existe o cliente %s (nº %d) com este WhatsApp.".formatted(x.getNome(), x.getId())
+                    : "Já existe um cliente cadastrado com este WhatsApp.";
+            throw new RegraException(HttpStatus.CONFLICT, msg);
         });
         return w;
     }

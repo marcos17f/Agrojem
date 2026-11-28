@@ -40,7 +40,9 @@ import java.util.function.Function;
 import java.util.stream.Collectors;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionOperations;
 
 /**
  * Funil de orçamentos. Cada botão da tela é um método aqui (nunca um "PUT status" genérico). Em todos:
@@ -61,10 +63,14 @@ public class OrcamentoService {
     private final Logado logado;
     private final EvolutionService evolution;
     private final MensagemWhatsappRepository mensagensWhatsapp;
+    private final TransactionOperations tx;
+
+    private record DadosEnvio(long clienteId, String numero, String texto) {}
 
     OrcamentoService(OrcamentoRepository orcamentos, OrcamentoEventoRepository eventos, ClienteService clientes,
                      CarteiraTransferenciaRepository transferencias, ConfiguracaoCrmRepository configuracoes,
-                     ProdutoRepository produtos, Logado logado, EvolutionService evolution, MensagemWhatsappRepository mensagensWhatsapp) {
+                     ProdutoRepository produtos, Logado logado, EvolutionService evolution,
+                     MensagemWhatsappRepository mensagensWhatsapp, TransactionOperations tx) {
         this.orcamentos = orcamentos;
         this.eventos = eventos;
         this.clientes = clientes;
@@ -74,15 +80,18 @@ public class OrcamentoService {
         this.logado = logado;
         this.evolution = evolution;
         this.mensagensWhatsapp = mensagensWhatsapp;
+        this.tx = tx;
     }
 
-    /** Envia pelo WhatsApp e registra no chat do cliente (histórico completo de cada cliente). */
-    private void enviarERegistrar(Cliente cliente, String numero, String texto) {
-        String waId = evolution.enviarTexto(numero, texto);
-        // o eco do webhook pode ter chegado antes e já gravado esta mensagem
-        if (waId == null || !mensagensWhatsapp.existsByWaId(waId)) {
-            mensagensWhatsapp.save(new MensagemWhatsapp(cliente, false, texto, waId, true));
-        }
+    /** Envia fora de transação e registra no chat de forma idempotente (ON CONFLICT wa_id). */
+    private Detalhe enviarERegistrar(long orcamentoId, DadosEnvio envio) {
+        String waId = evolution.enviarTexto(envio.numero(), envio.texto());
+        return tx.execute(s -> {
+            mensagensWhatsapp.registrarSeNovo(envio.clienteId(), false, envio.texto(),
+                    ConversaService.truncar(waId, 128), true, Instant.now());
+            Usuario u = logado.usuario();
+            return resposta(visivel(orcamentoId, u), u);
+        });
     }
 
     // ---------- leitura ----------
@@ -187,9 +196,11 @@ public class OrcamentoService {
 
     public Detalhe assumir(long id, Long versao) {
         Usuario u = logado.usuario();
-        Orcamento o = buscar(id, versao);
-        Funil.exigir(o.getStatus(), EM_ATENDIMENTO);
+        Orcamento o = orcamentos.comCliente(id).orElseThrow(() -> new NaoEncontradoException("Orçamento não encontrado."));
         if (!Logado.admin(u) && !u.atende(o.getFrente())) throw new RegraException(HttpStatus.FORBIDDEN, "Você não atende a frente deste orçamento.");
+        if (o.isArquivado()) throw new RegraException(HttpStatus.CONFLICT, "Orçamento arquivado.");
+        RegraException.conferirVersao(versao, o.getVersao());
+        Funil.exigir(o.getStatus(), EM_ATENDIMENTO);
         o.responsavel(u);
         o.primeiraResposta();
         mudar(o, u, EM_ATENDIMENTO, null);
@@ -227,17 +238,20 @@ public class OrcamentoService {
         return resposta(o, u);
     }
 
-    /** Envia a proposta pelo WhatsApp do cliente via Evolution (humanizado). Envio manual: o vendedor decide a hora. */
+    /** Envia a proposta pelo WhatsApp do cliente via Evolution (humanizado). Fora da transação para não prender o pool. */
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public Detalhe enviarWhatsapp(long id, Long versao) {
-        Usuario u = logado.usuario();
-        Orcamento o = operavel(id, versao, u);
-        if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Registre a proposta antes de enviar pelo WhatsApp.");
-        String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
-        if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
-        String texto = MensagemOrcamento.proposta(o.getCliente().getNome(), o.getItens(),
-                o.getValorProposta(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO));
-        enviarERegistrar(o.getCliente(), numero, texto);
-        return resposta(o, u);
+        DadosEnvio envio = tx.execute(s -> {
+            Usuario u = logado.usuario();
+            Orcamento o = operavel(id, versao, u);
+            if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Registre a proposta antes de enviar pelo WhatsApp.");
+            String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
+            if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
+            String texto = MensagemOrcamento.proposta(o.getCliente().getNome(), o.getItens(),
+                    o.getValorProposta(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO));
+            return new DadosEnvio(o.getCliente().getId(), numero, texto);
+        });
+        return enviarERegistrar(id, envio);
     }
 
     /** Dados de um follow-up de proposta parada, com a mensagem já pronta. */
@@ -259,15 +273,19 @@ public class OrcamentoService {
         return orcamentos.paraLembrar().stream().filter(o -> podeOperar(u, o)).map(LembreteDto::de).toList();
     }
 
-    /** Envia o follow-up curto da proposta pelo WhatsApp (diferente do envio da proposta cheia). */
+    /** Envia o follow-up curto da proposta pelo WhatsApp fora da transação (diferente do envio da proposta cheia). */
+    @Transactional(propagation = Propagation.NOT_SUPPORTED)
     public Detalhe enviarLembrete(long id, Long versao) {
-        Usuario u = logado.usuario();
-        Orcamento o = operavel(id, versao, u);
-        if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Este orçamento não tem proposta para lembrar.");
-        String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
-        if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
-        enviarERegistrar(o.getCliente(), numero, MensagemOrcamento.lembrete(o.getCliente().getNome(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO)));
-        return resposta(o, u);
+        DadosEnvio envio = tx.execute(s -> {
+            Usuario u = logado.usuario();
+            Orcamento o = operavel(id, versao, u);
+            if (o.getValorProposta() == null) throw new RegraException(HttpStatus.CONFLICT, "Este orçamento não tem proposta para lembrar.");
+            String numero = Whatsapp.normalizar(o.getCliente().getWhatsapp());
+            if (numero == null) throw new RegraException(HttpStatus.UNPROCESSABLE_ENTITY, "Cliente sem WhatsApp válido.");
+            String texto = MensagemOrcamento.lembrete(o.getCliente().getNome(), o.getValidadeProposta(), java.time.LocalTime.now(HorasUteis.FUSO));
+            return new DadosEnvio(o.getCliente().getId(), numero, texto);
+        });
+        return enviarERegistrar(id, envio);
     }
 
     /** Ajuste de valor e validade com a proposta na mesa: o valor anterior continua no histórico. */
@@ -370,10 +388,12 @@ public class OrcamentoService {
     }
 
     private Orcamento operavel(long id, Long versao, Usuario u) {
-        Orcamento o = buscar(id, versao);
+        Orcamento o = orcamentos.comCliente(id).orElseThrow(() -> new NaoEncontradoException("Orçamento não encontrado."));
         if (!podeOperar(u, o)) {
             throw new RegraException(HttpStatus.FORBIDDEN, o.getVendedor() == null ? "Assuma o orçamento antes de mexer nele." : NAO_E_SEU);
         }
+        if (o.isArquivado()) throw new RegraException(HttpStatus.CONFLICT, "Orçamento arquivado.");
+        RegraException.conferirVersao(versao, o.getVersao());
         return o;
     }
 
@@ -444,7 +464,7 @@ public class OrcamentoService {
         if (o.getStatus() == PROPOSTA_ENVIADA && o.getStatusDesde().isBefore(agora.minus(Duration.ofDays(cfg.getSemRespostaDias())))) {
             alertas.add(Alerta.SEM_RESPOSTA);
         }
-        if ((o.getStatus() == PROPOSTA_ENVIADA || o.getStatus() == NEGOCIACAO) && o.getValidadeProposta().isBefore(hoje)) {
+        if ((o.getStatus() == PROPOSTA_ENVIADA || o.getStatus() == NEGOCIACAO) && o.getValidadeProposta() != null && o.getValidadeProposta().isBefore(hoje)) {
             alertas.add(Alerta.PROPOSTA_VENCIDA);
         }
         return new Card(o.getId(), o.getPedido() == null ? null : o.getPedido().getId(), ClienteCard.de(o.getCliente()),

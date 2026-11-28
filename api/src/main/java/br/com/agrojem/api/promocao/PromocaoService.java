@@ -1,5 +1,6 @@
 package br.com.agrojem.api.promocao;
 
+import br.com.agrojem.api.comum.CampoInvalidoException;
 import br.com.agrojem.api.comum.ConteudoAlterado;
 import br.com.agrojem.api.comum.NaoEncontradoException;
 import br.com.agrojem.api.comum.RegraException;
@@ -8,6 +9,7 @@ import br.com.agrojem.api.produto.Produto;
 import br.com.agrojem.api.produto.ProdutoRepository;
 import br.com.agrojem.api.promocao.PromocaoDtos.PromocaoDto;
 import br.com.agrojem.api.promocao.PromocaoDtos.PromocaoForm;
+import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Comparator;
@@ -82,7 +84,7 @@ public class PromocaoService {
     /** Job diário (07:10 no horário da loja — com a API acordada no plano grátis): desativa vencidas e revalida o site. */
     @Scheduled(cron = "0 10 7 * * *", zone = "America/Fortaleza")
     public void virarODia() {
-        int desativadas = promocoes.desativarVencidas(hoje());
+        int desativadas = promocoes.desativarVencidas(hoje(), Instant.now());
         log.info("Virada do dia: {} promoção(ões) vencida(s) desativada(s).", desativadas);
         eventos.publishEvent(ConteudoAlterado.de("promocoes", "produtos"));
     }
@@ -113,7 +115,8 @@ public class PromocaoService {
             if (promocoes.existsBySlug(informado)) throw new RegraException(HttpStatus.CONFLICT, "Já existe uma promoção com o endereço \"" + informado + "\".");
             return informado;
         }
-        String base = Slugs.de(titulo);
+        String base = Slugs.de(titulo, 110);
+        if (base.isEmpty()) throw new CampoInvalidoException("slug", "informe um endereço válido");
         String slug = base;
         for (int i = 2; promocoes.existsBySlug(slug); i++) slug = base + "-" + i;
         return slug;

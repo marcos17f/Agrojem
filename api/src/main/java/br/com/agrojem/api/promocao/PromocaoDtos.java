@@ -27,7 +27,7 @@ public final class PromocaoDtos {
             @Pattern(regexp = "^$|^[a-z0-9]+(-[a-z0-9]+)*$", message = "use só letras minúsculas, números e hífen") @Size(max = 120) String slug,
             @NotBlank(message = "informe o título") @Size(max = 120, message = "no máximo 120 caracteres") String titulo,
             @NotBlank(message = "informe a descrição") @Size(max = 1000, message = "no máximo 1000 caracteres") String descricao,
-            @Pattern(regexp = "^$|^(/|https://).+", message = "endereço do banner inválido") @Size(max = 500) String banner,
+            @Pattern(regexp = "^$|^(/[^/]|https://).+", message = "endereço do banner inválido") @Size(max = 500) String banner,
             @NotBlank(message = "informe a condição (ex.: Kit com R$ 9.000 de desconto)") @Size(max = 200, message = "no máximo 200 caracteres") String condicao,
             @NotNull(message = "informe o início") LocalDate inicio,
             @NotNull(message = "informe o fim") LocalDate fim,

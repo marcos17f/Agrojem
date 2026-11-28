@@ -15,8 +15,8 @@ spring:
     open-in-view: false
     hibernate.ddl-auto: ${JPA_DDL_AUTO:validate}
   servlet.multipart:
-    max-file-size: ${IMAGEM_TAMANHO_MAXIMO:8MB}
-    max-request-size: ${IMAGEM_TAMANHO_MAXIMO:8MB}
+    max-file-size: ${IMAGENS_TAMANHO_MAXIMO:${IMAGEM_TAMANHO_MAXIMO:8MB}}
+    max-request-size: ${IMAGENS_TAMANHO_MAXIMO:${IMAGEM_TAMANHO_MAXIMO:8MB}}
   web.locale: pt_BR
   web.locale-resolver: fixed
   threads.virtual.enabled: true

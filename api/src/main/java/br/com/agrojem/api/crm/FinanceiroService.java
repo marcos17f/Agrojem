@@ -9,7 +9,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/** DRE simples do mês: receita das vendas ganhas menos as despesas lançadas. Só ADMIN (regra no SegurancaConfig). */
+/** DRE simples do mês: receita das vendas ganhas menos as despesas lançadas. ADMIN e FINANCEIRO (regra no SegurancaConfig). */
 @Service
 public class FinanceiroService {
     private final LancamentoRepository lancamentos;

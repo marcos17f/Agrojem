@@ -1,6 +1,7 @@
 package br.com.agrojem.api.imagem;
 
 import br.com.agrojem.api.comum.AppProps;
+import jakarta.annotation.PreDestroy;
 import java.net.URI;
 import java.util.concurrent.locks.ReentrantLock;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
@@ -53,5 +54,11 @@ class ArmazenamentoR2 implements ArmazenamentoImagens {
         cliente().putObject(PutObjectRequest.builder().bucket(bucket).key(caminho).contentType(contentType)
                         .cacheControl("public, max-age=31536000, immutable").build(),
                 RequestBody.fromBytes(conteudo));
+    }
+
+    @PreDestroy
+    void fechar() {
+        S3Client atual = s3;
+        if (atual != null) atual.close();
     }
 }

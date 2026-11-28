@@ -1,6 +1,7 @@
 package br.com.agrojem.api.produto;
 
 import br.com.agrojem.api.categoria.CategoriaRepository;
+import br.com.agrojem.api.comum.CampoInvalidoException;
 import br.com.agrojem.api.comum.ConteudoAlterado;
 import br.com.agrojem.api.comum.NaoEncontradoException;
 import br.com.agrojem.api.comum.RegraException;
@@ -147,7 +148,8 @@ public class ProdutoService {
             }
             return informado;
         }
-        String base = Slugs.de(nome);
+        String base = Slugs.de(nome, 110);
+        if (base.isEmpty()) throw new CampoInvalidoException("slug", "informe um endereço válido");
         String slug = base;
         for (int i = 2; produtos.existsBySlug(slug); i++) slug = base + "-" + i;
         return slug;

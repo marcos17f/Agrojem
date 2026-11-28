@@ -40,7 +40,7 @@ public class UsuarioController {
             @Size(max = 72, message = "no máximo 72 caracteres") String senha,
             @NotNull(message = "escolha o perfil") Perfil perfil,
             /** Obrigatório para VENDEDOR: as filas de orçamento que ele atende. */
-            Set<Frente> frentes,
+            Set<@NotNull Frente> frentes,
             boolean ativo) {}
 
     private final UsuarioRepository usuarios;
@@ -60,8 +60,11 @@ public class UsuarioController {
     @PostMapping("/v1/admin/usuarios")
     @ResponseStatus(HttpStatus.CREATED)
     public UsuarioDto criar(@Valid @RequestBody UsuarioForm form) {
-        if (form.senha() == null || form.senha().length() < 10) throw new RegraException(HttpStatus.BAD_REQUEST, "A senha precisa ter pelo menos 10 caracteres.");
-        if (usuarios.existsByEmailIgnoreCase(form.email())) throw new RegraException(HttpStatus.CONFLICT, "Já existe um usuário com esse e-mail.");
+        if (form.senha() == null || form.senha().isBlank() || form.senha().length() < 10) {
+            throw new RegraException(HttpStatus.BAD_REQUEST, "A senha precisa ter pelo menos 10 caracteres.");
+        }
+        String email = form.email().trim();
+        if (usuarios.existsByEmailIgnoreCase(email)) throw new RegraException(HttpStatus.CONFLICT, "Já existe um usuário com esse e-mail.");
         Usuario u = new Usuario();
         preencher(u, form);
         return UsuarioDto.de(usuarios.save(u));
@@ -70,17 +73,20 @@ public class UsuarioController {
     @PutMapping("/v1/admin/usuarios/{id}")
     public UsuarioDto editar(@PathVariable long id, @Valid @RequestBody UsuarioForm form) {
         Usuario u = usuarios.findById(id).orElseThrow(() -> new NaoEncontradoException("Usuário não encontrado."));
-        if (!u.getEmail().equalsIgnoreCase(form.email()) && usuarios.existsByEmailIgnoreCase(form.email())) {
+        String email = form.email().trim();
+        if (!u.getEmail().equalsIgnoreCase(email) && usuarios.existsByEmailIgnoreCase(email)) {
             throw new RegraException(HttpStatus.CONFLICT, "Já existe um usuário com esse e-mail.");
         }
         boolean deixaDeSerAdminAtivo = u.getPerfil() == Perfil.ADMIN && u.isAtivo() && (form.perfil() != Perfil.ADMIN || !form.ativo());
         if (deixaDeSerAdminAtivo && usuarios.travarAdminsAtivos().size() <= 1) {
             throw new RegraException(HttpStatus.CONFLICT, "Precisa existir pelo menos um administrador ativo.");
         }
-        if (form.senha() != null && !form.senha().isEmpty() && form.senha().length() < 10) {
+        if (form.senha() != null && !form.senha().isEmpty() && (form.senha().isBlank() || form.senha().length() < 10)) {
             throw new RegraException(HttpStatus.BAD_REQUEST, "A senha precisa ter pelo menos 10 caracteres.");
         }
+        boolean encerrar = (u.isAtivo() && !form.ativo()) || u.getPerfil() != form.perfil();
         preencher(u, form);
+        if (encerrar) u.encerrarSessoes(); // desativação ou troca de perfil invalida tokens antigos mesmo após reativar
         return UsuarioDto.de(u);
     }
 

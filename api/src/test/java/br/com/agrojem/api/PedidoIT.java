@@ -125,8 +125,17 @@ class PedidoIT extends TesteIntegracao {
         var porFrente = db.sql("select frente, status, vendedor_id is not null as com_vendedor from orcamento where pedido_id = ? order by frente").param(pedido).query().listOfRows();
         assertThat(porFrente.get(0)).containsEntry("frente", "DRONES").containsEntry("status", "EM_ATENDIMENTO").containsEntry("com_vendedor", true);
         assertThat(porFrente.get(1)).containsEntry("frente", "IRRIGACAO").containsEntry("status", "NOVO").containsEntry("com_vendedor", false);
+        // LGPD: cliente já existente não tem nome nem consentimento sobrescritos por formulário público anônimo
         var cliente = db.sql("select nome, aceita_promocoes, consentimento_canal from cliente where whatsapp = ?").param("55" + numero.replaceAll("\\D", "")).query().singleRow();
-        assertThat(cliente).containsEntry("nome", "Fazenda Boa Vista").containsEntry("aceita_promocoes", true).containsEntry("consentimento_canal", "site");
+        assertThat(cliente).containsEntry("nome", "Fazenda Boa Vista").containsEntry("aceita_promocoes", false);
+        assertThat(cliente.get("consentimento_canal")).isNull();
+
+        // cliente novo criado pelo site com aceite registra consentimento normalmente
+        String numeroNovo = numeroFicticio();
+        enviar(pedido(numeroNovo, "{\"slug\":\"dji-agras-t100\",\"quantidade\":1}").replace("\"aceitaPromocoes\":false", "\"aceitaPromocoes\":true"))
+                .andExpect(status().isCreated());
+        var novo = db.sql("select aceita_promocoes, consentimento_canal from cliente where whatsapp = ?").param("55" + numeroNovo.replaceAll("\\D", "")).query().singleRow();
+        assertThat(novo).containsEntry("aceita_promocoes", true).containsEntry("consentimento_canal", "site");
     }
 
     @Test

@@ -10,6 +10,7 @@ import java.util.Arrays;
 import java.util.Iterator;
 import java.util.List;
 import java.util.UUID;
+import java.util.concurrent.Semaphore;
 import javax.imageio.ImageIO;
 import javax.imageio.ImageReader;
 import javax.imageio.stream.ImageInputStream;
@@ -32,6 +33,8 @@ public class ImagemController {
     private static final int LARGURA_MAXIMA = 2400;
     // evita "bomba" de descompressão (ex.: PNG minúsculo de 50.000 x 50.000). 25 MP = câmeras de 24 MP; 4 bytes/pixel cabem nos 512 MB do Render
     private static final long PIXELS_MAXIMOS = 25_000_000L;
+    // com virtual threads e 512 MB de RAM, limita decodificações simultâneas para não estourar heap
+    private final Semaphore concorrencia = new Semaphore(2);
 
     private final ArmazenamentoImagens armazenamento;
     private final String urlPublica;
@@ -50,19 +53,29 @@ public class ImagemController {
         if (tipo.equals("webp")) conferirDimensoesWebp(bytes);
         else conferirDimensoes(bytes);
 
-        ImmutableImage original;
-        try {
-            original = ImmutableImage.loader().fromBytes(bytes);
-        } catch (IOException | RuntimeException e) {
-            throw new RegraException(HttpStatus.BAD_REQUEST, "Não foi possível ler a foto. O arquivo pode estar corrompido.");
-        }
-        if ((long) original.width * original.height > PIXELS_MAXIMOS) throw new RegraException(HttpStatus.BAD_REQUEST, "A foto tem resolução grande demais.");
-
         String nome = UUID.randomUUID() + ".webp";
-        WebpWriter webp = WebpWriter.DEFAULT.withQ(78);
-        armazenamento.salvar("uploads/" + nome, reduzir(original, LARGURA_MAXIMA).bytes(webp), "image/webp");
-        for (int largura : LARGURAS) {
-            armazenamento.salvar("uploads/_w" + largura + "/" + nome, reduzir(original, largura).bytes(webp), "image/webp");
+        try {
+            concorrencia.acquire();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            throw new RegraException(HttpStatus.SERVICE_UNAVAILABLE, "Envio interrompido. Tente novamente.");
+        }
+        try {
+            ImmutableImage original;
+            try {
+                original = ImmutableImage.loader().fromBytes(bytes);
+            } catch (IOException | RuntimeException e) {
+                throw new RegraException(HttpStatus.BAD_REQUEST, "Não foi possível ler a foto. O arquivo pode estar corrompido.");
+            }
+            if ((long) original.width * original.height > PIXELS_MAXIMOS) throw new RegraException(HttpStatus.BAD_REQUEST, "A foto tem resolução grande demais.");
+
+            WebpWriter webp = WebpWriter.DEFAULT.withQ(78);
+            armazenamento.salvar("uploads/" + nome, reduzir(original, LARGURA_MAXIMA).bytes(webp), "image/webp");
+            for (int largura : LARGURAS) {
+                armazenamento.salvar("uploads/_w" + largura + "/" + nome, reduzir(original, largura).bytes(webp), "image/webp");
+            }
+        } finally {
+            concorrencia.release();
         }
         return new ImagemDto(urlPublica + "/uploads/" + nome);
     }
@@ -106,7 +119,7 @@ public class ImagemController {
     }
 
     /** Lê só o cabeçalho (largura x altura) antes de decodificar a imagem inteira. */
-    private static void conferirDimensoes(byte[] bytes) throws IOException {
+    private static void conferirDimensoes(byte[] bytes) {
         try (ImageInputStream in = ImageIO.createImageInputStream(new ByteArrayInputStream(bytes))) {
             Iterator<ImageReader> leitores = ImageIO.getImageReaders(in);
             if (!leitores.hasNext()) throw new RegraException(HttpStatus.BAD_REQUEST, "Não foi possível ler a foto.");
@@ -119,6 +132,10 @@ public class ImagemController {
             } finally {
                 leitor.dispose();
             }
+        } catch (RegraException e) {
+            throw e;
+        } catch (IOException | RuntimeException e) {
+            throw new RegraException(HttpStatus.BAD_REQUEST, "Não foi possível ler a foto. O arquivo pode estar corrompido.");
         }
     }
 }

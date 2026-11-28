@@ -2,6 +2,7 @@ package br.com.agrojem.api.categoria;
 
 import br.com.agrojem.api.categoria.CategoriaDtos.CategoriaDto;
 import br.com.agrojem.api.categoria.CategoriaDtos.CategoriaForm;
+import br.com.agrojem.api.comum.CampoInvalidoException;
 import br.com.agrojem.api.comum.ConteudoAlterado;
 import br.com.agrojem.api.comum.NaoEncontradoException;
 import br.com.agrojem.api.comum.RegraException;
@@ -44,7 +45,8 @@ public class CategoriaController {
     @PostMapping("/v1/admin/categorias")
     @ResponseStatus(HttpStatus.CREATED)
     public CategoriaDto criar(@Valid @RequestBody CategoriaForm form) {
-        String slug = form.slug() == null || form.slug().isBlank() ? Slugs.de(form.nome()) : form.slug();
+        String slug = form.slug() == null || form.slug().isBlank() ? Slugs.de(form.nome(), 60) : form.slug();
+        if (slug.isEmpty()) throw new CampoInvalidoException("slug", "informe um endereço válido");
         if (categorias.existsById(slug)) throw new RegraException(HttpStatus.CONFLICT, "Já existe uma categoria com o slug \"" + slug + "\".");
         Categoria c = new Categoria(slug);
         preencher(c, form);

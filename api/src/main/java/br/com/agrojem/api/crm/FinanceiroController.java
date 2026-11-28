@@ -23,7 +23,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Financeiro do mês: DRE simples + despesas. Só ADMIN (regra no SegurancaConfig). */
+/** Financeiro do mês: DRE simples + despesas. ADMIN e FINANCEIRO (regra no SegurancaConfig). */
 @RestController
 @RequestMapping("/v1/admin/financeiro")
 public class FinanceiroController {

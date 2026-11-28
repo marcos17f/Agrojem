@@ -39,11 +39,16 @@ public class RetencaoCrm {
                               or o.status not in (br.com.agrojem.api.crm.StatusOrcamento.NOVO, br.com.agrojem.api.crm.StatusOrcamento.PERDIDO)))""",
                         Cliente.class)
                 .setParameter("corte", corte).getResultList();
-        for (Cliente c : alvos) {
-            em.createQuery("update Orcamento o set o.arquivado = true where o.cliente = :c").setParameter("c", c).executeUpdate();
-            c.anonimizar();
+        if (!alvos.isEmpty()) {
+            em.createQuery("update Orcamento o set o.arquivado = true, o.observacao = null where o.cliente in :alvos")
+                    .setParameter("alvos", alvos).executeUpdate();
+            em.createQuery("update Compromisso cp set cp.observacao = null where cp.cliente in :alvos")
+                    .setParameter("alvos", alvos).executeUpdate();
+            em.createQuery("delete from MensagemWhatsapp m where m.cliente in :alvos")
+                    .setParameter("alvos", alvos).executeUpdate();
+            for (Cliente c : alvos) c.anonimizar();
+            log.info("Retenção do CRM: {} cliente(s) anonimizado(s).", alvos.size());
         }
-        if (!alvos.isEmpty()) log.info("Retenção do CRM: {} cliente(s) anonimizado(s).", alvos.size());
         return alvos.size();
     }
 }

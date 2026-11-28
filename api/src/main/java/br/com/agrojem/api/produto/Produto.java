@@ -38,7 +38,7 @@ public class Produto {
     @Embeddable
     public record Foto(
             @NotBlank(message = "foto sem endereço")
-            @Pattern(regexp = "^(/|https://).+", message = "endereço de foto inválido") @Size(max = 500) String url,
+            @Pattern(regexp = "^(/[^/]|https://).+", message = "endereço de foto inválido") @Size(max = 500) String url,
             @NotBlank(message = "descreva a foto (texto alternativo)") @Size(max = 200, message = "no máximo 200 caracteres") String alt) {}
 
     @Id
@@ -107,7 +107,8 @@ public class Produto {
     Produto copia(String novoSlug, int novaOrdem) {
         Produto p = new Produto();
         p.slug = novoSlug;
-        p.nome = nome + " (cópia)";
+        String sufixo = " (cópia)";
+        p.nome = (nome.length() + sufixo.length() <= 120 ? nome : nome.substring(0, 120 - sufixo.length()).trim()) + sufixo;
         p.categoriaSlug = categoriaSlug;
         p.divisao = divisao;
         p.marca = marca;

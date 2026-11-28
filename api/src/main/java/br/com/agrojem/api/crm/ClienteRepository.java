@@ -10,6 +10,10 @@ import org.springframework.data.repository.query.Param;
 public interface ClienteRepository extends JpaRepository<Cliente, Long> {
     Optional<Cliente> findByWhatsapp(String whatsapp);
 
+    /** Serializa criação/atualização concorrente por número de WhatsApp até o fim da transação. */
+    @Query(nativeQuery = true, value = "select pg_advisory_xact_lock(hashtext(:whatsapp))::text")
+    String travarPorWhatsapp(@Param("whatsapp") String whatsapp);
+
     /** Público das campanhas: quem aceitou receber promoções e não foi arquivado (LGPD). */
     List<Cliente> findByAceitaPromocoesTrueAndArquivadoFalse();
 

@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Objects;
 import java.util.Set;
 
 public final class ClienteDtos {
@@ -56,8 +57,8 @@ public final class ClienteDtos {
                     c.isAceitaPromocoes(), c.getConsentimentoEm(), c.getConsentimentoCanal(), c.isArquivado(),
                     c.getCriadoEm(), c.getVersao(), carteira,
                     orcamentos.stream().map(OrcamentoDtos.OrcamentoResumo::de).toList(),
-                    ganhos.stream().map(Orcamento::getValorFinal).reduce(BigDecimal.ZERO, BigDecimal::add),
-                    ganhos.stream().map(Orcamento::getFechadoEm).max(Instant::compareTo).orElse(null));
+                    ganhos.stream().map(Orcamento::getValorFinal).filter(Objects::nonNull).reduce(BigDecimal.ZERO, BigDecimal::add),
+                    ganhos.stream().map(Orcamento::getFechadoEm).filter(Objects::nonNull).max(Instant::compareTo).orElse(null));
         }
     }
 
