@@ -55,22 +55,21 @@ public class NavController {
             return new BadgesDto(0, 0, 0);
         }
         LocalDate hoje = LocalDate.now(HorasUteis.FUSO);
-        Instant inicioMes = hoje.withDayOfMonth(1).atStartOfDay(HorasUteis.FUSO).toInstant();
         Instant inicioHoje = hoje.atStartOfDay(HorasUteis.FUSO).toInstant();
         Instant fimHoje = hoje.plusDays(1).atStartOfDay(HorasUteis.FUSO).toInstant();
 
-        long funilAbertos = orcamentos.quadro(inicioMes).stream()
-                .filter(o -> o.getStatus().aberto() && OrcamentoService.podeVer(u, o))
-                .count();
+        boolean gestor = Logado.admin(u);
+        long funilAbertos = gestor
+                ? orcamentos.contarAbertosAdmin()
+                : u.getFrentes().isEmpty()
+                        ? orcamentos.contarAbertosProprios(u.getId())
+                        : orcamentos.contarAbertosVendedor(u.getId(), u.getFrentes());
 
-        long agendaHoje = compromissos.porStatus(Compromisso.Status.AGENDADO).stream()
-                .filter(c -> !c.getQuando().isBefore(inicioHoje) && c.getQuando().isBefore(fimHoje))
-                .filter(c -> Logado.admin(u) || c.getVendedor() == null || c.getVendedor().getId().equals(u.getId()))
-                .count();
+        long agendaHoje = gestor
+                ? compromissos.contarAgendadosAdmin(inicioHoje, fimHoje)
+                : compromissos.contarAgendadosVendedor(u.getId(), inicioHoje, fimHoje);
 
-        long conversasNaoLidas = mensagens.conversas(Logado.admin(u) ? 0 : u.getId()).stream()
-                .mapToLong(MensagemWhatsappRepository.ConversaView::getNaoLidas)
-                .sum();
+        long conversasNaoLidas = mensagens.contarNaoLidas(gestor ? 0 : u.getId());
 
         return new BadgesDto(funilAbertos, agendaHoje, conversasNaoLidas);
     }
@@ -78,6 +77,12 @@ public class NavController {
     @PostMapping("/telemetria")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     public void registrarClique(@Valid @RequestBody NavClickForm form) {
-        log.info("nav_click itemId={} userRole={} timestamp={}", form.itemId(), form.userRole(), form.timestamp());
+        // perfil vem da sessão autenticada e campos são sanitizados contra log injection (CRLF)
+        Perfil perfil = logado.usuario().getPerfil();
+        log.info("nav_click itemId={} userRole={} timestamp={}", limparLog(form.itemId()), perfil, limparLog(form.timestamp()));
+    }
+
+    private static String limparLog(String s) {
+        return s.replaceAll("[\\r\\n\\t]", "_");
     }
 }

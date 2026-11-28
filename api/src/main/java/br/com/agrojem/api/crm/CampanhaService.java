@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionOperations;
 
 /**
  * Campanhas de WhatsApp. LGPD: só para quem aceitou promoções. Anti-ban: o agendador envia uma por vez,
@@ -32,6 +33,7 @@ public class CampanhaService {
     private final ConfiguracaoCrmRepository configuracoes;
     private final MensagemWhatsappRepository mensagensWhatsapp;
     private final EvolutionService evolution;
+    private final TransactionOperations tx;
     private final int limiteDia;
 
     /**
@@ -40,15 +42,19 @@ public class CampanhaService {
      */
     private final AtomicBoolean podeTerCampanhaAtiva = new AtomicBoolean(true);
 
+    private record EnvioPendente(long campanhaId, long destinatarioId, long clienteId, String numero, String mensagem) {}
+
     CampanhaService(CampanhaRepository campanhas, CampanhaDestinatarioRepository destinatarios, ClienteRepository clientes,
                     ConfiguracaoCrmRepository configuracoes, MensagemWhatsappRepository mensagensWhatsapp,
-                    EvolutionService evolution, @Value("${app.campanhas-limite-dia:200}") int limiteDia) {
+                    EvolutionService evolution, TransactionOperations tx,
+                    @Value("${app.campanhas-limite-dia:200}") int limiteDia) {
         this.campanhas = campanhas;
         this.destinatarios = destinatarios;
         this.clientes = clientes;
         this.configuracoes = configuracoes;
         this.mensagensWhatsapp = mensagensWhatsapp;
         this.evolution = evolution;
+        this.tx = tx;
         this.limiteDia = limiteDia;
     }
 
@@ -81,46 +87,56 @@ public class CampanhaService {
         return c;
     }
 
-    /** Agendador anti-ban: no máximo uma mensagem por ciclo, só no expediente, respeitando intervalo e teto do dia. */
+    /**
+     * Agendador anti-ban: no máximo uma mensagem por ciclo, só no expediente, respeitando intervalo e teto do dia.
+     * Sem @Transactional aqui: evita abrir conexão/transação no Postgres quando ocioso e mantém a chamada HTTP da
+     * Evolution fora da transação (protege o pool de 5 conexões e evita loop de reenvio em rollback).
+     */
     @Scheduled(fixedDelay = 5_000)
-    @Transactional
     public void rodar() {
         if (!podeTerCampanhaAtiva.get()) return;
+        EnvioPendente pendente = tx.execute(s -> reservarProximo());
+        if (pendente == null) return;
+        try {
+            String waId = evolution.enviarTexto(pendente.numero(), pendente.mensagem());
+            tx.executeWithoutResult(s -> {
+                mensagensWhatsapp.registrarSeNovo(pendente.clienteId(), false, pendente.mensagem(),
+                        ConversaService.truncar(waId, 128), true, Instant.now());
+                campanhas.incrementarEnviados(pendente.campanhaId());
+            });
+        } catch (RuntimeException e) {
+            log.warn("Campanha {} falhou no cliente {}: {}", pendente.campanhaId(), pendente.clienteId(), e.toString());
+            tx.executeWithoutResult(s -> destinatarios.findById(pendente.destinatarioId()).ifPresent(d -> d.falhar(e.getMessage())));
+        }
+    }
+
+    /** Seleciona e reserva o próximo destinatário em transação curta, antes de chamar a Evolution. */
+    private EnvioPendente reservarProximo() {
         if (!campanhas.existsByStatus(StatusCampanha.ENVIANDO)) {
             podeTerCampanhaAtiva.set(false);
-            return;
+            return null;
         }
         Instant agora = Instant.now();
-        if (!HorasUteis.dentroDoExpediente(agora, configuracoes.atual().getExpediente())) return;
+        if (!HorasUteis.dentroDoExpediente(agora, configuracoes.atual().getExpediente())) return null;
         Campanha c = campanhas.proximaParaEnviar(agora, Limit.of(1)).orElse(null);
-        if (c == null) return;
-        if (destinatarios.countByEnviadaEmGreaterThanEqual(inicioDoDia()) >= limiteDia) return; // teto do dia: espera amanhã
+        if (c == null) return null;
+        if (destinatarios.countByEnviadaEmGreaterThanEqualAndErroIsNull(inicioDoDia()) >= limiteDia) return null; // teto do dia: espera amanhã
         CampanhaDestinatario d = destinatarios.proximoPendente(c.getId(), Limit.of(1)).orElse(null);
         if (d == null) {
             c.concluir();
             campanhas.flush();
             if (!campanhas.existsByStatus(StatusCampanha.ENVIANDO)) podeTerCampanhaAtiva.set(false);
-            return;
+            return null;
         }
         Cliente cl = d.getCliente();
-        String numero = cl.isAceitaPromocoes() ? Whatsapp.normalizar(cl.getWhatsapp()) : null; // confere o consentimento na hora
-        try {
-            if (numero == null) {
-                d.falhar("sem WhatsApp válido ou saiu da lista");
-            } else {
-                String mensagem = montar(c.getTexto(), cl.getNome());
-                String waId = evolution.enviarTexto(numero, mensagem);
-                if (waId == null || !mensagensWhatsapp.existsByWaId(waId)) {
-                    mensagensWhatsapp.save(new MensagemWhatsapp(cl, false, mensagem, waId, true));
-                }
-                d.enviada();
-                c.contarEnviado();
-            }
-        } catch (RuntimeException e) {
-            log.warn("Campanha {} falhou no cliente {}: {}", c.getId(), cl.getId(), e.toString());
-            d.falhar(e.getMessage());
-        }
+        String numero = !cl.isArquivado() && cl.isAceitaPromocoes() ? Whatsapp.normalizar(cl.getWhatsapp()) : null; // confere LGPD/arquivado na hora
         c.agendarProximo(gap());
+        if (numero == null) {
+            d.falhar("sem WhatsApp válido ou saiu da lista");
+            return null;
+        }
+        d.enviada(); // reserva o registro na fila antes de sair da transação (não reenvia em loop se algo falhar depois)
+        return new EnvioPendente(c.getId(), d.getId(), cl.getId(), numero, montar(c.getTexto(), cl.getNome()));
     }
 
     private static Instant inicioDoDia() {

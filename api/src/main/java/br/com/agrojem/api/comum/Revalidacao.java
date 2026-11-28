@@ -1,8 +1,11 @@
 package br.com.agrojem.api.comum;
 
+import java.net.http.HttpClient;
+import java.time.Duration;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.event.TransactionPhase;
@@ -20,7 +23,9 @@ public class Revalidacao {
     private final String segredo;
 
     public Revalidacao(AppProps props, RestClient.Builder builder) {
-        this.http = builder.baseUrl(props.siteUrl()).build();
+        var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
+        factory.setReadTimeout(Duration.ofSeconds(10));
+        this.http = builder.baseUrl(props.siteUrl()).requestFactory(factory).build();
         this.segredo = props.revalidateSecret();
     }
 

@@ -19,6 +19,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.jdbc.core.simple.JdbcClient;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -65,6 +66,7 @@ public class EventoController {
     }
 
     @GetMapping("/v1/admin/metricas")
+    @Transactional(readOnly = true)
     public Metricas metricas(@RequestParam(defaultValue = "30") int dias) {
         Timestamp desde = desdeInstant(dias);
         String filtro = " from evento_clique where ocorrido_em >= ? ";
@@ -84,20 +86,25 @@ public class EventoController {
 
     /** CSV com ";" e BOM: abre certo no Excel em português. */
     @GetMapping("/v1/admin/metricas.csv")
+    @Transactional(readOnly = true)
     public ResponseEntity<byte[]> csv(@RequestParam(defaultValue = "30") int dias) {
-        StringBuilder csv = new StringBuilder("\uFEFFdia;origem;setor;produtos;cliques\n");
-        db.sql("select dia, origem, setor, produtos, count(*) as cliques from (select to_char(" + DIA + ", 'YYYY-MM-DD') as dia, origem, "
+        String conteudo = db.sql("select dia, origem, setor, produtos, count(*) as cliques from (select to_char(" + DIA + ", 'YYYY-MM-DD') as dia, origem, "
                         + "coalesce(setor, '') as setor, coalesce((select string_agg(v, ',') from jsonb_array_elements_text(produtos) v), '') as produtos "
                         + "from evento_clique where ocorrido_em >= ?) t group by 1, 2, 3, 4 order by 1, 2, 3, 4")
                 .param(desdeInstant(dias))
-                .query((rs, n) -> csv.append(rs.getString("dia")).append(';').append(rs.getString("origem")).append(';')
-                        .append(rs.getString("setor")).append(';').append(rs.getString("produtos"))
-                        .append(';').append(rs.getLong("cliques")).append('\n'))
-                .list();
+                .query(rs -> {
+                    StringBuilder csv = new StringBuilder("\uFEFFdia;origem;setor;produtos;cliques\n");
+                    while (rs.next()) {
+                        csv.append(rs.getString("dia")).append(';').append(rs.getString("origem")).append(';')
+                                .append(rs.getString("setor")).append(';').append(rs.getString("produtos"))
+                                .append(';').append(rs.getLong("cliques")).append('\n');
+                    }
+                    return csv.toString();
+                });
         return ResponseEntity.ok()
                 .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"cliques-whatsapp-" + periodo(dias) + "-dias.csv\"")
-                .body(csv.toString().getBytes(StandardCharsets.UTF_8));
+                .body(conteudo.getBytes(StandardCharsets.UTF_8));
     }
 
     private List<Contagem> contar(String coluna, String filtro, Timestamp desde) {

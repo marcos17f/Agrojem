@@ -14,7 +14,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-/** Campanhas de WhatsApp. Só ADMIN (regra no SegurancaConfig). O envio é feito aos poucos pelo agendador. */
+/** Campanhas de WhatsApp. ADMIN e GERENTE (regra no SegurancaConfig). O envio é feito aos poucos pelo agendador. */
 @RestController
 @RequestMapping("/v1/admin/crm/campanhas")
 public class CampanhaController {

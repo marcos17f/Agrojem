@@ -2,10 +2,13 @@ package br.com.agrojem.api.crm;
 
 import br.com.agrojem.api.comum.RegraException;
 import com.fasterxml.jackson.databind.JsonNode;
+import java.net.http.HttpClient;
+import java.time.Duration;
 import java.util.Map;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
 
@@ -18,7 +21,13 @@ public class EvolutionService {
 
     EvolutionService(EvolutionProps props, RestClient.Builder builder) {
         this.props = props;
-        this.http = props.url() != null && !props.url().isBlank() ? builder.baseUrl(props.url()).build() : null;
+        if (props.url() != null && !props.url().isBlank()) {
+            var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
+            factory.setReadTimeout(Duration.ofSeconds(20)); // cobre delayDigitando (até 8 s) + latência da Evolution
+            this.http = builder.baseUrl(props.url()).requestFactory(factory).build();
+        } else {
+            this.http = null;
+        }
     }
 
     public boolean configurado() {
@@ -47,6 +56,7 @@ public class EvolutionService {
                     .retrieve().body(JsonNode.class);
             return resposta == null ? null : resposta.path("key").path("id").asText(null);
         } catch (RuntimeException e) {
+            log.warn("Falha ao enviar mensagem na Evolution: {}", e.toString());
             throw new RegraException(HttpStatus.BAD_GATEWAY, "Não consegui enviar pelo WhatsApp agora. Tente novamente.");
         }
     }

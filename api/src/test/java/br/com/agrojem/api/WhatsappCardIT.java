@@ -60,4 +60,15 @@ class WhatsappCardIT extends TesteIntegracao {
 
         assertThat(db.sql("select count(*) from cliente where whatsapp = ?").param(n).query(Long.class).single()).isZero();
     }
+
+    @Test
+    void waIdDuplicadoNoWebhookNaoLancaErroNemDuplicaMensagem() throws Exception {
+        String n = numero();
+        String waId = "DUP-" + n;
+        mensagem(n, waId, "quero um orçamento de pivô");
+        mensagem(n, waId, "quero um orçamento de pivô");
+
+        assertThat(db.sql("select count(*) from mensagem_whatsapp where wa_id = ?").param(waId).query(Long.class).single()).isEqualTo(1L);
+        assertThat(cards(n).get("total")).isEqualTo(1L);
+    }
 }

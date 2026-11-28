@@ -1,5 +1,6 @@
 package br.com.agrojem.api.crm;
 
+import java.time.Instant;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
@@ -12,4 +13,17 @@ public interface CompromissoRepository extends JpaRepository<Compromisso, Long> 
             join fetch c.cliente left join fetch c.vendedor left join fetch c.orcamento
             where c.status = :status order by c.quando""")
     List<Compromisso> porStatus(@Param("status") Compromisso.Status status);
+
+    @Query("""
+            select count(c) from Compromisso c
+            where c.status = br.com.agrojem.api.crm.Compromisso$Status.AGENDADO
+              and c.quando >= :inicio and c.quando < :fim""")
+    long contarAgendadosAdmin(@Param("inicio") Instant inicio, @Param("fim") Instant fim);
+
+    @Query("""
+            select count(c) from Compromisso c left join c.vendedor v join c.cliente cl left join cl.vendedor cv
+            where c.status = br.com.agrojem.api.crm.Compromisso$Status.AGENDADO
+              and c.quando >= :inicio and c.quando < :fim
+              and (v.id = :vendedorId or (v is null and (cv is null or cv.id = :vendedorId)))""")
+    long contarAgendadosVendedor(@Param("vendedorId") long vendedorId, @Param("inicio") Instant inicio, @Param("fim") Instant fim);
 }

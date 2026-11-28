@@ -2,6 +2,9 @@ package br.com.agrojem.api.crm;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyBoolean;
+import static org.mockito.ArgumentMatchers.anyLong;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
@@ -11,7 +14,11 @@ import br.com.agrojem.api.crm.ConversaService.Recebida;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import java.util.Optional;
+import java.util.concurrent.atomic.AtomicBoolean;
 import org.junit.jupiter.api.Test;
+import org.springframework.transaction.TransactionStatus;
+import org.springframework.transaction.support.TransactionCallback;
+import org.springframework.transaction.support.TransactionOperations;
 
 /** Extração do payload MESSAGES_UPSERT: pega texto/número/nome e ignora o que não deve virar conversa. */
 class ConversaServiceTest {
@@ -82,7 +89,7 @@ class ConversaServiceTest {
         MensagemWhatsappRepository mensagens = mock(MensagemWhatsappRepository.class);
         ConversaService servico = new ConversaService(
                 mensagens, mock(ClienteService.class), mock(EvolutionService.class), new EvolutionProps("", "", ""), mock(Logado.class),
-                mock(OrcamentoService.class));
+                mock(OrcamentoService.class), TransactionOperations.withoutTransaction());
 
         servico.limparTudo();
 
@@ -121,10 +128,11 @@ class ConversaServiceTest {
 
     private Montagem montar() {
         MensagemWhatsappRepository mensagens = mock(MensagemWhatsappRepository.class);
+        when(mensagens.registrarSeNovo(anyLong(), anyBoolean(), any(), any(), anyBoolean(), any())).thenReturn(1);
         ClienteService clientes = mock(ClienteService.class);
         OrcamentoService orcamentos = mock(OrcamentoService.class);
         var servico = new ConversaService(mensagens, clientes, mock(EvolutionService.class),
-                new EvolutionProps("", "chave", "agrojem"), mock(Logado.class), orcamentos);
+                new EvolutionProps("", "chave", "agrojem"), mock(Logado.class), orcamentos, TransactionOperations.withoutTransaction());
         return new Montagem(servico, mensagens, clientes, orcamentos);
     }
 
@@ -150,7 +158,7 @@ class ConversaServiceTest {
         m.servico.receber(webhook("oi, tudo bem?"));
 
         verify(m.clientes, never()).deWhatsapp(any(), any());
-        verify(m.mensagens, never()).save(any());
+        verify(m.mensagens, never()).registrarSeNovo(anyLong(), anyBoolean(), any(), any(), anyBoolean(), any());
         verify(m.orcamentos, never()).abrirDoWhatsapp(any(), any(), any());
     }
 
@@ -159,11 +167,12 @@ class ConversaServiceTest {
         var m = montar();
         when(m.clientes.porWhatsapp("5586981640402")).thenReturn(Optional.empty());
         Cliente maria = mock(Cliente.class);
+        when(maria.getId()).thenReturn(42L);
         when(m.clientes.deWhatsapp("5586981640402", "Maria")).thenReturn(maria);
 
         m.servico.receber(webhook("quero um orçamento de drone"));
 
-        verify(m.mensagens).save(any(MensagemWhatsapp.class));
+        verify(m.mensagens).registrarSeNovo(eq(42L), eq(true), eq("quero um orçamento de drone"), eq("W1"), eq(false), any());
         verify(m.orcamentos).abrirDoWhatsapp(maria, Frente.DRONES, "quero um orçamento de drone");
     }
 
@@ -171,13 +180,79 @@ class ConversaServiceTest {
     void clienteExistenteQueDizSairPerdeOConsentimento() throws Exception {
         var m = montar();
         Cliente maria = mock(Cliente.class);
+        when(maria.getId()).thenReturn(42L);
         when(m.clientes.porWhatsapp("5586981640402")).thenReturn(Optional.of(maria));
         when(m.clientes.deWhatsapp("5586981640402", "Maria")).thenReturn(maria);
 
         m.servico.receber(webhook("Sair."));
 
-        verify(m.mensagens).save(any(MensagemWhatsapp.class));
+        verify(m.mensagens).registrarSeNovo(eq(42L), eq(true), eq("Sair."), eq("W1"), eq(false), any());
         verify(maria).consentimento(false, "whatsapp");
         verify(m.orcamentos, never()).abrirDoWhatsapp(any(), any(), any());
+    }
+
+    @Test
+    void webhookIgnoraEventosQueNaoSaoMessagesUpsertETruncaWaId() throws Exception {
+        assertThat(ConversaService.eventoPermitido(json.readTree("{\"event\":\"messages.upsert\"}"))).isTrue();
+        assertThat(ConversaService.eventoPermitido(json.readTree("{\"event\":\"MESSAGES_UPSERT\"}"))).isTrue();
+        assertThat(ConversaService.eventoPermitido(json.readTree("{}"))).isTrue();
+        assertThat(ConversaService.eventoPermitido(json.readTree("{\"event\":\"messages.update\"}"))).isFalse();
+        assertThat(ConversaService.eventoPermitido(json.readTree("{\"event\":\"connection.update\"}"))).isFalse();
+
+        String longo = "x".repeat(200);
+        var r = extrair("""
+                {"key":{"remoteJid":"558681640402@s.whatsapp.net","fromMe":false,"id":"%s"},
+                 "message":{"conversation":"oi"}}""".formatted(longo));
+        assertThat(r).isPresent();
+        assertThat(r.get().waId()).hasSize(128);
+    }
+
+    @Test
+    void responderChamaEvolutionForaDaTransacaoEToleraWaIdDuplicadoSemExcecao() {
+        MensagemWhatsappRepository mensagens = mock(MensagemWhatsappRepository.class);
+        ClienteService clientes = mock(ClienteService.class);
+        EvolutionService evolution = mock(EvolutionService.class);
+        Logado logado = mock(Logado.class);
+        Cliente c = new Cliente("Produtor", "5589981350004", "Bom Jesus", Origem.SITE);
+        when(clientes.visivel(eq(7L), any())).thenReturn(c);
+        when(mensagens.registrarSeNovo(anyLong(), anyBoolean(), any(), any(), anyBoolean(), any())).thenReturn(0); // eco já gravou
+
+        AtomicBoolean emTransacao = new AtomicBoolean(false);
+        TransactionOperations tx = new TransactionOperations() {
+            @Override
+            public <T> T execute(TransactionCallback<T> action) {
+                emTransacao.set(true);
+                try {
+                    return action.doInTransaction(mock(TransactionStatus.class));
+                } finally {
+                    emTransacao.set(false);
+                }
+            }
+        };
+        when(evolution.enviarTexto("5589981350004", "Olá!")).thenAnswer(inv -> {
+            assertThat(emTransacao.get()).as("Evolution não pode rodar dentro de transação").isFalse();
+            return "WA-ECO-1";
+        });
+
+        ConversaService servico = new ConversaService(mensagens, clientes, evolution,
+                new EvolutionProps("", "chave", "agrojem"), logado, mock(OrcamentoService.class), tx);
+        servico.responder(7L, "Olá!");
+
+        verify(mensagens).registrarSeNovo(eq(7L), eq(false), eq("Olá!"), eq("WA-ECO-1"), eq(true), any());
+    }
+
+    @Test
+    void webhookComWaIdDuplicadoNoInsertIdempotenteNaoAbreCardNemMudaConsentimento() throws Exception {
+        var m = montar();
+        when(m.mensagens.registrarSeNovo(anyLong(), anyBoolean(), any(), any(), anyBoolean(), any())).thenReturn(0);
+        Cliente maria = mock(Cliente.class);
+        when(maria.getId()).thenReturn(42L);
+        when(m.clientes.porWhatsapp("5586981640402")).thenReturn(Optional.of(maria));
+        when(m.clientes.deWhatsapp("5586981640402", "Maria")).thenReturn(maria);
+
+        m.servico.receber(webhook("quero orçamento de drone"));
+
+        verify(m.orcamentos, never()).abrirDoWhatsapp(any(), any(), any());
+        verify(maria, never()).consentimento(anyBoolean(), any());
     }
 }

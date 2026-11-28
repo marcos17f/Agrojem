@@ -37,6 +37,26 @@ public interface OrcamentoRepository extends JpaRepository<Orcamento, Long> {
     /** O cliente já tem card em andamento? (fechado = Ganho/Perdido). */
     boolean existsByClienteIdAndArquivadoFalseAndStatusNotIn(Long clienteId, java.util.Collection<StatusOrcamento> fechados);
 
+    @Query("""
+            select count(o) from Orcamento o
+            where o.arquivado = false
+              and o.status not in (br.com.agrojem.api.crm.StatusOrcamento.GANHO, br.com.agrojem.api.crm.StatusOrcamento.PERDIDO)""")
+    long contarAbertosAdmin();
+
+    @Query("""
+            select count(o) from Orcamento o
+            where o.arquivado = false
+              and o.status not in (br.com.agrojem.api.crm.StatusOrcamento.GANHO, br.com.agrojem.api.crm.StatusOrcamento.PERDIDO)
+              and (o.vendedor.id = :vendedorId or (o.vendedor is null and o.frente in :frentes))""")
+    long contarAbertosVendedor(@Param("vendedorId") long vendedorId, @Param("frentes") java.util.Collection<Frente> frentes);
+
+    @Query("""
+            select count(o) from Orcamento o
+            where o.arquivado = false
+              and o.status not in (br.com.agrojem.api.crm.StatusOrcamento.GANHO, br.com.agrojem.api.crm.StatusOrcamento.PERDIDO)
+              and o.vendedor.id = :vendedorId""")
+    long contarAbertosProprios(@Param("vendedorId") long vendedorId);
+
     /** Receita e nº de vendas ganhas no período [inicio, fim) (evita dupla contagem às 00:00 do dia 1º). */
     @Query("""
             select coalesce(sum(o.valorFinal), 0) as receita, count(o) as vendas from Orcamento o

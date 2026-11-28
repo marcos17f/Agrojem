@@ -43,5 +43,6 @@ public class CampanhaDestinatario {
         erro = motivo == null ? "falha" : motivo.substring(0, Math.min(200, motivo.length()));
     }
 
+    public Long getId() { return id; }
     public Cliente getCliente() { return cliente; }
 }

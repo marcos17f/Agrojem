@@ -16,6 +16,7 @@ import jakarta.persistence.PrePersist;
 import java.time.Instant;
 import java.util.EnumSet;
 import java.util.Set;
+import org.hibernate.annotations.BatchSize;
 
 @Entity
 public class Usuario {
@@ -35,11 +36,12 @@ public class Usuario {
 
     private boolean ativo = true;
 
-    /** Frentes que o vendedor atende (EAGER: conjunto pequeno, lido fora de transação na sessão). */
+    /** Frentes que o vendedor atende (EAGER: conjunto pequeno, lido fora de transação na sessão; @BatchSize evita N+1). */
     @ElementCollection(fetch = FetchType.EAGER)
     @CollectionTable(name = "usuario_frente", joinColumns = @JoinColumn(name = "usuario_id"))
     @Column(name = "frente")
     @Enumerated(EnumType.STRING)
+    @BatchSize(size = 50)
     private Set<Frente> frentes = EnumSet.noneOf(Frente.class);
 
     /** Tokens emitidos antes disso não valem mais (troca de senha/perfil, desativação). */
