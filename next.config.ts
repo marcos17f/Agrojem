@@ -7,7 +7,8 @@ const nextConfig: NextConfig = {
   images: { loader: "custom", loaderFile: "./src/lib/imagem-loader.ts", deviceSizes: [640, 1080, 1920], imageSizes: [320] },
   // em desenvolvimento as fotos enviadas ficam na API (armazenamento local); em produção vêm direto do R2
   async rewrites() {
-    return [{ source: "/imagens/:caminho*", destination: `${process.env.API_URL ?? "http://localhost:8080"}/imagens/:caminho*` }];
+    const api = (process.env.API_URL ?? "http://localhost:8080").replace(/\/$/, "");
+    return [{ source: "/imagens/:caminho*", destination: `${api}/imagens/:caminho*` }];
   },
   async headers() {
     return [

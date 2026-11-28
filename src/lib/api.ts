@@ -18,7 +18,11 @@ const REDE_DE_SEGURANCA = 3600;
 export async function buscarApi<T>(caminho: string, tag: TagCache, reserva: T): Promise<T> {
   if (!API_URL) return reserva;
   try {
-    const r = await fetch(`${API_URL}${caminho}`, { cache: "force-cache", next: { tags: [tag], revalidate: REDE_DE_SEGURANCA } });
+    const r = await fetch(`${API_URL}${caminho}`, {
+      cache: "force-cache",
+      next: { tags: [tag], revalidate: REDE_DE_SEGURANCA },
+      signal: AbortSignal.timeout(10_000),
+    });
     if (!r.ok) throw new Error(`API respondeu ${r.status} em ${caminho}`);
     return (await r.json()) as T;
   } catch (erro) {

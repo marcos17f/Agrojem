@@ -33,6 +33,7 @@ jobs:
           node-version: "22"
           cache: npm
       - run: npm ci
+      - run: npm test
       - run: npm run lint
       - run: npx tsc --noEmit
       # sem API_URL o build usa os dados de reserva (src/lib/produtos.ts e site.ts)

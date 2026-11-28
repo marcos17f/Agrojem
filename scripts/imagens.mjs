@@ -13,10 +13,15 @@ for (const pasta of PASTAS) {
   for (const nome of fs.readdirSync(pasta)) {
     if (!/\.(webp|jpe?g|png)$/i.test(nome)) continue;
     const origem = path.join(pasta, nome);
+    const origemMtime = fs.statSync(origem).mtimeMs;
+    const pendentes = LARGURAS.map((w) => ({
+      w,
+      destino: path.join(pasta, `_w${w}`, nome.replace(/\.(jpe?g|png)$/i, ".webp")),
+    })).filter(({ destino }) => !fs.existsSync(destino) || fs.statSync(destino).mtimeMs < origemMtime);
+    if (pendentes.length === 0) continue;
     const { width } = await sharp(origem).metadata();
-    for (const w of LARGURAS) {
-      const destino = path.join(pasta, `_w${w}`, nome.replace(/\.(jpe?g|png)$/i, ".webp"));
-      if (fs.existsSync(destino) && fs.statSync(destino).mtimeMs >= fs.statSync(origem).mtimeMs) continue;
+    if (!width) continue;
+    for (const { w, destino } of pendentes) {
       fs.mkdirSync(path.dirname(destino), { recursive: true });
       // nunca amplia: se a original é menor que a largura pedida, salva no tamanho original
       await sharp(origem).resize({ width: Math.min(w, width), withoutEnlargement: true }).webp({ quality: 78 }).toFile(destino);

@@ -47,9 +47,16 @@ async function repassar(req: Request, { params }: Contexto) {
   }
 
   const volta = new Headers();
-  for (const nome of ["content-type", "content-disposition", "set-cookie"]) {
+  for (const nome of ["content-type", "content-disposition"]) {
     const valor = resposta.headers.get(nome);
     if (valor) volta.set(nome, valor);
+  }
+  const cookies = typeof resposta.headers.getSetCookie === "function" ? resposta.headers.getSetCookie() : [];
+  if (cookies.length > 0) {
+    for (const c of cookies) volta.append("set-cookie", c);
+  } else {
+    const sc = resposta.headers.get("set-cookie");
+    if (sc) volta.set("set-cookie", sc);
   }
   return new Response(resposta.body, { status: resposta.status, headers: volta });
 }
