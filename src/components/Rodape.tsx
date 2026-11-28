@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BotaoCookies } from "./BotaoCookies";
 import { Icone } from "./Icone";
 import { Logo } from "./Logo";
 import { carregarSite } from "@/lib/loja";
@@ -25,6 +26,7 @@ export async function Rodape() {
             <li><Link className="hover:text-white" href="/produtos/">Catálogo de produtos</Link></li>
             <li><Link className="hover:text-white" href="/orcamento/">Meu orçamento</Link></li>
             <li><Link className="hover:text-white" href="/contato/">Contato e localização</Link></li>
+            <li><Link className="hover:text-white" href="/privacidade/">Política de privacidade</Link></li>
           </ul>
         </div>
 
@@ -63,9 +65,12 @@ export async function Rodape() {
         </div>
       </div>
       <div className="border-t border-white/10">
-        <div className="container-site flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:justify-between">
+        <div className="container-site flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {site.nomeCompleto}. Bom Jesus – PI.</p>
-          <p>DJI e Agras são marcas da SZ DJI Technology. Revenda autorizada.</p>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <BotaoCookies />
+            <span>DJI e Agras são marcas da SZ DJI Technology. Revenda autorizada.</span>
+          </div>
         </div>
       </div>
     </footer>

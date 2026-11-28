@@ -1,6 +1,7 @@
 "use client";
 
 import { GoogleAnalytics } from "@next/third-parties/google";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { EVENTO_CONSENTIMENTO, lerConsentimento, salvarConsentimento, type Consentimento } from "@/lib/metricas";
@@ -17,7 +18,7 @@ export function BannerCookies() {
 
   useEffect(() => {
     setEscolha(lerConsentimento());
-    const ouvir = (e: Event) => setEscolha((e as CustomEvent<Consentimento>).detail);
+    const ouvir = (e: Event) => setEscolha((e as CustomEvent<Consentimento | null>).detail);
     window.addEventListener(EVENTO_CONSENTIMENTO, ouvir);
     return () => window.removeEventListener(EVENTO_CONSENTIMENTO, ouvir);
   }, []);
@@ -29,7 +30,10 @@ export function BannerCookies() {
         <div role="region" aria-label="Aviso de cookies" className="fixed inset-x-3 bottom-3 z-[60] mx-auto max-w-2xl rounded-3xl bg-mata p-5 text-sm text-white shadow-2xl shadow-black/30 sm:bottom-6">
           <p>
             Usamos cookies do Google Analytics para entender quais páginas e produtos interessam mais e melhorar o site.
-            Eles só são ativados se você aceitar. Seu orçamento continua salvo só no seu aparelho.
+            Eles só são ativados se você aceitar. Seu orçamento continua salvo só no seu aparelho.{" "}
+            <Link href="/privacidade/" className="font-semibold text-broto underline hover:text-white">
+              Política de privacidade
+            </Link>.
           </p>
           <div className="mt-4 flex flex-wrap gap-2">
             <button type="button" className="btn-broto !py-2.5" onClick={() => salvarConsentimento("aceito")}>Aceitar</button>

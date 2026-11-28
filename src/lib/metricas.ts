@@ -26,6 +26,15 @@ export function salvarConsentimento(v: Consentimento) {
   window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMENTO, { detail: v }));
 }
 
+export function reabrirConsentimento() {
+  try {
+    localStorage.removeItem(CHAVE);
+  } catch {
+    /* sem storage */
+  }
+  window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMENTO, { detail: null }));
+}
+
 /**
  * Evento whatsapp_click em dois lugares:
  * 1) contagem própria na API (sem cookie e sem dado pessoal, por isso não depende do consentimento);
