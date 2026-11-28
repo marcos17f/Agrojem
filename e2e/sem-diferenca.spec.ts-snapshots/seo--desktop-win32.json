@@ -11,14 +11,14 @@
     "<meta name=\"theme-color\" content=\"#0b2a19\">",
     "<meta name=\"twitter:card\" content=\"summary_large_image\">",
     "<meta name=\"twitter:description\" content=\"Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos agrícolas e eucalipto tratado em Bom Jesus (PI). Revenda autorizada DJI Agriculture e Senninger.\">",
-    "<meta name=\"twitter:image\" content=\"https://agrojem.abase89.com.br/og.jpg\">",
+    "<meta name=\"twitter:image\" content=\"https://agrojemmultigraos.com.br/og.jpg\">",
     "<meta name=\"twitter:image:alt\" content=\"Fachada da loja Agrojem e Multigrãos Irrigação em Bom Jesus (PI)\">",
     "<meta name=\"twitter:image:height\" content=\"630\">",
     "<meta name=\"twitter:image:width\" content=\"1200\">",
     "<meta name=\"twitter:title\" content=\"Agrojem &amp; Multigrãos | Drones DJI e Irrigação em Bom Jesus – PI\">",
     "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">",
     "<meta property=\"og:description\" content=\"Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos agrícolas e eucalipto tratado em Bom Jesus (PI). Revenda autorizada DJI Agriculture e Senninger.\">",
-    "<meta property=\"og:image\" content=\"https://agrojem.abase89.com.br/og.jpg\">",
+    "<meta property=\"og:image\" content=\"https://agrojemmultigraos.com.br/og.jpg\">",
     "<meta property=\"og:image:alt\" content=\"Fachada da loja Agrojem e Multigrãos Irrigação em Bom Jesus (PI)\">",
     "<meta property=\"og:image:height\" content=\"630\">",
     "<meta property=\"og:image:width\" content=\"1200\">",
@@ -26,10 +26,10 @@
     "<meta property=\"og:site_name\" content=\"Agrojem &amp; Multigrãos\">",
     "<meta property=\"og:title\" content=\"Agrojem &amp; Multigrãos | Drones DJI e Irrigação em Bom Jesus – PI\">",
     "<meta property=\"og:type\" content=\"website\">",
-    "<meta property=\"og:url\" content=\"https://agrojem.abase89.com.br/\">"
+    "<meta property=\"og:url\" content=\"https://agrojemmultigraos.com.br/\">"
   ],
   "links": [
-    "<link rel=\"canonical\" href=\"https://agrojem.abase89.com.br/\">",
+    "<link rel=\"canonical\" href=\"https://agrojemmultigraos.com.br/\">",
     "<link rel=\"icon\" href=\"/icon.svg\" type=\"image/svg+xml\" sizes=\"any\">",
     "<link rel=\"manifest\" href=\"/manifest.webmanifest\">"
   ],
@@ -86,7 +86,7 @@
         "Store",
         "LocalBusiness"
       ],
-      "@id": "https://agrojem.abase89.com.br/#loja",
+      "@id": "https://agrojemmultigraos.com.br/#loja",
       "name": "Agrojem Gurguéia Vale & Multigrãos Irrigação",
       "alternateName": [
         "Agrojem Gurguéia Vale",
@@ -94,9 +94,9 @@
         "Multigrãos Irrigação"
       ],
       "description": "Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos agrícolas e eucalipto tratado em Bom Jesus (PI). Revenda autorizada DJI Agriculture e Senninger.",
-      "url": "https://agrojem.abase89.com.br",
-      "image": "https://agrojem.abase89.com.br/img/loja-agrojem-multigraos-bom-jesus.webp",
-      "logo": "https://agrojem.abase89.com.br/icon.svg",
+      "url": "https://agrojemmultigraos.com.br",
+      "image": "https://agrojemmultigraos.com.br/img/loja-agrojem-multigraos-bom-jesus.webp",
+      "logo": "https://agrojemmultigraos.com.br/icon.svg",
       "telephone": "+5589981350004",
       "priceRange": "$$",
       "address": {

@@ -29,9 +29,9 @@ services:
       - key: SPRINGDOC_SWAGGER_UI_ENABLED
         value: "false"
       - key: SITE_URL
-        value: https://agrojem.abase89.com.br
+        value: https://agrojemmultigraos.com.br
       - key: CORS_ORIGENS
-        value: https://agrojem.abase89.com.br,https://agrojem.vercel.app
+        value: https://agrojemmultigraos.com.br,https://www.agrojemmultigraos.com.br,https://agrojem.abase89.com.br,https://agrojem.vercel.app
       - key: JWT_SEGREDO
         generateValue: true
       - key: IP_SEGREDO

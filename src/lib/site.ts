@@ -13,7 +13,7 @@ export const site = {
   slogan: "Do projeto de irrigação ao drone no campo.",
   descricao:
     "Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos agrícolas e eucalipto tratado em Bom Jesus (PI). Revenda autorizada DJI Agriculture e Senninger.",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://agrojem.abase89.com.br",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://agrojemmultigraos.com.br",
   whatsapp: "5589981350004",
   telefoneExibicao: "(89) 98135-0004",
   instagram: {

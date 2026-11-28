@@ -106,7 +106,7 @@ export function FormProduto({ id }: { id?: string }) {
         <Campo rotulo="Nome" erro={erros.nome}>
           <input value={form.nome} onChange={(e) => mudarNome(e.target.value)} className="campo" maxLength={120} />
         </Campo>
-        <Campo rotulo="Endereço da página" erro={erros.slug} ajuda={`agrojem.abase89.com.br/produtos/${form.slug || "…"}/ — gerado pelo nome; mude só se precisar.`}>
+        <Campo rotulo="Endereço da página" erro={erros.slug} ajuda={`agrojemmultigraos.com.br/produtos/${form.slug || "…"}/ — gerado pelo nome; mude só se precisar.`}>
           <input value={form.slug} onChange={(e) => { setSlugManual(true); mudar("slug", e.target.value); }} className="campo font-mono" />
         </Campo>
         <div className="grid gap-4 sm:grid-cols-3">
