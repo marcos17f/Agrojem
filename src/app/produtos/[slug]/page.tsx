@@ -1,8 +1,8 @@
-import Image from "next/image";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
 import { BotaoAdicionar } from "@/components/BotaoAdicionar";
 import { CardProduto } from "@/components/CardProduto";
+import { GaleriaProduto } from "@/components/GaleriaProduto";
 import { Icone } from "@/components/Icone";
 import { JsonLd } from "@/components/JsonLd";
 import { PaginaDrone } from "@/components/PaginaDrone";
@@ -26,8 +26,8 @@ export async function generateMetadata({ params }: Props) {
   const p = await buscarProduto((await params).slug);
   if (!p) return {};
   return meta({
-    titulo: p.metaTitulo ?? `${p.nome} em Bom Jesus (PI)`,
-    descricao: p.metaDescricao ?? `${p.resumo} ${p.marca}. Orçamento rápido pelo WhatsApp na Agrojem & Multigrãos.`,
+    titulo: p.metaTitulo?.trim() || `${p.nome} em Bom Jesus (PI)`,
+    descricao: p.metaDescricao?.trim() || `${p.resumo} ${p.marca}. Orçamento rápido pelo WhatsApp na Agrojem & Multigrãos.`,
     caminho: `/produtos/${p.slug}/`,
     imagem: p.imagem,
   });
@@ -62,19 +62,7 @@ export default async function ProdutoPage({ params }: Props) {
       </section>
 
       <article className="container-site grid gap-12 py-14 lg:grid-cols-2">
-        <div className={`relative aspect-[4/3] self-start overflow-hidden rounded-[2rem] ${azul ? "bg-gradient-to-br from-anil to-agua" : "bg-gradient-to-br from-mata to-folha"}`}>
-          {p.imagem ? (
-            <Image src={p.imagem} alt={`${p.nome} – ${p.marca}`} fill priority sizes="(min-width:1024px) 50vw, 100vw" className={p.imagem.endsWith(".png") ? "object-contain p-10 drop-shadow-[0_24px_30px_rgba(0,0,0,.45)]" : "object-cover"} />
-          ) : (
-            <div className="grid h-full place-items-center"><Icone nome={p.icone} className="size-40 text-white/85" /></div>
-          )}
-          {p.selo && <span className="absolute top-5 left-5 rounded-full bg-broto px-4 py-1.5 text-xs font-extrabold text-mata uppercase">{p.selo}</span>}
-          {p.credito && (
-            <a href={p.credito.fonte} target="_blank" rel="noopener" className="absolute right-4 bottom-3 rounded-full bg-black/50 px-3 py-1 text-[11px] text-white/80 hover:text-white">
-              Foto: {p.credito.autor} · {p.credito.licenca}
-            </a>
-          )}
-        </div>
+        <GaleriaProduto nome={p.nome} marca={p.marca} azul={azul} icone={p.icone} imagem={p.imagem} fotos={p.fotos} selo={p.selo} credito={p.credito} />
 
         <div className="space-y-6">
           <p className={`rotulo ${azul ? "text-anil" : "text-folha"}`}>{cats[p.categoria]?.nome} · {p.marca}</p>

@@ -45,6 +45,7 @@ export function ListaOrcamento() {
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (enviando) return;
     const d = new FormData(e.currentTarget);
     const nome = String(d.get("nome") ?? "").trim();
     const cidade = String(d.get("cidade") ?? "").trim();
@@ -65,6 +66,11 @@ export function ListaOrcamento() {
     setEnviando(false);
     const recusados = pedido?.recusados ?? [];
     const enviados = itens.filter((i) => !recusados.includes(i.slug));
+    if (enviados.length === 0) {
+      aba?.close();
+      setErro("Os produtos da sua lista saíram do catálogo. Adicione outro item para enviar o orçamento.");
+      return;
+    }
     const linhas = [
       pedido?.numero ? `*Pedido de orçamento nº ${pedido.numero}* 🧾` : `*Pedido de orçamento pelo site* 🧾`,
       ``,

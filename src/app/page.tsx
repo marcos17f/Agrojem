@@ -46,6 +46,7 @@ export default async function Home() {
 
   return (
     <>
+      <h1 className="sr-only">Agrojem &amp; Multigrãos — Drones Agrícolas DJI e Irrigação em Bom Jesus (PI)</h1>
       {/* ───────── HERO (carrossel) ───────── */}
       <HeroCarrossel
         slides={[
@@ -86,9 +87,9 @@ export default async function Home() {
         <p className="rotulo animate-subir text-broto">
           <Icone nome="pin" className="size-4" /> Bom Jesus · Sul do Piauí
         </p>
-        <h1 className="titulo animate-subir text-6xl [animation-delay:80ms] sm:text-7xl lg:text-8xl">
+        <p className="titulo animate-subir text-6xl [animation-delay:80ms] sm:text-7xl lg:text-8xl">
           Do projeto de irrigação <span className="text-broto">ao drone</span> no campo
-        </h1>
+        </p>
         <p className="animate-subir max-w-xl text-lg text-white/80 [animation-delay:160ms]">
           Drones agrícolas DJI Agras, peças e assistência, materiais e projetos de irrigação, insumos e eucalipto tratado.
           Duas marcas, uma loja só.

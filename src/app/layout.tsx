@@ -3,9 +3,10 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/anton/400.css";
 import "@fontsource-variable/manrope";
 import "./globals.css";
+import { BotaoWhatsFlutuante } from "@/components/BotaoWhatsFlutuante";
 import { Cabecalho } from "@/components/Cabecalho";
 import { Rodape } from "@/components/Rodape";
-import { BotaoWhatsFlutuante } from "@/components/BotaoWhatsFlutuante";
+import { ShellSite } from "@/components/ShellSite";
 import { OrcamentoProvider } from "@/components/OrcamentoProvider";
 import { LojaProvider } from "@/components/LojaProvider";
 import { BannerCookies } from "@/components/BannerCookies";
@@ -62,15 +63,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   return (
     <html lang="pt-BR">
       <body>
-        <a href="#conteudo" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-white focus:px-4 focus:py-2">
-          Pular para o conteúdo
-        </a>
         <LojaProvider whatsapp={loja.whatsapp} temPromocao={promocoes.length > 0}>
         <OrcamentoProvider>
-          <Cabecalho />
-          <main id="conteudo">{children}</main>
-          <Rodape />
-          <BotaoWhatsFlutuante />
+          <ShellSite cabecalho={<Cabecalho />} rodape={<Rodape />} flutuante={<BotaoWhatsFlutuante />}>
+            {children}
+          </ShellSite>
         </OrcamentoProvider>
         </LojaProvider>
         <JsonLd dados={jsonLdLoja(loja)} />

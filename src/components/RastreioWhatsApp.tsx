@@ -15,6 +15,7 @@ const SETORES = new Set<string>(["drones", "irrigacao", "geral"]);
 export function RastreioWhatsApp() {
   useEffect(() => {
     function aoClicar(e: MouseEvent) {
+      if (window.location.pathname.startsWith("/admin")) return; // cliques internos da equipe não são leads do site
       const link = e.target instanceof Element ? e.target.closest<HTMLAnchorElement>('a[href^="https://wa.me/"]') : null;
       if (!link) return;
       const { origem, setor, produtos } = link.dataset;

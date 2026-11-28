@@ -30,11 +30,20 @@ export function OrcamentoProvider({ children }: { children: ReactNode }) {
   const [itens, setItens] = useState<ItemOrcamento[]>([]);
   const [carregado, setCarregado] = useState(false);
 
-  // Lê o que o cliente já tinha montado (localStorage pode falhar em aba anônima, por isso o try).
+  // Lê o que o cliente já tinha montado (localStorage pode falhar ou conter dado corrompido).
   useEffect(() => {
     try {
       const salvo = localStorage.getItem(CHAVE);
-      if (salvo) setItens(JSON.parse(salvo) as ItemOrcamento[]);
+      const lido: unknown = salvo ? JSON.parse(salvo) : null;
+      if (Array.isArray(lido)) {
+        const validos = lido.filter(
+          (i): i is ItemOrcamento =>
+            !!i && typeof i === "object" && typeof (i as ItemOrcamento).slug === "string" &&
+            typeof (i as ItemOrcamento).nome === "string" && typeof (i as ItemOrcamento).qtd === "number" &&
+            Number.isFinite((i as ItemOrcamento).qtd) && (i as ItemOrcamento).qtd >= 1,
+        );
+        setItens(validos);
+      }
     } catch {
       /* segue sem persistência */
     }

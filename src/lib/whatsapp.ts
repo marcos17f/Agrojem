@@ -40,8 +40,12 @@ export function dadosClique({ origem, setor, produtos }: CliqueWhatsApp) {
 
 /** Descobre o setor pela saudação do link (links antigos sem data-setor). */
 export function setorDoLink(href: string): Setor | undefined {
-  const texto = decodeURIComponent(href.split("?text=")[1] ?? "");
-  return (Object.keys(saudacoes) as Setor[]).find((s) => saudacoes[s] === texto);
+  try {
+    const texto = decodeURIComponent(href.split("?text=")[1] ?? "");
+    return (Object.keys(saudacoes) as Setor[]).find((s) => saudacoes[s] === texto);
+  } catch {
+    return undefined;
+  }
 }
 
 /** Setor de atendimento de um produto: irrigação (Multigrãos), drones/peças ou geral (insumos, madeira). */
