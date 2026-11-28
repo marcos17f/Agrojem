@@ -52,7 +52,7 @@ export default function UsuariosAdmin() {
 
   return (
     <>
-      <Titulo titulo="Usuários" texto="Administrador: tudo. Editor: produtos, categorias e promoções. Vendedor: funil e clientes das frentes dele." />
+      <Titulo titulo="Usuários" texto="Administrador: tudo. Gerente: funil, equipe, catálogo e relatórios. Vendedor: funil e clientes das frentes dele. Financeiro: caixa e relatórios. Editor: produtos, categorias e promoções." />
       <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
         <ul className="space-y-3">
           {lista.map((u) => (

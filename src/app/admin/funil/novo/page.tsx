@@ -7,7 +7,7 @@ import { Icone } from "@/components/Icone";
 import { Campo, Titulo, usePainel } from "../../_componentes/Painel";
 import { api, ErroApi, mensagemDe } from "../../_lib/api";
 import { errosDe, esquemaCliente, esquemaNovoOrcamento } from "../../_lib/esquemas";
-import { FRENTES, LISTA_FRENTES, ORIGENS, ORIGENS_PAINEL, telefone, type ClienteResumo, type Detalhe, type Frente, type Item, type Origem, type Vendedor } from "../../_lib/crm";
+import { ehGestor, FRENTES, LISTA_FRENTES, ORIGENS, ORIGENS_PAINEL, telefone, type ClienteResumo, type Detalhe, type Frente, type Item, type Origem, type Vendedor } from "../../_lib/crm";
 import type { CategoriaAdmin, ProdutoAdmin } from "../../_lib/tipos";
 
 type NovoCliente = { nome: string; whatsapp: string; cidade: string; uf: string };
@@ -31,7 +31,7 @@ export default function NovoOrcamento() {
   const [vendedores, setVendedores] = useState<Vendedor[]>([]);
   const [erros, setErros] = useState<Record<string, string>>({});
   const [salvando, setSalvando] = useState(false);
-  const admin = sessao?.perfil === "ADMIN";
+  const admin = ehGestor(sessao?.perfil);
 
   useEffect(() => {
     Promise.all([api<ProdutoAdmin[]>("/admin/produtos"), api<CategoriaAdmin[]>("/admin/categorias")])
@@ -103,7 +103,7 @@ export default function NovoOrcamento() {
     }
   }
 
-  const vendedoresDaFrente = vendedores.filter((v) => !frente || v.perfil === "ADMIN" || v.frentes.includes(frente));
+  const vendedoresDaFrente = vendedores.filter((v) => !frente || ehGestor(v.perfil) || v.frentes.includes(frente));
 
   return (
     <>

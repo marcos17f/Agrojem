@@ -8,7 +8,7 @@ import { LISTA_FRENTES } from "./crm";
 const slug = z.string().regex(/^$|^[a-z0-9]+(-[a-z0-9]+)*$/, "use só letras minúsculas, números e hífen").max(120);
 const texto = (rotulo: string, max: number) => z.string().trim().min(1, `informe ${rotulo}`).max(max, `no máximo ${max} caracteres`);
 const opcional = (max: number) => z.string().trim().max(max, `no máximo ${max} caracteres`);
-const urlFoto = z.string().regex(/^(\/|https:\/\/).+/, "endereço de foto inválido").max(500);
+const urlFoto = z.string().regex(/^(\/(?!\/)|https:\/\/).+/, "endereço de foto inválido").max(500);
 
 export const ICONES = ["drone", "bateria", "helice", "bico", "controle", "aspersor", "cano", "gota", "relogio", "gado", "bomba", "semente", "tora", "folha", "software"] as const;
 
@@ -98,7 +98,7 @@ export type UsuarioForm = z.infer<typeof esquemaUsuario>;
 const dinheiro = (rotulo: string) =>
   z.number({ message: `informe ${rotulo}` }).refine((v) => Number.isFinite(v), `informe ${rotulo}`)
     .refine((v) => v > 0, "o valor precisa ser maior que zero")
-    .refine((v) => Math.round(v * 100) === v * 100, "valor com até 2 casas decimais");
+    .refine((v) => Math.abs(v * 100 - Math.round(v * 100)) < 1e-6, "valor com até 2 casas decimais");
 const data = (mensagem: string) => z.string().regex(/^\d{4}-\d{2}-\d{2}$/, mensagem);
 
 export const esquemaProposta = z.object({ valor: dinheiro("o valor total"), validade: data("informe a validade") });

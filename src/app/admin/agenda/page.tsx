@@ -18,6 +18,7 @@ const TIPOS: Record<Tipo, string> = { VISITA: "Visita técnica", ENTREGA: "Entre
 export default function Agenda() {
   const { avisar, confirmar } = usePainel();
   const [lista, setLista] = useState<Compromisso[] | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
   const [clientes, setClientes] = useState<ClienteResumo[]>([]);
   const [form, setForm] = useState({ clienteId: "", tipo: "VISITA" as Tipo, quando: "", observacao: "" });
@@ -25,17 +26,30 @@ export default function Agenda() {
   const [salvando, setSalvando] = useState(false);
 
   const carregar = useCallback(() => {
-    api<Compromisso[]>("/admin/crm/agenda").then(setLista).catch((e) => avisar(mensagemDe(e), "erro"));
+    setErroCarga(null);
+    api<Compromisso[]>("/admin/crm/agenda")
+      .then(setLista)
+      .catch((e) => {
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [avisar]);
   useEffect(() => { carregar(); }, [carregar]);
 
   useEffect(() => {
-    if (busca.trim().length < 2) { setClientes([]); return; }
+    if (form.clienteId || busca.trim().length < 2) { setClientes([]); return; }
+    const ctrl = new AbortController();
     const t = setTimeout(() => {
-      api<ClienteResumo[]>(`/admin/crm/clientes?busca=${encodeURIComponent(busca)}`).then(setClientes).catch(() => {});
+      api<ClienteResumo[]>(`/admin/crm/clientes?busca=${encodeURIComponent(busca)}`, { signal: ctrl.signal })
+        .then((dados) => { if (!ctrl.signal.aborted) setClientes(dados); })
+        .catch(() => {});
     }, 300);
-    return () => clearTimeout(t);
-  }, [busca]);
+    return () => {
+      clearTimeout(t);
+      ctrl.abort();
+    };
+  }, [busca, form.clienteId]);
 
   async function agendar(e: FormEvent) {
     e.preventDefault();
@@ -105,7 +119,16 @@ export default function Agenda() {
         </form>
 
         <section className="space-y-3">
-          {lista === null && <p className="text-tinta/60">Carregando…</p>}
+          {lista === null && (
+            erroCarga ? (
+              <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+                <p className="font-bold text-red-700">{erroCarga}</p>
+                <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+              </div>
+            ) : (
+              <p className="text-tinta/60">Carregando…</p>
+            )
+          )}
           {lista?.length === 0 && <p className="rounded-3xl bg-white p-6 text-sm text-tinta/60 ring-1 ring-mata/10">Nada agendado. 👍</p>}
           {lista?.map((c) => (
             <article key={c.id} className="rounded-3xl bg-white p-5 ring-1 ring-mata/10">

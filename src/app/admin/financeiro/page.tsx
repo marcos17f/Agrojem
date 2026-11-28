@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { Campo, Titulo, usePainel } from "../_componentes/Painel";
 import { api, ErroApi, mensagemDe } from "../_lib/api";
 import { dataBr, diaLoja, lerReais, reais } from "../_lib/crm";
@@ -17,14 +17,38 @@ export default function Financeiro() {
   const { sessao, avisar, confirmar } = usePainel();
   const [mes, setMes] = useState(hojeMes);
   const [dados, setDados] = useState<Painel | null>(null);
+  const [carregando, setCarregando] = useState(true);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [form, setForm] = useState(() => ({ descricao: "", valor: "", tipo: "VARIAVEL" as Tipo, data: diaLoja() }));
   const [erros, setErros] = useState<Record<string, string>>({});
   const [salvando, setSalvando] = useState(false);
+  const ctrlRef = useRef<AbortController | null>(null);
 
   const carregar = useCallback(() => {
-    api<Painel>(`/admin/financeiro?mes=${mes}`).then(setDados).catch((e) => avisar(mensagemDe(e), "erro"));
+    ctrlRef.current?.abort();
+    const ctrl = new AbortController();
+    ctrlRef.current = ctrl;
+    setCarregando(true);
+    setErroCarga(null);
+    api<Painel>(`/admin/financeiro?mes=${mes}`, { signal: ctrl.signal })
+      .then((p) => {
+        if (!ctrl.signal.aborted) {
+          setDados(p);
+          setCarregando(false);
+        }
+      })
+      .catch((e) => {
+        if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        setCarregando(false);
+        avisar(msg, "erro");
+      });
   }, [mes, avisar]);
-  useEffect(() => { carregar(); }, [carregar]);
+  useEffect(() => {
+    carregar();
+    return () => ctrlRef.current?.abort();
+  }, [carregar]);
 
   if (sessao && sessao.perfil !== "ADMIN" && sessao.perfil !== "FINANCEIRO") {
     return <p className="text-tinta/60">Só administradores e o financeiro veem esta área.</p>;
@@ -66,11 +90,20 @@ export default function Financeiro() {
   return (
     <>
       <Titulo titulo="Financeiro & Caixa" texto="Receita das vendas ganhas no mês menos as despesas lançadas.">
-        <input type="month" value={mes} onChange={(e) => setMes(e.target.value)} className="campo !w-auto" />
+        <input type="month" value={mes} onChange={(e) => setMes(e.target.value)} aria-label="Mês de referência" className="campo !w-auto" />
       </Titulo>
 
+      {erroCarga && !dados && (
+        <div role="alert" className="mb-6 max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+          <p className="font-bold text-red-700">{erroCarga}</p>
+          <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+        </div>
+      )}
+
+      {carregando && <p className="mb-4 text-sm text-tinta/60">Carregando dados do mês…</p>}
+
       {r && (
-        <section className="mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
+        <section className={`mb-6 grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5 ${carregando ? "opacity-60" : ""}`}>
           <Tile rotulo="Receita (vendas)" valor={reais(r.receita)} />
           <Tile rotulo="Despesas" valor={reais(r.despesas)} sub={`Fixas ${reais(r.despesasFixas)} · Var. ${reais(r.despesasVariaveis)}`} />
           <Tile rotulo={r.lucro >= 0 ? "Lucro" : "Prejuízo"} valor={reais(r.lucro)} destaque={r.lucro >= 0 ? "verde" : "vermelho"} />

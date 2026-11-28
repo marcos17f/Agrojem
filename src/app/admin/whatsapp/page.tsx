@@ -17,11 +17,19 @@ const SELO: Record<string, { texto: string; cor: string }> = {
 export default function ConexaoWhatsapp() {
   const { sessao, avisar, confirmar } = usePainel();
   const [status, setStatus] = useState<Status | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [qr, setQr] = useState<string | null>(null);
   const [ocupado, setOcupado] = useState(false);
 
   const verificar = useCallback(() => {
-    api<Status>("/admin/whatsapp/status").then(setStatus).catch((e) => avisar(mensagemDe(e), "erro"));
+    setErroCarga(null);
+    api<Status>("/admin/whatsapp/status")
+      .then(setStatus)
+      .catch((e) => {
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [avisar]);
   useEffect(() => { verificar(); }, [verificar]);
 
@@ -68,7 +76,17 @@ export default function ConexaoWhatsapp() {
   }
 
   if (sessao && sessao.perfil !== "ADMIN") return <p className="text-tinta/60">Só administradores veem a conexão do WhatsApp.</p>;
-  if (!status) return <p className="text-tinta/60">Carregando…</p>;
+  if (!status) {
+    if (erroCarga) {
+      return (
+        <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+          <p className="font-bold text-red-700">{erroCarga}</p>
+          <button type="button" onClick={verificar} className="btn-escuro text-sm">Tentar novamente</button>
+        </div>
+      );
+    }
+    return <p className="text-tinta/60">Carregando…</p>;
+  }
 
   const selo = status.estado ? SELO[status.estado] ?? { texto: status.estado, cor: "bg-palha text-tinta/70" } : null;
   const conectado = status.estado === "open";

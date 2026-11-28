@@ -152,9 +152,9 @@ export function lerReais(texto: string): number {
   return Number(limpo);
 }
 
-/** "5500900000001" → "(00) 90000-0001". */
+/** "5500900000001" → "(00) 90000-0001" (preserva DDD 55 quando sem DDI). */
 export function telefone(w: string): string {
-  const d = w.startsWith("55") ? w.slice(2) : w;
+  const d = w.length >= 12 && w.startsWith("55") ? w.slice(2) : w;
   return d.length === 11 ? `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}` : `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
 }
 

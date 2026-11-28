@@ -49,24 +49,47 @@ function Funil() {
   const [recolhidas, setRecolhidas] = useState<Status[]>([]);
   const [acao, setAcao] = useState<{ tipo: Acao; card: Card } | null>(null);
   const [detalhe, setDetalhe] = useState<Detalhe | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [atualizadoEm, setAtualizadoEm] = useState(Date.now());
   const ocupado = useRef(false); // modal aberto: a atualização automática espera
+  const ctrlQuadro = useRef<AbortController | null>(null);
 
   const carregar = useCallback(() => {
+    ctrlQuadro.current?.abort();
+    const ctrl = new AbortController();
+    ctrlQuadro.current = ctrl;
     const q = new URLSearchParams();
     if (filtros.frente) q.set("frente", filtros.frente);
     if (filtros.vendedor) q.set("vendedor", filtros.vendedor);
     if (filtros.origem) q.set("origem", filtros.origem);
     if (filtros.meuFoco) q.set("meuFoco", "true");
-    return api<Quadro>(`/admin/crm/orcamentos?${q}`)
-      .then((d) => { setQuadro(d); setAtualizadoEm(Date.now()); })
-      .catch((e) => avisar(mensagemDe(e), "erro"));
+    setErroCarga(null);
+    return api<Quadro>(`/admin/crm/orcamentos?${q}`, { signal: ctrl.signal })
+      .then((d) => {
+        if (ctrl.signal.aborted) return;
+        setQuadro(d);
+        setAtualizadoEm(Date.now());
+      })
+      .catch((e) => {
+        if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [filtros, avisar]);
 
-  useEffect(() => { carregar(); }, [carregar]);
+  useEffect(() => {
+    carregar();
+    return () => ctrlQuadro.current?.abort();
+  }, [carregar]);
   useEffect(() => {
     api<Vendedor[]>("/admin/crm/vendedores").then(setVendedores).catch(() => {});
-    try { setRecolhidas(JSON.parse(localStorage.getItem(RECOLHIDAS) ?? "[]") as Status[]); } catch { /* sem storage */ }
+    try {
+      const salvo: unknown = JSON.parse(localStorage.getItem(RECOLHIDAS) ?? "[]");
+      if (Array.isArray(salvo)) {
+        setRecolhidas(salvo.filter((x): x is Status => typeof x === "string" && x in STATUS));
+      }
+    } catch { /* sem storage */ }
   }, []);
   // ao vivo: outro vendedor assumiu, chegou pedido do site... (pausa com janela aberta ou aba escondida)
   useEffect(() => {
@@ -128,6 +151,7 @@ function Funil() {
     return m;
   }, [quadro, busca, soAlertas]);
 
+  const fecharGaveta = useCallback(() => setDetalhe(null), []);
   const admin = ehGestor(sessao?.perfil);
   const n = quadro?.numeros;
 
@@ -176,7 +200,14 @@ function Funil() {
       </div>
 
       {!quadro ? (
-        <p className="text-tinta/60">Carregando…</p>
+        erroCarga ? (
+          <div role="alert" className="max-w-md space-y-3 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+            <p className="font-bold text-red-700">{erroCarga}</p>
+            <button type="button" onClick={() => carregar()} className="btn-escuro text-sm">Tentar novamente</button>
+          </div>
+        ) : (
+          <p className="text-tinta/60">Carregando…</p>
+        )
       ) : (
         <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-8 sm:px-8">
           <div className="flex snap-x gap-3">
@@ -223,7 +254,7 @@ function Funil() {
       )}
 
       {detalhe && (
-        <Gaveta detalhe={detalhe} admin={admin} fechar={() => setDetalhe(null)}
+        <Gaveta detalhe={detalhe} admin={admin} fechar={fecharGaveta}
           enviarZap={() => executar(detalhe.card, "whatsapp", {}, `Proposta enviada no WhatsApp de ${detalhe.card.cliente.nome}.`)} />
       )}
     </>
@@ -465,8 +496,20 @@ function textoEvento(e: Evento): string {
 }
 
 /** Painel lateral com tudo do orçamento: cliente, itens, datas e histórico. */
-function Gaveta({ detalhe: d, admin, fechar, enviarZap }: { detalhe: Detalhe; admin: boolean; fechar: () => void; enviarZap: () => void }) {
+function Gaveta({ detalhe: d, admin, fechar, enviarZap }: { detalhe: Detalhe; admin: boolean; fechar: () => void; enviarZap: () => Promise<boolean> }) {
   const c = d.card;
+  const [enviandoZap, setEnviandoZap] = useState(false);
+
+  async function dispararZap() {
+    if (enviandoZap) return;
+    setEnviandoZap(true);
+    try {
+      await enviarZap();
+    } finally {
+      setEnviandoZap(false);
+    }
+  }
+
   useEffect(() => {
     const esc = (e: KeyboardEvent) => e.key === "Escape" && fechar();
     window.addEventListener("keydown", esc);
@@ -487,7 +530,9 @@ function Gaveta({ detalhe: d, admin, fechar, enviarZap }: { detalhe: Detalhe; ad
         <div className="mt-4 flex flex-wrap gap-2">
           <a href={`https://wa.me/${c.cliente.whatsapp}`} target="_blank" rel="noopener" className="btn-zap !px-4 !py-2 text-sm"><Icone nome="zap" className="size-4" /> Conversar</a>
           {c.valorProposta != null && (c.podeOperar || admin) && (
-            <button type="button" onClick={enviarZap} className="btn-escuro !px-4 !py-2 text-sm"><Icone nome="zap" className="size-4" /> Enviar proposta</button>
+            <button type="button" disabled={enviandoZap} onClick={dispararZap} className="btn-escuro !px-4 !py-2 text-sm disabled:opacity-60">
+              <Icone nome="zap" className="size-4" /> {enviandoZap ? "Enviando…" : "Enviar proposta"}
+            </button>
           )}
           <Link href={`/admin/clientes/${c.cliente.id}/`} className="btn bg-white !px-4 !py-2 text-sm text-tinta ring-1 ring-mata/15 hover:bg-palha">Ficha do cliente</Link>
         </div>

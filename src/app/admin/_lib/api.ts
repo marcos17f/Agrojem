@@ -11,7 +11,7 @@ export class ErroApi extends Error {
   }
 }
 
-type Opcoes = { metodo?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; corpo?: unknown; arquivo?: FormData };
+type Opcoes = { metodo?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; corpo?: unknown; arquivo?: FormData; signal?: AbortSignal };
 
 /** "/admin/produtos?busca=x" → "/api/v1/admin/produtos/?busca=x" (o site usa barra final nas rotas). */
 function url(caminho: string) {
@@ -19,15 +19,17 @@ function url(caminho: string) {
   return `/api/v1${rota}/${busca ? `?${busca}` : ""}`;
 }
 
-export async function api<T>(caminho: string, { metodo = "GET", corpo, arquivo }: Opcoes = {}): Promise<T> {
+export async function api<T>(caminho: string, { metodo = "GET", corpo, arquivo, signal }: Opcoes = {}): Promise<T> {
   let r: Response;
   try {
     r = await fetch(url(caminho), {
       method: metodo,
       headers: corpo === undefined ? undefined : { "Content-Type": "application/json" },
       body: arquivo ?? (corpo === undefined ? undefined : JSON.stringify(corpo)),
+      signal,
     });
-  } catch {
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
     throw new ErroApi(0, "Sem conexão com o servidor. Confira a internet e tente de novo.");
   }
   if (r.status === 401 && !caminho.startsWith("/auth/login")) {

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Titulo, usePainel } from "../_componentes/Painel";
 import { FormCliente, clienteVazio } from "../_componentes/FormCliente";
 import { api, mensagemDe } from "../_lib/api";
@@ -14,24 +14,42 @@ export default function ClientesAdmin() {
   const { sessao, avisar } = usePainel();
   const router = useRouter();
   const [lista, setLista] = useState<ClienteResumo[] | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [busca, setBusca] = useState("");
   const [vendedor, setVendedor] = useState("");
   const [arquivados, setArquivados] = useState(false);
   const [vendedores, setVendedores] = useState<Vendedor[]>([]);
   const [novo, setNovo] = useState(false);
   const admin = ehGestor(sessao?.perfil);
+  const ctrlRef = useRef<AbortController | null>(null);
 
   const carregar = useCallback(() => {
+    ctrlRef.current?.abort();
+    const ctrl = new AbortController();
+    ctrlRef.current = ctrl;
     const q = new URLSearchParams();
     if (busca.trim()) q.set("busca", busca.trim());
     if (vendedor) q.set("vendedor", vendedor);
     if (arquivados) q.set("arquivados", "true");
-    api<ClienteResumo[]>(`/admin/crm/clientes?${q}`).then(setLista).catch((e) => avisar(mensagemDe(e), "erro"));
+    setErroCarga(null);
+    api<ClienteResumo[]>(`/admin/crm/clientes?${q}`, { signal: ctrl.signal })
+      .then((dados) => {
+        if (!ctrl.signal.aborted) setLista(dados);
+      })
+      .catch((e) => {
+        if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [busca, vendedor, arquivados, avisar]);
 
   useEffect(() => {
     const t = setTimeout(carregar, 300); // pausa enquanto digita
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      ctrlRef.current?.abort();
+    };
   }, [carregar]);
   useEffect(() => { api<Vendedor[]>("/admin/crm/vendedores").then(setVendedores).catch(() => {}); }, []);
 
@@ -67,7 +85,14 @@ export default function ClientesAdmin() {
             )}
           </div>
           {lista === null ? (
-            <p className="text-tinta/60">Carregando…</p>
+            erroCarga ? (
+              <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+                <p className="font-bold text-red-700">{erroCarga}</p>
+                <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+              </div>
+            ) : (
+              <p className="text-tinta/60">Carregando…</p>
+            )
           ) : lista.length === 0 ? (
             <p className="rounded-3xl border border-dashed border-mata/20 p-10 text-center text-tinta/60">Nenhum cliente encontrado.</p>
           ) : (

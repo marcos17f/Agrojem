@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Icone } from "@/components/Icone";
 import { Titulo, usePainel } from "../_componentes/Painel";
 import { api, mensagemDe } from "../_lib/api";
@@ -12,25 +12,38 @@ import type { CategoriaAdmin, ProdutoAdmin } from "../_lib/tipos";
 export default function ProdutosAdmin() {
   const { avisar, confirmar, sessao } = usePainel();
   const router = useRouter();
-  const somenteLeitura = sessao?.perfil === "VENDEDOR";
+  const somenteLeitura = !sessao || sessao.perfil === "VENDEDOR";
   const [lista, setLista] = useState<ProdutoAdmin[] | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [categorias, setCategorias] = useState<CategoriaAdmin[]>([]);
   const [busca, setBusca] = useState("");
   const [categoria, setCategoria] = useState("");
   const [situacao, setSituacao] = useState("");
+  const ctrlRef = useRef<AbortController | null>(null);
 
   const carregar = useCallback(async () => {
+    ctrlRef.current?.abort();
+    const ctrl = new AbortController();
+    ctrlRef.current = ctrl;
     const q = new URLSearchParams({ busca, categoria, ativo: situacao });
+    setErroCarga(null);
     try {
-      setLista(await api<ProdutoAdmin[]>(`/admin/produtos?${q}`));
+      const dados = await api<ProdutoAdmin[]>(`/admin/produtos?${q}`, { signal: ctrl.signal });
+      if (!ctrl.signal.aborted) setLista(dados);
     } catch (e) {
-      avisar(mensagemDe(e), "erro");
+      if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+      const msg = mensagemDe(e);
+      setErroCarga(msg);
+      avisar(msg, "erro");
     }
   }, [busca, categoria, situacao, avisar]);
 
   useEffect(() => {
     const t = setTimeout(carregar, 250); // espera parar de digitar
-    return () => clearTimeout(t);
+    return () => {
+      clearTimeout(t);
+      ctrlRef.current?.abort();
+    };
   }, [carregar]);
 
   useEffect(() => {
@@ -89,7 +102,14 @@ export default function ProdutosAdmin() {
       </div>
 
       {lista === null ? (
-        <p className="text-tinta/60">Carregando…</p>
+        erroCarga ? (
+          <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+            <p className="font-bold text-red-700">{erroCarga}</p>
+            <button type="button" onClick={() => carregar()} className="btn-escuro text-sm">Tentar novamente</button>
+          </div>
+        ) : (
+          <p className="text-tinta/60">Carregando…</p>
+        )
       ) : lista.length === 0 ? (
         <p className="rounded-3xl border border-dashed border-mata/20 p-10 text-center text-tinta/60">Nenhum produto encontrado.</p>
       ) : (

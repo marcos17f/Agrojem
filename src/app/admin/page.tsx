@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Titulo, usePainel } from "./_componentes/Painel";
 import { api, mensagemDe } from "./_lib/api";
 import type { NavBadges } from "./_lib/nav.config";
@@ -23,9 +23,10 @@ interface Dados {
 export default function AdminInicio() {
   const { avisar, sessao } = usePainel();
   const [dados, setDados] = useState<Dados | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [badgesCrm, setBadgesCrm] = useState<NavBadges | null>(null);
 
-  useEffect(() => {
+  const carregar = useCallback(() => {
     if (!sessao) return;
     if (sessao.perfil === "VENDEDOR" || sessao.perfil === "FINANCEIRO") {
       api<NavBadges>("/admin/nav/badges")
@@ -33,6 +34,7 @@ export default function AdminInicio() {
         .catch(() => setBadgesCrm({ funilAbertos: 0, agendaHoje: 0, conversasNaoLidas: 0 }));
       return;
     }
+    setErroCarga(null);
     Promise.all([
       api<Metricas>("/admin/metricas?dias=30"),
       api<ProdutoAdmin[]>("/admin/produtos"),
@@ -40,8 +42,14 @@ export default function AdminInicio() {
       api<LojaAdmin>("/admin/loja").catch(() => null),
     ])
       .then(([metricas, produtos, promocoes, loja]) => setDados({ metricas, produtos, promocoes, loja }))
-      .catch((e) => avisar(mensagemDe(e), "erro"));
+      .catch((e) => {
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [avisar, sessao]);
+
+  useEffect(() => { carregar(); }, [carregar]);
 
   const primeiroNome = sessao?.nome.split(" ")[0];
 
@@ -79,7 +87,18 @@ export default function AdminInicio() {
         <Link href="/admin/marketing/promocoes/nova/" className="btn bg-palha text-tinta hover:bg-white">+ Nova promoção</Link>
         <Link href="/" target="_blank" className="btn bg-palha text-tinta hover:bg-white">Ver site</Link>
       </Titulo>
-      {!dados ? <p className="text-tinta/60">Carregando…</p> : <Resumo dados={dados} admin={sessao?.perfil === "ADMIN"} />}
+      {!dados ? (
+        erroCarga ? (
+          <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+            <p className="font-bold text-red-700">{erroCarga}</p>
+            <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+          </div>
+        ) : (
+          <p className="text-tinta/60">Carregando…</p>
+        )
+      ) : (
+        <Resumo dados={dados} admin={sessao?.perfil === "ADMIN"} />
+      )}
     </>
   );
 }
@@ -102,26 +121,26 @@ function Resumo({ dados, admin }: { dados: Dados; admin: boolean }) {
 
   const pendencias: { texto: string; href: string }[] = [
     ...ativos.filter((p) => !p.imagem).map((p) => ({ texto: `“${p.nome}” está no site sem foto`, href: `/admin/produtos/${p.id}/` })),
-    ...vencendo.map((p) => ({ texto: `Promoção “${p.titulo}” termina em ${diaMes(p.fim)}`, href: `/admin/promocoes/${p.id}/` })),
-    ...(admin && loja && JSON.stringify(loja).includes("PENDENTE") ? [{ texto: "Dados da loja com informação pendente", href: "/admin/loja/" }] : []),
+    ...vencendo.map((p) => ({ texto: `Promoção “${p.titulo}” termina em ${diaMes(p.fim)}`, href: `/admin/marketing/promocoes/${p.id}/` })),
+    ...(admin && loja && JSON.stringify(loja).includes("PENDENTE") ? [{ texto: "Dados da loja com informação pendente", href: "/admin/configuracoes/loja/" }] : []),
   ];
 
   return (
     <div className="space-y-6">
       <div className="grid gap-4 sm:grid-cols-3">
-        <Cartao rotulo="WhatsApp · últimos 7 dias" valor={semana} href="/admin/metricas/"
+        <Cartao rotulo="WhatsApp · últimos 7 dias" valor={semana} href="/admin/relatorios/"
           detalhe={variacao === null ? "sem cliques na semana anterior" : `${variacao >= 0 ? "▲" : "▼"} ${Math.abs(variacao)}% vs. semana anterior`}
           tom={variacao === null ? undefined : variacao >= 0 ? "bom" : "ruim"} />
         <Cartao rotulo="Produtos no site" valor={ativos.length} href="/admin/produtos/"
           detalhe={`${produtos.length - ativos.length} desativado(s)`} />
-        <Cartao rotulo="Promoções no ar" valor={noAr.length} href="/admin/promocoes/"
+        <Cartao rotulo="Promoções no ar" valor={noAr.length} href="/admin/marketing/promocoes/"
           detalhe={vencendo.length ? `${vencendo.length} terminando em até 3 dias` : "nenhuma vencendo"} tom={vencendo.length ? "ruim" : undefined} />
       </div>
 
       <section className="rounded-3xl bg-white p-5 ring-1 ring-mata/10 sm:p-7">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <p className="rotulo text-folha">Cliques no WhatsApp · 30 dias</p>
-          <Link href="/admin/metricas/" className="text-sm font-bold text-folha hover:underline">Ver métricas →</Link>
+          <Link href="/admin/relatorios/" className="text-sm font-bold text-folha hover:underline">Ver métricas →</Link>
         </div>
         <p className="titulo mt-2 text-4xl text-mata">{metricas.total.toLocaleString("pt-BR")}</p>
         <div className="mt-4 flex h-28 items-end gap-px" role="img" aria-label={`Gráfico de cliques por dia: ${metricas.total} nos últimos 30 dias`}>

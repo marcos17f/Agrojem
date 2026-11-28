@@ -80,8 +80,8 @@ function Formulario() {
       }
       // Aproveita a sessão já devolvida pelo login para evitar um GET /auth/eu extra na entrada do painel.
       definirSessao(sessao);
-      // só aceita voltar para dentro do painel (evita redirecionar para outro site)
-      router.replace(volta?.startsWith("/admin/") ? volta : "/admin/");
+      // só aceita voltar para dentro do painel e nunca para a própria tela de login
+      router.replace(volta?.startsWith("/admin/") && !volta.startsWith("/admin/login") ? volta : "/admin/");
     } catch (err) {
       setErro(mensagemDe(err));
       setEnviando(false);

@@ -1,1 +1,1 @@
-export { default } from "../../../promocoes/nova/page";
+export { default, metadata } from "../../../promocoes/nova/page";

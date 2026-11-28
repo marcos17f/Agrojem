@@ -90,18 +90,18 @@ function IconeNav({ nome, className = "shrink-0" }: { nome: string; className?: 
 
 /** Menu legado mantido exclusivamente como fallback da feature flag NEW_SIDEBAR=false. */
 const menuLegado: { href: string; rotulo: string; emoji: string; grupo: string; perfis: Perfil[] }[] = [
-  { href: "/admin/", rotulo: "Início", emoji: "🏠", grupo: "Operação", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/agenda/", rotulo: "Agenda", emoji: "📅", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/lembretes/", rotulo: "Lembretes & Disparos", emoji: "⏰", grupo: "Operação", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", grupo: "Clientes & Vendas", perfis: ["ADMIN", "VENDEDOR"] },
-  { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", grupo: "Clientes & Vendas", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", grupo: "Clientes & Vendas", perfis: ["ADMIN"] },
-  { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", grupo: "Catálogo", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", grupo: "Catálogo", perfis: ["ADMIN", "EDITOR"] },
-  { href: "/admin/financeiro/", rotulo: "Financeiro & Caixa", emoji: "💰", grupo: "Gestão", perfis: ["ADMIN"] },
-  { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", grupo: "Gestão", perfis: ["ADMIN", "EDITOR"] },
+  { href: "/admin/", rotulo: "Início", emoji: "🏠", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR", "FINANCEIRO", "EDITOR"] },
+  { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
+  { href: "/admin/agenda/", rotulo: "Agenda", emoji: "📅", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
+  { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
+  { href: "/admin/lembretes/", rotulo: "Lembretes & Disparos", emoji: "⏰", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
+  { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", grupo: "Clientes & Vendas", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
+  { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", grupo: "Clientes & Vendas", perfis: ["ADMIN", "GERENTE", "EDITOR"] },
+  { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", grupo: "Clientes & Vendas", perfis: ["ADMIN", "GERENTE"] },
+  { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", grupo: "Catálogo", perfis: ["ADMIN", "GERENTE", "VENDEDOR", "EDITOR"] },
+  { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", grupo: "Catálogo", perfis: ["ADMIN", "GERENTE", "EDITOR"] },
+  { href: "/admin/financeiro/", rotulo: "Financeiro & Caixa", emoji: "💰", grupo: "Gestão", perfis: ["ADMIN", "FINANCEIRO"] },
+  { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", grupo: "Gestão", perfis: ["ADMIN", "GERENTE", "FINANCEIRO", "EDITOR"] },
   { href: "/admin/usuarios/", rotulo: "Usuários & Equipe", emoji: "👥", grupo: "Gestão", perfis: ["ADMIN"] },
   { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", grupo: "Configurações", perfis: ["ADMIN"] },
   { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", grupo: "Configurações", perfis: ["ADMIN"] },
@@ -129,6 +129,8 @@ export function Painel({ children }: { children: ReactNode }) {
   const router = useRouter();
   const naLogin = caminho.startsWith("/admin/login");
   const [sessao, setSessao] = useState<Sessao | null>(null);
+  const [erroSessao, setErroSessao] = useState<string | null>(null);
+  const [tentativaSessao, setTentativaSessao] = useState(0);
   const [menuAberto, setMenuAberto] = useState(false);
   const [maisAberto, setMaisAberto] = useState(false);
   const [recolhida, setRecolhida] = useState(false);
@@ -143,9 +145,28 @@ export function Painel({ children }: { children: ReactNode }) {
     setUsarNovaSidebar(isNewSidebarEnabled());
   }, []);
 
+  const definirSessao = useCallback((nova: Sessao | null) => {
+    setSessao(nova);
+    if (nova) setErroSessao(null);
+  }, []);
+
   useEffect(() => {
-    if (!naLogin && !sessao) api<Sessao>("/auth/eu").then(setSessao).catch(() => {});
-  }, [naLogin, sessao]);
+    if (naLogin || sessao) return;
+    const ctrl = new AbortController();
+    setErroSessao(null);
+    api<Sessao>("/auth/eu", { signal: ctrl.signal })
+      .then((s) => {
+        if (!ctrl.signal.aborted) {
+          setSessao(s);
+          setErroSessao(null);
+        }
+      })
+      .catch((e) => {
+        if (ctrl.signal.aborted) return;
+        setErroSessao(e instanceof Error ? e.message : "Não foi possível carregar sua sessão.");
+      });
+    return () => ctrl.abort();
+  }, [naLogin, sessao, tentativaSessao]);
 
   // Carrega preferência de recolhimento da sidebar por usuário
   useEffect(() => {
@@ -187,8 +208,13 @@ export function Painel({ children }: { children: ReactNode }) {
   }, []);
 
   useEffect(() => {
-    if (pergunta) dialogo.current?.showModal();
-    else dialogo.current?.close();
+    const el = dialogo.current;
+    if (!el) return;
+    if (pergunta) {
+      if (!el.open) el.showModal();
+    } else if (el.open) {
+      el.close();
+    }
   }, [pergunta]);
 
   // Módulos do tenant e permissões do usuário
@@ -207,6 +233,11 @@ export function Painel({ children }: { children: ReactNode }) {
     [sessao, modulosTenant, permissoesUsuario],
   );
 
+  const rotaAutorizada = useMemo(
+    () => (naLogin ? true : !!sessao && canAccessRoute(caminho, NAV_ITEMS, modulosTenant, permissoesUsuario)),
+    [naLogin, sessao, caminho, modulosTenant, permissoesUsuario],
+  );
+
   // Redirecionamento client-side de rotas antigas e Guard RBAC de rota
   useEffect(() => {
     if (naLogin) return;
@@ -218,11 +249,11 @@ export function Painel({ children }: { children: ReactNode }) {
       }
     }
     if (!sessao) return;
-    if (!canAccessRoute(caminho, NAV_ITEMS, modulosTenant, permissoesUsuario)) {
+    if (!rotaAutorizada) {
       avisar("Você não tem permissão para acessar esta área.", "erro");
       router.replace("/admin/");
     }
-  }, [naLogin, usarNovaSidebar, caminho, sessao, modulosTenant, permissoesUsuario, router, avisar]);
+  }, [naLogin, usarNovaSidebar, caminho, sessao, rotaAutorizada, router, avisar]);
 
   // Polling único de badges a cada 60s
   useEffect(() => {
@@ -346,8 +377,31 @@ export function Painel({ children }: { children: ReactNode }) {
     );
   }
 
+  const valorContexto = useMemo<Ctx>(
+    () => ({ sessao, definirSessao, avisar, confirmar }),
+    [sessao, definirSessao, avisar, confirmar],
+  );
+
+  const conteudoProtegido = erroSessao ? (
+    <div role="alert" className="mx-auto max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+      <p className="font-bold text-red-700">{erroSessao}</p>
+      <div className="flex flex-wrap gap-2">
+        <button type="button" onClick={() => setTentativaSessao((n) => n + 1)} className="btn-escuro text-sm">
+          Tentar novamente
+        </button>
+        <Link href="/admin/login/" className="btn bg-palha text-sm text-tinta hover:bg-areia">
+          Ir para o login
+        </Link>
+      </div>
+    </div>
+  ) : !rotaAutorizada ? (
+    <p className="text-tinta/60">Carregando…</p>
+  ) : (
+    children
+  );
+
   return (
-    <Contexto.Provider value={{ sessao, definirSessao: setSessao, avisar, confirmar }}>
+    <Contexto.Provider value={valorContexto}>
       <div className="fixed inset-0 z-[80] overflow-y-auto bg-areia text-tinta">
         {naLogin ? (
           children
@@ -383,7 +437,7 @@ export function Painel({ children }: { children: ReactNode }) {
                 </div>
               </nav>
             </aside>
-            <div className="min-w-0 px-4 py-6 sm:px-8 sm:py-10">{children}</div>
+            <div className="min-w-0 px-4 py-6 sm:px-8 sm:py-10">{conteudoProtegido}</div>
           </div>
         ) : (
           /* Nova Sidebar + Abas Internas + Bottom Navigation Mobile */
@@ -522,7 +576,7 @@ export function Painel({ children }: { children: ReactNode }) {
                 </div>
               )}
 
-              <main className="px-4 py-6 sm:px-8 sm:py-10">{children}</main>
+              <main className="px-4 py-6 sm:px-8 sm:py-10">{conteudoProtegido}</main>
             </div>
 
             {/* Bottom Navigation Mobile (<768px) */}

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { Bloco } from "../_componentes/FormProduto";
 import { Campo, Titulo, usePainel } from "../_componentes/Painel";
 import { api, ErroApi, mensagemDe } from "../_lib/api";
@@ -12,17 +12,42 @@ export default function LojaAdminPage() {
   const { avisar, sessao } = usePainel();
   const [form, setForm] = useState<LojaForm | null>(null);
   const [cidades, setCidades] = useState("");
+  const [latStr, setLatStr] = useState("");
+  const [lngStr, setLngStr] = useState("");
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
 
-  useEffect(() => {
+  const carregar = useCallback(() => {
+    setErroCarga(null);
     api<LojaAdmin>("/admin/loja")
-      .then((l) => { setForm(l); setCidades(l.regiaoAtendida.join("\n")); })
-      .catch((e) => avisar(mensagemDe(e), "erro"));
+      .then((l) => {
+        setForm(l);
+        setCidades(l.regiaoAtendida.join("\n"));
+        setLatStr(String(l.geo.lat));
+        setLngStr(String(l.geo.lng));
+      })
+      .catch((e) => {
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [avisar]);
 
+  useEffect(() => { carregar(); }, [carregar]);
+
   if (sessao && sessao.perfil !== "ADMIN") return <p className="text-tinta/60">Só administradores alteram os dados da loja.</p>;
-  if (!form) return <p className="text-tinta/60">Carregando…</p>;
+  if (!form) {
+    if (erroCarga) {
+      return (
+        <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+          <p className="font-bold text-red-700">{erroCarga}</p>
+          <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+        </div>
+      );
+    }
+    return <p className="text-tinta/60">Carregando…</p>;
+  }
 
   const mudar = (f: (l: LojaForm) => LojaForm) => setForm((l) => (l ? f(l) : l));
   const end = form.endereco;
@@ -30,7 +55,13 @@ export default function LojaAdminPage() {
   async function salvar(e: FormEvent) {
     e.preventDefault();
     if (!form) return;
-    const dados = esquemaLoja.safeParse({ ...form, regiaoAtendida: cidades.split("\n").map((c) => c.trim()).filter(Boolean) });
+    const lat = latStr.trim() === "" ? NaN : Number(latStr);
+    const lng = lngStr.trim() === "" ? NaN : Number(lngStr);
+    const dados = esquemaLoja.safeParse({
+      ...form,
+      geo: { lat, lng },
+      regiaoAtendida: cidades.split("\n").map((c) => c.trim()).filter(Boolean),
+    });
     if (!dados.success) {
       setErros(errosDe(dados.error));
       return avisar("Confira os campos destacados.", "erro");
@@ -38,7 +69,11 @@ export default function LojaAdminPage() {
     setErros({});
     setSalvando(true);
     try {
-      setForm(await api<LojaAdmin>("/admin/loja", { metodo: "PUT", corpo: dados.data })); // guarda a versão nova
+      const salva = await api<LojaAdmin>("/admin/loja", { metodo: "PUT", corpo: dados.data });
+      setForm(salva); // guarda a versão nova
+      setCidades(salva.regiaoAtendida.join("\n"));
+      setLatStr(String(salva.geo.lat));
+      setLngStr(String(salva.geo.lng));
       avisar("Dados da loja salvos. O site atualiza em instantes.");
     } catch (err) {
       if (err instanceof ErroApi) setErros(err.campos);
@@ -83,10 +118,10 @@ export default function LojaAdminPage() {
         </div>
         <div className="grid gap-4 sm:grid-cols-2">
           <Campo rotulo="Latitude" erro={erros["geo.lat"]} ajuda="No Google Maps: clique com o botão direito no ponto da loja e copie os números.">
-            <input type="number" step="any" value={form.geo.lat} onChange={(e) => mudar((l) => ({ ...l, geo: { ...l.geo, lat: Number(e.target.value) } }))} className="campo" />
+            <input type="number" step="any" value={latStr} onChange={(e) => setLatStr(e.target.value)} className="campo" />
           </Campo>
           <Campo rotulo="Longitude" erro={erros["geo.lng"]}>
-            <input type="number" step="any" value={form.geo.lng} onChange={(e) => mudar((l) => ({ ...l, geo: { ...l.geo, lng: Number(e.target.value) } }))} className="campo" />
+            <input type="number" step="any" value={lngStr} onChange={(e) => setLngStr(e.target.value)} className="campo" />
           </Campo>
         </div>
       </Bloco>

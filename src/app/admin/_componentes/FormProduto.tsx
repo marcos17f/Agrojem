@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { api, ErroApi, mensagemDe } from "../_lib/api";
 import { errosDe, esquemaProduto, gerarSlug, ICONES, type ProdutoForm } from "../_lib/esquemas";
 import type { CategoriaAdmin, ProdutoAdmin } from "../_lib/tipos";
@@ -31,16 +31,24 @@ export function FormProduto({ id }: { id?: string }) {
   const [slugManual, setSlugManual] = useState(false);
   const [categorias, setCategorias] = useState<CategoriaAdmin[]>([]);
   const [erros, setErros] = useState<Record<string, string>>({});
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [salvando, setSalvando] = useState(false);
 
-  useEffect(() => {
+  const carregar = useCallback(() => {
+    setErroCarga(null);
     api<CategoriaAdmin[]>("/admin/categorias").then(setCategorias).catch((e) => avisar(mensagemDe(e), "erro"));
     if (id) {
       api<ProdutoAdmin>(`/admin/produtos/${id}`)
         .then((p) => { setOriginal(p); setForm(doProduto(p)); setSlugManual(true); })
-        .catch((e) => avisar(mensagemDe(e), "erro"));
+        .catch((e) => {
+          const msg = mensagemDe(e);
+          setErroCarga(msg);
+          avisar(msg, "erro");
+        });
     }
   }, [id, avisar]);
+
+  useEffect(() => { carregar(); }, [carregar]);
 
   const mudar = <K extends keyof ProdutoForm>(campo: K, valor: ProdutoForm[K]) => setForm((f) => ({ ...f, [campo]: valor }));
 
@@ -72,7 +80,20 @@ export function FormProduto({ id }: { id?: string }) {
     }
   }
 
-  if (id && !original) return <p className="text-tinta/60">Carregando…</p>;
+  if (id && !original) {
+    if (erroCarga) {
+      return (
+        <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+          <p className="font-bold text-red-700">{erroCarga}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+            <Link href="/admin/produtos/" className="btn bg-palha text-sm text-tinta hover:bg-areia">Voltar</Link>
+          </div>
+        </div>
+      );
+    }
+    return <p className="text-tinta/60">Carregando…</p>;
+  }
 
   return (
     <form onSubmit={salvar} noValidate className="max-w-4xl space-y-8">

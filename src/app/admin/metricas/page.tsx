@@ -27,11 +27,25 @@ export default function MetricasAdmin() {
   const { avisar } = usePainel();
   const [periodo, setPeriodo] = useState<(typeof PERIODOS)[number]>(30);
   const [dados, setDados] = useState<Metricas | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
+  const [tentativa, setTentativa] = useState(0);
 
   useEffect(() => {
+    const ctrl = new AbortController();
     setDados(null);
-    api<Metricas>(`/admin/metricas?dias=${periodo}`).then(setDados).catch((e) => avisar(mensagemDe(e), "erro"));
-  }, [periodo, avisar]);
+    setErroCarga(null);
+    api<Metricas>(`/admin/metricas?dias=${periodo}`, { signal: ctrl.signal })
+      .then((d) => {
+        if (!ctrl.signal.aborted) setDados(d);
+      })
+      .catch((e) => {
+        if (ctrl.signal.aborted || (e instanceof DOMException && e.name === "AbortError")) return;
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
+    return () => ctrl.abort();
+  }, [periodo, tentativa, avisar]);
 
   const serie = useMemo(() => {
     const porDia = new Map(dados?.porDia.map((d) => [d.chave, d.cliques]));
@@ -48,11 +62,18 @@ export default function MetricasAdmin() {
               className={`rounded-full px-4 py-2 text-xs font-bold ${periodo === p ? "bg-mata text-white" : "text-tinta/70"}`}>{p} dias</button>
           ))}
         </div>
-        <a href={`/api/v1/admin/metricas.csv?dias=${periodo}`} download className="btn bg-palha text-tinta hover:bg-white">Exportar CSV</a>
+        <a href={`/api/v1/admin/metricas.csv/?dias=${periodo}`} download className="btn bg-palha text-tinta hover:bg-white">Exportar CSV</a>
       </Titulo>
 
       {!dados ? (
-        <p className="text-tinta/60">Carregando…</p>
+        erroCarga ? (
+          <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+            <p className="font-bold text-red-700">{erroCarga}</p>
+            <button type="button" onClick={() => setTentativa((n) => n + 1)} className="btn-escuro text-sm">Tentar novamente</button>
+          </div>
+        ) : (
+          <p className="text-tinta/60">Carregando…</p>
+        )
       ) : (
         <div className="space-y-6">
           <section className="rounded-3xl bg-white p-5 ring-1 ring-mata/10 sm:p-7">

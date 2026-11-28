@@ -5,7 +5,8 @@ import { api, mensagemDe } from "../_lib/api";
 import { usePainel } from "./Painel";
 
 const TIPOS = ["image/jpeg", "image/png", "image/webp"];
-const MAXIMO = 8 * 1024 * 1024;
+/** 4 MB para ficar abaixo do limite de 4,5 MB do proxy da Vercel. */
+const MAXIMO = 4 * 1024 * 1024;
 
 /**
  * Botão de enviar foto: confere tipo e tamanho antes (a API confere de novo pelo conteúdo do arquivo),
@@ -19,7 +20,7 @@ export function EnvioFoto({ aoEnviar, rotulo = "Enviar foto", desativado = false
   async function escolher(arquivo: File | undefined) {
     if (!arquivo) return;
     if (!TIPOS.includes(arquivo.type)) return avisar("Envie uma foto JPG, PNG ou WebP.", "erro");
-    if (arquivo.size > MAXIMO) return avisar("A foto passou de 8 MB. Diminua e tente de novo.", "erro");
+    if (arquivo.size > MAXIMO) return avisar("A foto passou de 4 MB. Diminua e tente de novo.", "erro");
     const dados = new FormData();
     dados.append("arquivo", arquivo);
     setEnviando(true);

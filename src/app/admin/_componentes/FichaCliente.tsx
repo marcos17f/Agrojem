@@ -13,12 +13,20 @@ import { CULTURAS, FRENTES, ORIGENS, STATUS, dataBr, dataHoraBr, ehGestor, reais
 export function FichaCliente({ id }: { id: string }) {
   const { sessao, avisar, confirmar } = usePainel();
   const [c, setC] = useState<Cliente | null>(null);
+  const [erroCarga, setErroCarga] = useState<string | null>(null);
   const [editando, setEditando] = useState(false);
   const [vendedores, setVendedores] = useState<Vendedor[]>([]);
   const admin = ehGestor(sessao?.perfil);
 
   const carregar = useCallback(() => {
-    api<Cliente>(`/admin/crm/clientes/${id}`).then(setC).catch((e) => avisar(mensagemDe(e), "erro"));
+    setErroCarga(null);
+    api<Cliente>(`/admin/crm/clientes/${id}`)
+      .then(setC)
+      .catch((e) => {
+        const msg = mensagemDe(e);
+        setErroCarga(msg);
+        avisar(msg, "erro");
+      });
   }, [id, avisar]);
   useEffect(carregar, [carregar]);
   useEffect(() => { if (admin) api<Vendedor[]>("/admin/crm/vendedores").then(setVendedores).catch(() => {}); }, [admin]);
@@ -56,7 +64,20 @@ export function FichaCliente({ id }: { id: string }) {
     }
   }
 
-  if (!c) return <p className="text-tinta/60">Carregando…</p>;
+  if (!c) {
+    if (erroCarga) {
+      return (
+        <div role="alert" className="max-w-md space-y-4 rounded-3xl bg-white p-6 ring-1 ring-mata/10">
+          <p className="font-bold text-red-700">{erroCarga}</p>
+          <div className="flex flex-wrap gap-2">
+            <button type="button" onClick={carregar} className="btn-escuro text-sm">Tentar novamente</button>
+            <Link href="/admin/clientes/" className="btn bg-palha text-sm text-tinta hover:bg-areia">Voltar</Link>
+          </div>
+        </div>
+      );
+    }
+    return <p className="text-tinta/60">Carregando…</p>;
+  }
   const abertos = c.orcamentos.filter((o) => o.status !== "GANHO" && o.status !== "PERDIDO");
 
   return (

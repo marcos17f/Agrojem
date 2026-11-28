@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { ehGestor, lerReais } from "./crm.ts";
+import { ehGestor, lerReais, telefone } from "./crm.ts";
 
 describe("lerReais — parse de valores monetários em formato brasileiro", () => {
   it("converte valores com vírgula decimal e ponto de milhar", () => {
@@ -31,5 +31,15 @@ describe("ehGestor — permissões gerenciais do CRM", () => {
     assert.equal(ehGestor("FINANCEIRO"), false);
     assert.equal(ehGestor("EDITOR"), false);
     assert.equal(ehGestor(null), false);
+  });
+});
+
+describe("telefone — formatação preservando DDD 55", () => {
+  it("remove DDI 55 apenas quando o número tem 12+ dígitos", () => {
+    assert.equal(telefone("5589981350004"), "(89) 98135-0004");
+    assert.equal(telefone("558935621234"), "(89) 3562-1234");
+    assert.equal(telefone("5555991234567"), "(55) 99123-4567");
+    assert.equal(telefone("55991234567"), "(55) 99123-4567");
+    assert.equal(telefone("5535621234"), "(55) 3562-1234");
   });
 });

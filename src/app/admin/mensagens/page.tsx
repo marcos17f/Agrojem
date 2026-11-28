@@ -9,12 +9,22 @@ import { dataHoraBr, telefone } from "../_lib/crm";
 type Conversa = { clienteId: number; nome: string; whatsapp: string; ultimoTexto: string; ultimoEm: string; naoLidas: number };
 type Mensagem = { entrada: boolean; texto: string; em: string };
 
-/** Fotos já pedidas nesta sessão do painel (null = sem foto), para não repetir a chamada a cada recarga da lista. */
+/** Fotos já pedidas nesta sessão do painel (limitado a 200 entradas; falhas transitórias e URLs expiradas saem do cache). */
+const MAX_CACHE_FOTOS = 200;
 const fotos = new Map<number, Promise<string | null>>();
 function fotoDe(clienteId: number): Promise<string | null> {
   let p = fotos.get(clienteId);
   if (!p) {
-    p = api<{ url: string | null }>(`/admin/crm/conversas/${clienteId}/foto`).then((r) => r.url).catch(() => null);
+    if (fotos.size >= MAX_CACHE_FOTOS) {
+      const primeiro = fotos.keys().next().value;
+      if (primeiro !== undefined) fotos.delete(primeiro);
+    }
+    p = api<{ url: string | null }>(`/admin/crm/conversas/${clienteId}/foto`)
+      .then((r) => r.url)
+      .catch(() => {
+        fotos.delete(clienteId);
+        return null;
+      });
     fotos.set(clienteId, p);
   }
   return p;
@@ -44,7 +54,7 @@ function Avatar({ clienteId, nome, tamanho = "h-10 w-10" }: { clienteId: number;
       {url && !falhou ? (
         // <img> e não next/image: a URL é do WhatsApp, temporária, e não vale passar pelo otimizador da Vercel
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={url} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" onError={() => setFalhou(true)} />
+        <img src={url} alt="" referrerPolicy="no-referrer" loading="lazy" className="h-full w-full object-cover" onError={() => { fotos.delete(clienteId); setFalhou(true); }} />
       ) : (
         <span aria-hidden="true">{iniciais(nome)}</span>
       )}
@@ -63,6 +73,8 @@ export default function Mensagens() {
   const [texto, setTexto] = useState("");
   const [enviando, setEnviando] = useState(false);
   const fimChat = useRef<HTMLDivElement>(null);
+  const ctrlConversa = useRef<AbortController | null>(null);
+  const atualIdRef = useRef<number | null>(null);
 
   const carregar = useCallback(() => {
     api<Conversa[]>("/admin/crm/conversas")
@@ -73,18 +85,32 @@ export default function Mensagens() {
       .catch((e) => avisar(mensagemDe(e), "erro"));
   }, [avisar]);
   useEffect(() => { carregar(); }, [carregar]);
+  useEffect(() => () => ctrlConversa.current?.abort(), []);
 
-  // Atualização automática leve (10s) só com a aba visível, tanto na lista quanto na conversa aberta.
+  // Atualização automática leve (10s) só com a aba visível, cancelando requisições antigas ao trocar de conversa.
   useEffect(() => {
+    const alvoId = atual?.clienteId ?? null;
+    atualIdRef.current = alvoId;
+    let ctrlPoll: AbortController | null = null;
     const t = window.setInterval(() => {
       if (document.visibilityState !== "visible") return;
-      api<Conversa[]>("/admin/crm/conversas").then(setConversas).catch(() => {});
-      if (atual) {
-        api<Mensagem[]>(`/admin/crm/conversas/${atual.clienteId}`).then(setHistorico).catch(() => {});
+      ctrlPoll?.abort();
+      ctrlPoll = new AbortController();
+      const { signal } = ctrlPoll;
+      api<Conversa[]>("/admin/crm/conversas", { signal }).then(setConversas).catch(() => {});
+      if (alvoId !== null) {
+        api<Mensagem[]>(`/admin/crm/conversas/${alvoId}`, { signal })
+          .then((msgs) => {
+            if (!signal.aborted && atualIdRef.current === alvoId) setHistorico(msgs);
+          })
+          .catch(() => {});
       }
     }, 10_000);
-    return () => window.clearInterval(t);
-  }, [atual]);
+    return () => {
+      window.clearInterval(t);
+      ctrlPoll?.abort();
+    };
+  }, [atual?.clienteId]);
 
   // Mantém a rolagem no fim da conversa quando chegam mensagens novas.
   useEffect(() => {
@@ -92,12 +118,19 @@ export default function Mensagens() {
   }, [historico.length, atual?.clienteId]);
 
   async function abrir(c: Conversa) {
+    ctrlConversa.current?.abort();
+    const ctrl = new AbortController();
+    ctrlConversa.current = ctrl;
+    atualIdRef.current = c.clienteId;
     setAtual(c);
     setHistorico([]);
     try {
-      setHistorico(await api<Mensagem[]>(`/admin/crm/conversas/${c.clienteId}`));
+      const msgs = await api<Mensagem[]>(`/admin/crm/conversas/${c.clienteId}`, { signal: ctrl.signal });
+      if (ctrl.signal.aborted || atualIdRef.current !== c.clienteId) return;
+      setHistorico(msgs);
       if (c.naoLidas > 0) carregar(); // some o badge de não lidas
     } catch (e) {
+      if (e instanceof DOMException && e.name === "AbortError") return;
       avisar(mensagemDe(e), "erro");
     }
   }
