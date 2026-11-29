@@ -88,7 +88,7 @@ export default async function PromocoesPage() {
               availability: "https://schema.org/InStock",
               seller: { "@id": `${site.url}/#loja` },
               ...(p.banner && { image: p.banner.startsWith("http") ? p.banner : `${site.url}${p.banner}` }),
-              itemOffered: produtos.filter((x) => p.produtos.includes(x.slug)).map((x) => ({ "@type": "Product", name: x.nome, url: `${site.url}/produtos/${x.slug}/` })),
+              itemOffered: produtos.filter((x) => p.produtos.includes(x.slug)).map((x) => ({ "@type": "Thing", name: x.nome, url: `${site.url}/produtos/${x.slug}/` })),
             })),
           }}
         />

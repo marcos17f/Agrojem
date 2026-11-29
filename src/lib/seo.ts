@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { site } from "./site";
-import type { Produto } from "./produtos";
 import type { Site } from "./loja";
 
 /** Helper para metadata de cada página: título, descrição, canonical e Open Graph num lugar só. */
@@ -60,20 +59,6 @@ export function jsonLdLoja(loja: Site = site) {
   };
 }
 
-export function jsonLdProduto(p: Produto) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: p.nome,
-    description: p.descricao,
-    brand: { "@type": "Brand", name: p.marca },
-    category: p.categoria,
-    image: p.imagem ? absoluta(p.imagem) : `${site.url}/og.jpg`,
-    url: `${site.url}/produtos/${p.slug}/`,
-    seller: { "@id": `${site.url}/#loja` },
-  };
-}
-
 export function jsonLdFaq(perguntas: { p: string; r: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -88,9 +73,4 @@ export function jsonLdBreadcrumb(itens: { nome: string; caminho: string }[]) {
     "@type": "BreadcrumbList",
     itemListElement: itens.map((it, i) => ({ "@type": "ListItem", position: i + 1, name: it.nome, item: `${site.url}${it.caminho}` })),
   };
-}
-
-/** Foto do site ("/img/x.webp") vira URL completa; foto enviada pelo painel (R2) já é completa. */
-function absoluta(url: string) {
-  return url.startsWith("http") ? url : `${site.url}${url}`;
 }

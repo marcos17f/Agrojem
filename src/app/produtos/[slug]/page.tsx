@@ -8,7 +8,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PaginaDrone } from "@/components/PaginaDrone";
 import { buscarProduto, categorias, produtos, produtosDaCategoria, slugAtual } from "@/lib/produtos";
 import { carregarSite } from "@/lib/loja";
-import { jsonLdBreadcrumb, jsonLdProduto, meta } from "@/lib/seo";
+import { jsonLdBreadcrumb, meta } from "@/lib/seo";
 import { dadosClique, linkProduto, setorDoProduto } from "@/lib/whatsapp";
 
 type Props = { params: Promise<{ slug: string }> }; // Next 15: params é uma Promise
@@ -108,7 +108,6 @@ export default async function ProdutoPage({ params }: Props) {
         </section>
       )}
 
-      <JsonLd dados={jsonLdProduto(p)} />
       <JsonLd dados={jsonLdBreadcrumb([{ nome: "Início", caminho: "/" }, { nome: "Produtos", caminho: "/produtos/" }, { nome: p.nome, caminho: `/produtos/${p.slug}/` }])} />
     </>
   );
