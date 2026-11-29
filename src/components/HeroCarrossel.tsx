@@ -9,8 +9,6 @@ export type SlideHero = {
   midia: { tipo: "video"; src: string; poster: string } | { tipo: "imagem"; src: string; alt: string };
   /** Fundo claro (vídeo de estúdio branco): texto escuro. */
   claro?: boolean;
-  /** Foto com pessoa à esquerda: texto e degradê vão para a direita para o rosto ficar livre. */
-  invertido?: boolean;
   conteudo: ReactNode;
 };
 
@@ -62,7 +60,7 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
           aria-label={`${i + 1} de ${slides.length}: ${s.nome}`}
           aria-hidden={i !== atual}
           inert={i !== atual}
-          className={`relative isolate flex items-end pt-32 pb-28 transition-opacity duration-700 [grid-area:1/1] sm:pb-32 portrait:flex-col portrait:items-stretch portrait:pt-18 portrait:pb-20 ${s.invertido ? "portrait:justify-end" : ""} ${i === atual ? "z-10 opacity-100" : "pointer-events-none opacity-0"} ${s.claro ? "bg-white text-mata" : "text-white"}`}
+          className={`relative isolate flex items-end pt-32 pb-28 transition-opacity duration-700 [grid-area:1/1] sm:pb-32 portrait:flex-col portrait:items-stretch portrait:pt-18 portrait:pb-20 ${i === atual ? "z-10 opacity-100" : "pointer-events-none opacity-0"} ${s.claro ? "bg-white text-mata" : "text-white"}`}
         >
           {s.midia.tipo === "video" ? (
             <video
@@ -78,19 +76,17 @@ export function HeroCarrossel({ slides }: { slides: SlideHero[] }) {
             />
           ) : (
             // tela deitada: foto de fundo alinhada à direita (drone inteiro); tela em pé: foto larga no topo e texto embaixo
-            // invertido (foto com pessoa): tela cheia também em pé, com o texto embaixo sobre um degradê
-            <div className={`absolute inset-0 -z-10 ${s.invertido ? "" : "portrait:relative portrait:z-0 portrait:aspect-[2/1] portrait:w-full"}`}>
-              <Image src={s.midia.src} alt={s.midia.alt} fill priority={i === 0} sizes="100vw" className={`object-cover ${s.invertido ? "object-left portrait:object-[25%_center]" : "object-right portrait:object-[75%_center]"}`} />
-              <div className={`absolute inset-0 hidden bg-gradient-to-t from-mata to-transparent portrait:block ${s.invertido ? "via-mata/60 to-70%" : "to-35%"}`} />
+            <div className="absolute inset-0 -z-10 portrait:relative portrait:z-0 portrait:aspect-[2/1] portrait:w-full">
+              <Image src={s.midia.src} alt={s.midia.alt} fill priority={i === 0} sizes="100vw" className="object-cover object-right portrait:object-[75%_center]" />
+              <div className="absolute inset-0 hidden bg-gradient-to-t from-mata to-transparent to-35% portrait:block" />
             </div>
           )}
-          {!s.claro && <div className="pointer-events-none absolute top-1/3 -left-20 -z-10 size-[40vw] max-h-[600px] max-w-[600px] rounded-full bg-broto/15 blur-[140px] portrait:hidden" />}
           {s.claro ? (
             <div className="absolute inset-x-0 top-0 -z-10 h-28 bg-gradient-to-b from-black/45 to-transparent" />
           ) : (
-            <div className={`absolute inset-0 -z-10 from-mata/85 via-mata/35 to-transparent portrait:hidden ${s.invertido ? "bg-gradient-to-l" : "bg-gradient-to-r"}`} />
+            <div className="absolute inset-0 -z-10 bg-gradient-to-r from-mata/85 via-mata/35 to-transparent portrait:hidden" />
           )}
-          <div className={`container-site w-full portrait:pt-6 ${s.invertido ? "landscape:flex landscape:justify-end" : ""}`}>{s.conteudo}</div>
+          <div className="container-site w-full portrait:pt-6">{s.conteudo}</div>
         </div>
       ))}
 

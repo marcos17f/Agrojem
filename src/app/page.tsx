@@ -58,14 +58,6 @@ export default async function Home() {
             ),
           },
           {
-            nome: "Treinamento e pós-venda",
-            invertido: true,
-            midia: { tipo: "imagem", src: "/img/t55-operador.webp", alt: "Operador pilotando um drone agrícola DJI Agras T55 no campo" },
-            conteudo: (
-              <SlideDrone whatsapp={site.whatsapp} rotulo="Treinamento e pós-venda" titulo="Quem opera, aprova" texto="A Agrojem treina a sua equipe para voar o Agras com segurança e acompanha você depois da compra, aqui em Bom Jesus." href="/produtos/dji-agras-t55/" />
-            ),
-          },
-          {
             nome: "DJI Agras T100",
             midia: { tipo: "imagem", src: "/img/hero-agras-t100.webp", alt: "Drone agrícola DJI Agras T100" },
             conteudo: (
@@ -285,16 +277,13 @@ export default async function Home() {
 
 function SlideDrone({ rotulo, titulo, texto, href, whatsapp, claro = false }: { rotulo: string; titulo: string; texto: string; href: string; whatsapp: string; claro?: boolean }) {
   return (
-    <div className="max-w-xl">
-      <p className={`mb-6 inline-block rounded-full border px-4 py-1.5 text-[11px] font-medium uppercase tracking-[0.28em] backdrop-blur ${claro ? "border-folha/40 bg-white/70 text-folha" : "border-white/25 bg-white/10 text-broto"}`}>{rotulo}</p>
-      <h2 className="titulo mb-7 text-6xl sm:text-7xl lg:text-8xl">{titulo}</h2>
-      <p className={`mb-10 max-w-[460px] text-lg leading-relaxed md:text-xl ${claro ? "text-tinta/75" : "text-white/80"}`}>{texto}</p>
-      <div className="flex flex-wrap items-center gap-3">
-        <a href={linkSetor("drones", whatsapp)} target="_blank" rel="noopener" className="btn-zap group min-h-[60px] gap-3 !py-2 !pr-2 !pl-7 text-base transition hover:scale-[1.03] hover:shadow-2xl md:text-lg">
-          Pedir orçamento
-          <span className="grid size-12 shrink-0 place-items-center rounded-full bg-white text-mata transition-transform duration-300 group-hover:rotate-12"><Icone nome="seta" className="size-5 -rotate-45" /></span>
-        </a>
-        <Link href={href} className={`${claro ? "btn-escuro" : "btn-claro"} !px-7 !py-4 text-base`}>Saiba mais</Link>
+    <div className="max-w-xl space-y-6">
+      <p className={`rotulo ${claro ? "text-folha" : "text-broto"}`}><span className="h-px w-8 bg-current" /> {rotulo}</p>
+      <h2 className="titulo text-6xl sm:text-7xl lg:text-8xl">{titulo}</h2>
+      <p className={`text-lg ${claro ? "text-tinta/75" : "text-white/80"}`}>{texto}</p>
+      <div className="flex flex-wrap gap-3">
+        <Link href={href} className={`${claro ? "btn-escuro" : "btn-claro"} !px-7 !py-4 text-base`}>Saiba mais <Icone nome="seta" className="size-4" /></Link>
+        <a href={linkSetor("drones", whatsapp)} target="_blank" rel="noopener" className="btn-zap !px-7 !py-4 text-base"><Icone nome="zap" className="size-5" /> Pedir orçamento</a>
       </div>
     </div>
   );
