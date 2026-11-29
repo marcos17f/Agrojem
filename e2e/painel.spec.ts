@@ -22,7 +22,7 @@ test("cadastro no painel chega ao site e ao WhatsApp", async ({ page, context },
     await page.goto("/admin/produtos/");
     await expect(page).toHaveURL(/\/admin\/login\//);
     await page.getByLabel("E-mail").fill(EMAIL);
-    await page.getByLabel("Senha").fill(SENHA);
+    await page.getByLabel("Senha", { exact: true }).fill(SENHA);
     await page.getByRole("button", { name: "Entrar" }).click();
     await expect(page.getByRole("heading", { name: "Produtos" })).toBeVisible();
   });
@@ -87,7 +87,7 @@ test("promoção criada no painel aparece no site e some ao desativar", async ({
 
   await page.goto("/admin/login/");
   await page.getByLabel("E-mail").fill(EMAIL);
-  await page.getByLabel("Senha").fill(SENHA);
+  await page.getByLabel("Senha", { exact: true }).fill(SENHA);
   await page.getByRole("button", { name: "Entrar" }).click();
   // sem "volta", o login cai na tela inicial (resumo)
   await expect(page.getByRole("heading", { level: 1, name: /^Olá/ })).toBeVisible();
@@ -137,7 +137,7 @@ test("dados da loja e usuários (ADMIN) abrem e salvam", async ({ page }, info) 
   test.skip(info.project.name !== "desktop", "um navegador basta");
   await page.goto("/admin/login/?volta=/admin/loja/");
   await page.getByLabel("E-mail").fill(EMAIL);
-  await page.getByLabel("Senha").fill(SENHA);
+  await page.getByLabel("Senha", { exact: true }).fill(SENHA);
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page.getByRole("heading", { name: "Dados da loja" })).toBeVisible();
   await expect(page.getByLabel("Número (só dígitos, com 55 e DDD)")).toHaveValue(/^55\d{10,11}$/);
@@ -173,7 +173,7 @@ test("banner LGPD guarda a escolha e o clique no WhatsApp entra nas métricas", 
 
   await page.goto("/admin/login/?volta=/admin/metricas/");
   await page.getByLabel("E-mail").fill(EMAIL);
-  await page.getByLabel("Senha").fill(SENHA);
+  await page.getByLabel("Senha", { exact: true }).fill(SENHA);
   await page.getByRole("button", { name: "Entrar" }).click();
   await expect(page.getByRole("heading", { name: "Métricas" })).toBeVisible();
   await expect(page.getByText("Botão flutuante")).toBeVisible();
