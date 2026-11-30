@@ -1,22 +1,17 @@
 /**
- * Logo provisório em código (as duas marcas lado a lado).
- * Na versão final, trocar pelos arquivos SVG oficiais que a loja enviar.
+ * Logo oficial da Agrojem. O arquivo tem fundo branco e letras escuras, então fica sempre sobre uma placa branca
+ * (cabeçalho, rodapé e painel são verde-escuros).
  */
-export function Logo({ claro = true }: { claro?: boolean }) {
-  const cor = claro ? "text-white" : "text-mata";
+export function Logo() {
   return (
-    <span className={`flex items-center gap-3 ${cor}`}>
-      <svg viewBox="0 0 40 40" className="size-10 shrink-0" aria-hidden="true">
-        <rect width="40" height="40" rx="11" className="fill-broto" />
-        <path d="M20 7c4 5 8 9.5 8 14a8 8 0 0 1-16 0c0-4.5 4-9 8-14z" className="fill-anil" />
-        <path d="M11 30c6-1 12-4 18-11-2 8-8 12-18 11z" className="fill-mata" />
-      </svg>
-      <span className="leading-none">
-        <span className="font-display block text-[1.35rem] tracking-wide uppercase">Agrojem</span>
-        <span className="block text-[10px] font-bold tracking-[0.18em] uppercase opacity-80">
-          + Multigrãos Irrigação
-        </span>
-      </span>
-    </span>
+    // <img> e não next/image: o loader do site só gera as versões das fotos, e o logo é pequeno
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src="/img/logo-agrojem.webp"
+      alt="Agrojem Gurguéia Vale"
+      width={900}
+      height={266}
+      className="h-11 w-auto rounded-lg bg-white px-2 py-1"
+    />
   );
 }
