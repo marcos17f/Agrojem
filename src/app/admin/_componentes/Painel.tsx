@@ -260,6 +260,8 @@ export function Painel({ children }: { children: ReactNode }) {
     if (naLogin || !sessao) return;
     let ativo = true;
     const buscarBadges = () => {
+      // aba escondida não consulta: um painel esquecido aberto mantinha API e Neon acordados 24h (estourou as 100 CU-h)
+      if (document.visibilityState !== "visible") return;
       api<NavBadges>("/admin/nav/badges")
         .then((b) => {
           if (ativo && b) setBadges(b);
@@ -268,9 +270,11 @@ export function Painel({ children }: { children: ReactNode }) {
     };
     buscarBadges();
     const timer = window.setInterval(buscarBadges, 60_000);
+    document.addEventListener("visibilitychange", buscarBadges);
     return () => {
       ativo = false;
       window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", buscarBadges);
     };
   }, [naLogin, sessao]);
 

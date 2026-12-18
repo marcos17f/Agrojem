@@ -6,7 +6,7 @@ spring:
     username: ${DATABASE_USER:agrojem}
     password: ${DATABASE_PASSWORD:agrojem}
     hikari:
-      minimum-idle: 1
+      minimum-idle: 0 # sem conexão fixa: o Neon só acorda quando há tráfego real
       maximum-pool-size: 5
       connection-timeout: 15000
       idle-timeout: 180000 # 3 min (< max-lifetime): solta conexões ociosas antes do auto-suspend do Neon
