@@ -66,7 +66,7 @@ export async function Rodape() {
       </div>
       <div className="border-t border-white/10">
         <div className="container-site flex flex-col gap-2 py-6 text-xs text-white/50 sm:flex-row sm:items-center sm:justify-between">
-          <p>© {new Date().getFullYear()} {site.nomeCompleto}. Bom Jesus – PI.</p>
+          <p>© {new Date().getFullYear()} {site.nomeCompleto}. Bom Jesus – PI. Desenvolvido por <b className="font-semibold text-white/80">MarcosLab</b></p>
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <BotaoCookies />
             <span>DJI e Agras são marcas da SZ DJI Technology. Revenda autorizada.</span>
