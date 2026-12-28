@@ -68,8 +68,7 @@ Cada decisão registra o **contexto**, o que foi **decidido**, as **consequênci
 3. Badges do painel só com a aba visível.
 4. Agendador de campanhas não consulta o banco sem campanha em andamento ([ADR-010](#adr-010-campanhas-anti-bloqueio-e-sem-polling-ocioso)).
 5. Boot enxuto: JAR extraído, `TieredStopAtLevel=1`, `SerialGC`, `S3Client` sob demanda, `JPA_DDL_AUTO=none`.
-6. Aquecimento na experiência: login e orçamento chamam `/api/saude` enquanto a pessoa digita; o login tenta de novo uma vez.
-7. `render.yaml` declara o plano **starter** (sempre ligado) para o webhook do WhatsApp responder a qualquer hora.
+6. `render.yaml` declara o plano **starter** (sempre ligado) para o webhook do WhatsApp responder a qualquer hora.
 
 **Consequências.** ✅ Tudo continua útil no plano pago; para migrar, basta desligar o cron. ⚠️ No plano grátis, o webhook do WhatsApp fora do horário do cron chega com a API dormindo.
 

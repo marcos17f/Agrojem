@@ -46,7 +46,7 @@ Os detalhes (containers, sequências, modelo de dados e decisões) estão em [do
 
 ```
 ├── src/                Next.js 15 · React 19 · TypeScript strict · Tailwind v4 · Zod
-│   ├── app/            site público, /admin (painel) e rotas internas (/api/v1 proxy, /api/revalidar, /api/saude)
+│   ├── app/            site público, /admin (painel) e rotas internas (/api/v1 proxy, /api/revalidar)
 │   ├── components/     componentes do site
 │   └── lib/            acesso à API com cache por tag, dados de reserva, SEO, WhatsApp, métricas
 ├── api/                Spring Boot 3.5 · Java 21 · PostgreSQL 16 · Flyway (V1–V16) · JWT em cookie

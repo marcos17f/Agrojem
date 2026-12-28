@@ -23,7 +23,22 @@ export function salvarConsentimento(v: Consentimento) {
   } catch {
     /* sem storage: vale só para esta visita */
   }
+  if (v === "recusado") desligarAnalytics();
   window.dispatchEvent(new CustomEvent(EVENTO_CONSENTIMENTO, { detail: v }));
+}
+
+/** Recusou depois de ter aceitado: o GA já carregado para de enviar e os cookies dele somem (LGPD). */
+function desligarAnalytics() {
+  const id = process.env.NEXT_PUBLIC_GA_ID;
+  if (!id || !("dataLayer" in window)) return;
+  (window as unknown as Record<string, unknown>)[`ga-disable-${id}`] = true;
+  const dominio = location.hostname.replace(/^www\./, "");
+  for (const c of document.cookie.split(";")) {
+    const nome = (c.split("=")[0] ?? "").trim();
+    if (!nome.startsWith("_ga")) continue;
+    for (const d of ["", `; domain=.${dominio}`]) document.cookie = `${nome}=; max-age=0; path=/${d}`;
+  }
+  location.reload(); // tira o script do GA da página
 }
 
 export function reabrirConsentimento() {

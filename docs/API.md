@@ -43,7 +43,6 @@ Base: `/v1`. JSON em UTF-8. Em dev, a documentação interativa (springdoc) fica
 |---|---|---|---|
 | GET | `/v1/auth/eu` | Todos | Quem está logado, perfil e frentes |
 | GET | `/v1/admin/nav/badges` | Todos | Contadores do menu (o painel só consulta com a aba visível) |
-| POST | `/v1/admin/nav/telemetria` | Todos | Uso das telas do painel |
 
 ## Catálogo
 

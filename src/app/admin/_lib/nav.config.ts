@@ -451,19 +451,3 @@ export function formatBadge(valor?: number | null): string | null {
   if (valor == null || !Number.isFinite(valor) || valor <= 0) return null;
   return valor > 99 ? "99+" : String(Math.floor(valor));
 }
-
-/** Verifica se a feature flag NEW_SIDEBAR está ativa (padrão: true). */
-export function isNewSidebarEnabled(): boolean {
-  if (typeof window !== "undefined") {
-    try {
-      const override = window.localStorage.getItem("NEW_SIDEBAR");
-      if (override === "false" || override === "0") return false;
-      if (override === "true" || override === "1") return true;
-    } catch {
-      // ignora bloqueio de storage
-    }
-  }
-  const env = process.env.NEXT_PUBLIC_NEW_SIDEBAR;
-  if (env === "false" || env === "0") return false;
-  return true;
-}

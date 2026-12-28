@@ -32,7 +32,6 @@ import {
   X,
   type LucideIcon,
 } from "lucide-react";
-import { Icone } from "@/components/Icone";
 import { Logo } from "@/components/Logo";
 import { api } from "../_lib/api";
 import { PERFIS } from "../_lib/crm";
@@ -42,7 +41,6 @@ import {
   DEFAULT_TENANT_MODULES,
   findActiveNavItem,
   formatBadge,
-  isNewSidebarEnabled,
   NAV_ITEMS,
   permissionsForRole,
   resolveLegacyRedirect,
@@ -51,7 +49,7 @@ import {
   type NavItem,
   type NavSection,
 } from "../_lib/nav.config";
-import type { Perfil, Sessao } from "../_lib/tipos";
+import type { Sessao } from "../_lib/tipos";
 
 type Aviso = { id: number; texto: string; tipo: "ok" | "erro" };
 type Ctx = {
@@ -88,26 +86,6 @@ function IconeNav({ nome, className = "shrink-0" }: { nome: string; className?: 
   return <Comp size={19} strokeWidth={1.5} className={className} aria-hidden="true" />;
 }
 
-/** Menu legado mantido exclusivamente como fallback da feature flag NEW_SIDEBAR=false. */
-const menuLegado: { href: string; rotulo: string; emoji: string; grupo: string; perfis: Perfil[] }[] = [
-  { href: "/admin/", rotulo: "Início", emoji: "🏠", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR", "FINANCEIRO", "EDITOR"] },
-  { href: "/admin/funil/", rotulo: "Funil de Vendas", emoji: "🎯", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
-  { href: "/admin/agenda/", rotulo: "Agenda", emoji: "📅", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
-  { href: "/admin/mensagens/", rotulo: "Mensagens & Chat", emoji: "💬", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
-  { href: "/admin/lembretes/", rotulo: "Lembretes & Disparos", emoji: "⏰", grupo: "Operação", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
-  { href: "/admin/clientes/", rotulo: "Clientes & Carteira", emoji: "👥", grupo: "Clientes & Vendas", perfis: ["ADMIN", "GERENTE", "VENDEDOR"] },
-  { href: "/admin/promocoes/", rotulo: "Promoções & Ofertas", emoji: "📢", grupo: "Clientes & Vendas", perfis: ["ADMIN", "GERENTE", "EDITOR"] },
-  { href: "/admin/campanhas/", rotulo: "Campanhas", emoji: "📣", grupo: "Clientes & Vendas", perfis: ["ADMIN", "GERENTE"] },
-  { href: "/admin/produtos/", rotulo: "Produtos & Catálogo", emoji: "🏷️", grupo: "Catálogo", perfis: ["ADMIN", "GERENTE", "VENDEDOR", "EDITOR"] },
-  { href: "/admin/categorias/", rotulo: "Categorias", emoji: "📂", grupo: "Catálogo", perfis: ["ADMIN", "GERENTE", "EDITOR"] },
-  { href: "/admin/financeiro/", rotulo: "Financeiro & Caixa", emoji: "💰", grupo: "Gestão", perfis: ["ADMIN", "FINANCEIRO"] },
-  { href: "/admin/metricas/", rotulo: "Métricas & Relatórios", emoji: "📈", grupo: "Gestão", perfis: ["ADMIN", "GERENTE", "FINANCEIRO", "EDITOR"] },
-  { href: "/admin/usuarios/", rotulo: "Usuários & Equipe", emoji: "👥", grupo: "Gestão", perfis: ["ADMIN"] },
-  { href: "/admin/whatsapp/", rotulo: "Conexão WhatsApp", emoji: "📱", grupo: "Configurações", perfis: ["ADMIN"] },
-  { href: "/admin/loja/", rotulo: "Loja & Site", emoji: "🏪", grupo: "Configurações", perfis: ["ADMIN"] },
-  { href: "/admin/configuracoes-funil/", rotulo: "Configurações do Funil", emoji: "⚙️", grupo: "Configurações", perfis: ["ADMIN"] },
-];
-
 const IDS_MOBILE_FIXOS = ["inicio", "funil", "conversas", "agenda"];
 const SECOES_PRINCIPAIS: NavSection[] = ["main", "secondary", "management"];
 
@@ -131,19 +109,13 @@ export function Painel({ children }: { children: ReactNode }) {
   const [sessao, setSessao] = useState<Sessao | null>(null);
   const [erroSessao, setErroSessao] = useState<string | null>(null);
   const [tentativaSessao, setTentativaSessao] = useState(0);
-  const [menuAberto, setMenuAberto] = useState(false);
   const [maisAberto, setMaisAberto] = useState(false);
   const [recolhida, setRecolhida] = useState(false);
-  const [usarNovaSidebar, setUsarNovaSidebar] = useState(true);
   const [badges, setBadges] = useState<NavBadges>({ funilAbertos: 0, agendaHoje: 0, conversasNaoLidas: 0 });
   const [avisos, setAvisos] = useState<Aviso[]>([]);
   const [pergunta, setPergunta] = useState<{ texto: string; botao: string } | null>(null);
   const resposta = useRef<(sim: boolean) => void>(() => {});
   const dialogo = useRef<HTMLDialogElement>(null);
-
-  useEffect(() => {
-    setUsarNovaSidebar(isNewSidebarEnabled());
-  }, []);
 
   const definirSessao = useCallback((nova: Sessao | null) => {
     setSessao(nova);
@@ -192,7 +164,6 @@ export function Painel({ children }: { children: ReactNode }) {
   }, [sessao]);
 
   useEffect(() => {
-    setMenuAberto(false);
     setMaisAberto(false);
   }, [caminho]);
 
@@ -241,19 +212,17 @@ export function Painel({ children }: { children: ReactNode }) {
   // Redirecionamento client-side de rotas antigas e Guard RBAC de rota
   useEffect(() => {
     if (naLogin) return;
-    if (usarNovaSidebar) {
-      const destinoLegado = resolveLegacyRedirect(caminho);
-      if (destinoLegado && destinoLegado !== caminho) {
-        router.replace(destinoLegado);
-        return;
-      }
+    const destinoLegado = resolveLegacyRedirect(caminho);
+    if (destinoLegado && destinoLegado !== caminho) {
+      router.replace(destinoLegado);
+      return;
     }
     if (!sessao) return;
     if (!rotaAutorizada) {
       avisar("Você não tem permissão para acessar esta área.", "erro");
       router.replace("/admin/");
     }
-  }, [naLogin, usarNovaSidebar, caminho, sessao, rotaAutorizada, router, avisar]);
+  }, [naLogin, caminho, sessao, rotaAutorizada, router, avisar]);
 
   // Polling único de badges a cada 60s
   useEffect(() => {
@@ -277,20 +246,6 @@ export function Painel({ children }: { children: ReactNode }) {
       document.removeEventListener("visibilitychange", buscarBadges);
     };
   }, [naLogin, sessao]);
-
-  // Telemetria simples nav_click
-  const registrarClique = useCallback(
-    (itemId: string) => {
-      if (!sessao) return;
-      const payload = {
-        itemId,
-        userRole: sessao.perfil,
-        timestamp: new Date().toISOString(),
-      };
-      api("/admin/nav/telemetria", { metodo: "POST", corpo: payload }).catch(() => {});
-    },
-    [sessao],
-  );
 
   function responder(sim: boolean) {
     setPergunta(null);
@@ -340,7 +295,6 @@ export function Painel({ children }: { children: ReactNode }) {
         title={recolhida ? item.label : undefined}
         aria-label={recolhida ? item.label : undefined}
         aria-current={ativo ? "page" : undefined}
-        onClick={() => registrarClique(item.id)}
         className={`group relative flex h-10 w-full items-center rounded-lg text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-broto ${
           recolhida ? "justify-center px-0" : "gap-3 px-3"
         } ${
@@ -409,40 +363,6 @@ export function Painel({ children }: { children: ReactNode }) {
       <div className="fixed inset-0 z-[80] overflow-y-auto bg-areia text-tinta">
         {naLogin ? (
           children
-        ) : !usarNovaSidebar ? (
-          /* Fallback para a sidebar antiga caso a feature flag NEW_SIDEBAR esteja desligada */
-          <div className="lg:grid lg:min-h-full lg:grid-cols-[16rem_1fr]">
-            <aside className="bg-mata text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto">
-              <div className="flex items-center justify-between px-5 py-4">
-                <Link href="/admin/" aria-label="Painel"><Logo /></Link>
-                <button type="button" className="rounded-full p-2 hover:bg-white/10 lg:hidden" aria-label="Abrir menu" aria-expanded={menuAberto} onClick={() => setMenuAberto((v) => !v)}>
-                  <Icone nome={menuAberto ? "fechar" : "menu"} className="size-6" />
-                </button>
-              </div>
-              <nav className={`${menuAberto ? "block" : "hidden"} px-3 pb-4 lg:block`} aria-label="Menu principal">
-                {menuLegado.filter((m) => sessao && m.perfis.includes(sessao.perfil)).map((m, i, lista) => {
-                  const ativo = m.href === "/admin/" ? caminho.replace(/\/$/, "") === "/admin" : caminho.startsWith(m.href);
-                  return (
-                    <Fragment key={m.href}>
-                      {m.grupo !== lista[i - 1]?.grupo && <p className="rotulo px-3 pb-1 pt-4 text-broto first:pt-1">{m.grupo}</p>}
-                      <Link href={m.href} aria-current={ativo ? "page" : undefined}
-                        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition ${ativo ? "bg-white/15 text-white" : "text-white/75 hover:bg-white/10"}`}>
-                        <span className="w-5 text-center text-base leading-none" aria-hidden>{m.emoji}</span> {m.rotulo}
-                      </Link>
-                    </Fragment>
-                  );
-                })}
-                <div className="mt-6 border-t border-white/10 px-3 pt-4 text-sm">
-                  {sessao && <p className="font-semibold">{sessao.nome}<span className="block text-xs text-white/60">{PERFIS[sessao.perfil]}</span></p>}
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    <Link href="/" target="_blank" className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Ver site</Link>
-                    <button type="button" onClick={sair} className="rounded-full bg-white/10 px-3 py-1.5 text-xs font-bold hover:bg-white/20">Sair</button>
-                  </div>
-                </div>
-              </nav>
-            </aside>
-            <div className="min-w-0 px-4 py-6 sm:px-8 sm:py-10">{conteudoProtegido}</div>
-          </div>
         ) : (
           /* Nova Sidebar + Abas Internas + Bottom Navigation Mobile */
           <div className={`min-h-full md:grid ${recolhida ? "md:grid-cols-[4rem_1fr]" : "md:grid-cols-[15.5rem_1fr]"} transition-[grid-template-columns] duration-200`}>
@@ -565,7 +485,6 @@ export function Painel({ children }: { children: ReactNode }) {
                           key={aba.id}
                           href={aba.route}
                           aria-current={abaAtiva ? "page" : undefined}
-                          onClick={() => registrarClique(aba.id)}
                           className={`relative whitespace-nowrap rounded-t-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-mata ${
                             abaAtiva
                               ? "bg-white text-mata shadow-xs ring-1 ring-mata/10 after:absolute after:inset-x-3 after:bottom-0 after:h-[3px] after:rounded-t after:bg-folha"
@@ -596,7 +515,6 @@ export function Painel({ children }: { children: ReactNode }) {
                     key={item.id}
                     href={item.route}
                     aria-current={ativo ? "page" : undefined}
-                    onClick={() => registrarClique(item.id)}
                     className={`relative flex flex-1 flex-col items-center justify-center gap-1 text-[11px] font-semibold transition ${
                       ativo ? "text-broto" : "text-gray-300 hover:text-white"
                     }`}
@@ -665,10 +583,7 @@ export function Painel({ children }: { children: ReactNode }) {
                           key={item.id}
                           href={item.route}
                           aria-current={ativo ? "page" : undefined}
-                          onClick={() => {
-                            registrarClique(item.id);
-                            setMaisAberto(false);
-                          }}
+                          onClick={() => setMaisAberto(false)}
                           className={`flex h-10 items-center gap-3 rounded-lg px-3 text-sm font-semibold ${
                             ativo ? "bg-white/10 text-broto" : "text-gray-300 hover:bg-white/5 hover:text-white"
                           }`}

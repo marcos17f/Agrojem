@@ -15,13 +15,11 @@ export function middleware(req: NextRequest) {
     login.search = `?volta=${encodeURIComponent(pathname + search)}`;
     return NextResponse.redirect(login);
   }
-  if (process.env.NEXT_PUBLIC_NEW_SIDEBAR !== "false") {
-    const destino = resolveLegacyRedirect(pathname);
-    if (destino && destino !== pathname) {
-      const redir = req.nextUrl.clone();
-      redir.pathname = destino;
-      return NextResponse.redirect(redir);
-    }
+  const destino = resolveLegacyRedirect(pathname);
+  if (destino && destino !== pathname) {
+    const redir = req.nextUrl.clone();
+    redir.pathname = destino;
+    return NextResponse.redirect(redir);
   }
   const resposta = NextResponse.next();
   resposta.headers.set("X-Robots-Tag", "noindex, nofollow");

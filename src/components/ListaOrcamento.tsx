@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState, type FormEvent } from "react";
+import { useState, type FormEvent } from "react";
 import { Icone } from "./Icone";
 import { useOrcamento } from "./OrcamentoProvider";
 import { linkWhatsApp } from "@/lib/whatsapp";
@@ -14,7 +14,7 @@ type PedidoRegistrado = { numero?: number; recusados: string[] };
  * Registra o pedido na API (vira orçamento no painel) e devolve o número. Se a API falhar ou demorar mais de 4 s,
  * devolve null: o WhatsApp abre do mesmo jeito, sem número (a loja não perde a venda).
  */
-async function registrarPedido(corpo: object): Promise<PedidoRegistrado | null> {
+async function registrarPedido(corpo: { itens: { slug: string }[]; [campo: string]: unknown }): Promise<PedidoRegistrado | null> {
   try {
     const r = await fetch("/api/v1/orcamentos/", {
       method: "POST",
@@ -22,7 +22,10 @@ async function registrarPedido(corpo: object): Promise<PedidoRegistrado | null> 
       body: JSON.stringify(corpo),
       signal: AbortSignal.timeout(4000),
     });
-    return r.ok ? ((await r.json()) as PedidoRegistrado) : null;
+    if (r.ok) return (await r.json()) as PedidoRegistrado;
+    // nenhum item está mais no catálogo: a API recusa o pedido inteiro (400 no campo "itens")
+    const erro = (await r.json().catch(() => null)) as { campos?: { itens?: string } } | null;
+    return erro?.campos?.itens ? { recusados: corpo.itens.map((i) => i.slug) } : null;
   } catch {
     return null;
   }
@@ -34,14 +37,6 @@ export function ListaOrcamento() {
   const [aviso, setAviso] = useState("");
   const [enviando, setEnviando] = useState(false);
   const whatsapp = useWhatsApp();
-
-  // Acorda a API (Render) em background enquanto o visitante preenche os dados, evitando timeout de 4 s no envio.
-  useEffect(() => {
-    if (itens.length === 0) return;
-    const ctrl = new AbortController();
-    fetch("/api/saude/", { cache: "no-store", signal: ctrl.signal }).catch(() => {});
-    return () => ctrl.abort();
-  }, [itens.length]);
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();

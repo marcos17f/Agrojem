@@ -67,6 +67,24 @@ class AuthIT extends TesteIntegracao {
     }
 
     @Test
+    void loginNaPropriaContaNaoZeraTentativasContraOutra() throws Exception {
+        mvc.perform(post("/v1/admin/usuarios").cookie(admin()).contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"nome\":\"Vendedor\",\"email\":\"forca-bruta@teste.local\",\"senha\":\"senha-vendedor-1\",\"perfil\":\"VENDEDOR\",\"frentes\":[\"DRONES\"],\"ativo\":true}"))
+                .andExpect(status().isCreated());
+        String contraAdmin = "{\"email\":\"admin@teste.local\",\"senha\":\"chute\"}";
+        for (int i = 0; i < 4; i++) {
+            mvc.perform(post("/v1/auth/login").with(r -> { r.setRemoteAddr("10.9.7.7"); return r; }).contentType(MediaType.APPLICATION_JSON)
+                    .content(contraAdmin)).andExpect(status().isUnauthorized());
+        }
+        mvc.perform(post("/v1/auth/login").with(r -> { r.setRemoteAddr("10.9.7.7"); return r; }).contentType(MediaType.APPLICATION_JSON)
+                .content("{\"email\":\"forca-bruta@teste.local\",\"senha\":\"senha-vendedor-1\"}")).andExpect(status().isOk());
+        mvc.perform(post("/v1/auth/login").with(r -> { r.setRemoteAddr("10.9.7.7"); return r; }).contentType(MediaType.APPLICATION_JSON)
+                .content(contraAdmin)).andExpect(status().isUnauthorized());
+        mvc.perform(post("/v1/auth/login").with(r -> { r.setRemoteAddr("10.9.7.7"); return r; }).contentType(MediaType.APPLICATION_JSON)
+                .content(contraAdmin)).andExpect(status().isTooManyRequests());
+    }
+
+    @Test
     void editorNaoGerenciaUsuariosELojaEPerdeAcessoAoSerDesativado() throws Exception {
         Cookie admin = admin();
         String criado = mvc.perform(post("/v1/admin/usuarios").cookie(admin).contentType(MediaType.APPLICATION_JSON)

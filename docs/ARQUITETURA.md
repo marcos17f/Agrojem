@@ -72,7 +72,6 @@ flowchart LR
         pages["Páginas ISR<br/>cache por tag"]
         proxy["/api/v1/[...caminho]<br/>proxy com cookie"]
         reval["/api/revalidar"]
-        saude["/api/saude<br/>aquecimento"]
     end
 
     subgraph spring["API Spring Boot (Render)"]
@@ -97,7 +96,6 @@ flowchart LR
     evo -->|"webhook MESSAGES_UPSERT"| rest
     svc -->|envio| evo
     jobs --> svc
-    saude --> rest
 ```
 
 - **Autoridade no servidor.** O painel esconde botões e abas para facilitar o uso, mas toda regra de acesso, transição de funil, carteira e validação é imposta na API (Spring Security, serviços e `CHECK` no banco).
@@ -187,7 +185,6 @@ flowchart LR
 | `src/app/admin/_lib/` | Cliente da API, tipos, validações Zod, configuração do menu por perfil (`nav.config`) |
 | `src/app/api/v1/[...caminho]/` | Proxy do painel para a API ([ADR-002](DECISOES.md#adr-002-proxy-do-painel-com-cookie-no-mesmo-domínio)) |
 | `src/app/api/revalidar/` | Webhook que a API chama depois de salvar (confere `x-revalidate-secret`) |
-| `src/app/api/saude/` | Acorda API e banco enquanto a pessoa digita no login ou no orçamento |
 | `src/middleware.ts` | `/admin` sem cookie vai para o login; painel com `noindex` e `no-store` |
 | `src/lib/api.ts` | Busca na API com cache por tag e dados de reserva se a API não responder |
 | `src/lib/seo.ts`, `sitemap.ts`, `robots.ts` | Metadata, JSON-LD, sitemap e robots |
@@ -344,10 +341,9 @@ sequenceDiagram
     participant L as Limitador
     participant DB as PostgreSQL
 
-    N->>X: abre /admin/login (dispara /api/saude em background)
     N->>X: POST /api/v1/auth/login
     X->>A: encaminha
-    A->>L: 5 tentativas / 15 min por HMAC do IP
+    A->>L: 5 tentativas / 15 min por HMAC do IP + e-mail
     A->>DB: usuário por e-mail
     Note over A: e-mail inexistente compara com HASH_FALSO (mesmo tempo)
     A-->>N: Set-Cookie agrojem_sessao (JWT 8 h, HttpOnly, Secure, Lax) + sessão
@@ -389,7 +385,7 @@ Fuso `America/Fortaleza`. Os diários ficam no começo do horário comercial, qu
 |---|---|
 | API fora do ar | Site serve a última versão do cache; sem `API_URL`, dados de reserva |
 | Webhook de revalidação falha | 3 tentativas; ISR refaz a página em até 1 h |
-| Cold start (plano fraco) | `/api/saude` aquece no login e no orçamento; 1 nova tentativa automática no login; proxy responde 503 amigável depois de 55 s |
+| Cold start (plano fraco) | Plano starter não dorme; se a API demorar, o proxy responde 503 amigável depois de 55 s |
 | Duas pessoas editam o mesmo registro | `@Version` em produto, promoção, loja, cliente, orçamento e configuração do CRM → 409 |
 | Dois pedidos removem o último ADMIN | `SELECT ... FOR UPDATE` em `travarAdminsAtivos()` |
 | Mensagens simultâneas do mesmo número | Trava por WhatsApp; gravação com `ON CONFLICT wa_id` |
@@ -449,7 +445,6 @@ Sempre existe pelo menos um `ADMIN` ativo.
 | Processo no ar | `/actuator/health` (health check do Render) e `/v1/ping` (sem banco) |
 | Revalidação do site | Log `Revalidação do site falhou` no Render |
 | Webhook recusado | Log `Webhook WhatsApp recusado` |
-| Uso do painel | `POST /v1/admin/nav/telemetria` |
 | Métricas de negócio | `/admin/metricas` e `/admin/relatorios` (CSV) |
 | Testes de regressão visual | `e2e/sem-diferenca.spec.ts` |
 
