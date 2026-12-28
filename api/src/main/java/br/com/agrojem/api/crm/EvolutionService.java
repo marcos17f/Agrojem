@@ -22,7 +22,9 @@ public class EvolutionService {
     EvolutionService(EvolutionProps props, RestClient.Builder builder) {
         this.props = props;
         if (props.url() != null && !props.url().isBlank()) {
-            var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
+            // HTTP/1.1 fixo: em http:// o Java tenta subir para HTTP/2 (h2c) e servidores Node (Next, Evolution) derrubam a conexão
+            var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                    .connectTimeout(Duration.ofSeconds(5)).build());
             factory.setReadTimeout(Duration.ofSeconds(20)); // cobre delayDigitando (até 8 s) + latência da Evolution
             this.http = builder.baseUrl(props.url()).requestFactory(factory).build();
         } else {

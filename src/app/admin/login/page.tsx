@@ -4,9 +4,12 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useState, type FormEvent } from "react";
 import { Logo } from "@/components/Logo";
 import { Campo, usePainel } from "../_componentes/Painel";
-import { api, mensagemDe } from "../_lib/api";
+import { api, ErroApi, mensagemDe } from "../_lib/api";
 import { errosDe, esquemaLogin } from "../_lib/esquemas";
 import type { Sessao } from "../_lib/tipos";
+
+// API fora por instantes (deploy ou reinício): o login tenta de novo uma vez sozinho
+const STATUS_FORA = new Set([0, 502, 503, 504]);
 
 function Formulario() {
   const router = useRouter();
@@ -25,7 +28,14 @@ function Formulario() {
     setErros({});
     setEnviando(true);
     try {
-      const sessao = await api<Sessao>("/auth/login", { metodo: "POST", corpo: dados.data });
+      let sessao: Sessao;
+      try {
+        sessao = await api<Sessao>("/auth/login", { metodo: "POST", corpo: dados.data });
+      } catch (err) {
+        if (!(err instanceof ErroApi && STATUS_FORA.has(err.status))) throw err;
+        await new Promise((r) => window.setTimeout(r, 1500));
+        sessao = await api<Sessao>("/auth/login", { metodo: "POST", corpo: dados.data });
+      }
       // Aproveita a sessão já devolvida pelo login para evitar um GET /auth/eu extra na entrada do painel.
       definirSessao(sessao);
       // só aceita voltar para dentro do painel e nunca para a própria tela de login

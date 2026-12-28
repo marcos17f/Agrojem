@@ -23,7 +23,9 @@ public class Revalidacao {
     private final String segredo;
 
     public Revalidacao(AppProps props, RestClient.Builder builder) {
-        var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build());
+        // HTTP/1.1 fixo: em http:// o Java tenta subir para HTTP/2 (h2c) e servidores Node (Next, Evolution) derrubam a conexão
+        var factory = new JdkClientHttpRequestFactory(HttpClient.newBuilder().version(HttpClient.Version.HTTP_1_1)
+                .connectTimeout(Duration.ofSeconds(5)).build());
         factory.setReadTimeout(Duration.ofSeconds(10));
         this.http = builder.baseUrl(props.siteUrl()).requestFactory(factory).build();
         this.segredo = props.revalidateSecret();
