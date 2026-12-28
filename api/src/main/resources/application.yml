@@ -30,6 +30,8 @@ server:
     force: true
 
 management.endpoints.web.exposure.include: health
+# o health check do Render bate aqui a cada poucos segundos; checar o banco mantinha o Neon sempre acordado e estourava a cota
+management.health.db.enabled: false
 
 springdoc.swagger-ui.path: /docs
 
