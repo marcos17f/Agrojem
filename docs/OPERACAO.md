@@ -121,6 +121,13 @@ flowchart LR
 - `API_URL`, `NEXT_PUBLIC_SITE_URL` e `REVALIDATE_SECRET` no projeto.
 - O `prebuild` gera as imagens (`scripts/imagens.mjs`).
 
+### Rollback (voltar para a versão anterior)
+
+1. **Antes de subir:** anote o commit que está no ar (`git log -1 main`) e faça um `pg_dump` (seção 7) se a versão traz migração nova.
+2. **Código sem migração nova:** `git revert <commit>` em uma branch, PR e merge em `main`. O deploy refaz a versão anterior. No Render e na Vercel também dá para clicar em **Rollback** no deploy anterior (mais rápido, mas o `main` continua com o código novo: faça o revert depois).
+3. **Com migração nova (Flyway):** o Flyway não desfaz migração. Se a versão antiga não roda com o schema novo, restaure o `pg_dump` feito no passo 1 (seção 7) e só então volte o código. Migrações que só **acrescentam** (coluna nova com padrão, tabela nova) deixam a versão antiga rodando: prefira esse tipo.
+4. **Conferir:** login no painel, uma página de produto no site e `/actuator/health`.
+
 ## 6. CI e testes
 
 ```bash
@@ -158,6 +165,16 @@ gunzip -c agrojem_AAAA-MM-DD.sql.gz | psql "postgresql://...banco-destino..."
 
 As fotos ficam no R2 e não entram no `pg_dump`.
 
+**Restauração testada em 28/12/2026** (banco local, formato custom do `pg_dump`): 23 tabelas com a mesma contagem de linhas e o mesmo MD5 dos produtos depois de restaurar num Postgres vazio.
+
+```bash
+pg_dump -Fc --no-owner "postgresql://..." -f agrojem.dump
+pg_restore --no-owner -d "postgresql://...banco-vazio..." agrojem.dump
+# conferir: contagem por tabela igual nos dois bancos e 16+ linhas em flyway_schema_history
+```
+
+**VPS:** agende o `pg_dump` no cron da própria máquina e copie o arquivo para fora dela (outro servidor, R2 ou Drive). Backup no mesmo disco não protege contra perda da VPS.
+
 ## 8. Monitoramento
 
 | O quê | Onde |
@@ -173,14 +190,14 @@ As fotos ficam no R2 e não entram no `pg_dump`.
 
 | Sintoma | Causa provável | O que fazer |
 |---|---|---|
-| Login demora fora do horário comercial | API acordando (plano grátis) | Normal fora da janela do cron. O login aquece e tenta de novo sozinho. No horário, conferir o cron-job.org |
+| Login demora fora do horário comercial | API acordando (plano grátis) | Normal fora da janela do cron. O login tenta de novo uma vez sozinho. No horário, conferir o cron-job.org |
 | `503 Servidor acordando` | O proxy da Vercel chegou a 55 s antes de a API subir | Esperar ~10 s e tentar de novo; nos logs do Render, procurar erro de conexão com o Neon ou variável faltando |
 | A API não sobe em produção | Segredo de exemplo ou com menos de 32 caracteres | Gerar com `openssl rand -hex 32` |
 | Neon suspenso por cota | CU-h do mês esgotadas | Conferir se não há ping 24 h, painel aberto esquecido ou campanha travada em `ENVIANDO`; esperar a virada do mês ou subir de plano |
 | Mensagens do WhatsApp não chegam no painel | Chave ou instância divergentes, ou webhook não apontado | Comparar `EVOLUTION_API_KEY`/`EVOLUTION_INSTANCE` com a Evolution; webhook em `/v1/publico/whatsapp/webhook` com `MESSAGES_UPSERT` |
 | Mensagem de número novo não virou cliente | Não pediu orçamento/preço/produto | Esperado ([ADR-011](DECISOES.md#adr-011-whatsapp-só-vira-cliente-quem-pede-atendimento)); cadastrar o cliente à mão |
 | Campanha não está enviando | Fora do expediente, teto do dia atingido ou Evolution desconectada | Conferir o expediente em `/admin/configuracoes/funil` e o status do WhatsApp; retoma sozinha no próximo horário útil |
-| Alteração no painel não apareceu no site | `REVALIDATE_SECRET` diferente entre Render e Vercel | Igualar; mesmo assim, a página se atualiza em até 1 h |
+| Alteração no painel não apareceu no site | `REVALIDATE_SECRET` diferente entre Render e Vercel | Igualar; mesmo assim, a página se atualiza em até 1 h. Na VPS com `SITE_URL=http://...`, precisa da versão com HTTP/1.1 fixo na `Revalidacao` (28/12/2026) |
 | `409` ao salvar | Outra pessoa salvou antes | Recarregar a tela e refazer a mudança |
 | Foto sumiu depois de reiniciar a API | `IMAGENS_ARMAZENAMENTO=local` em produção | Usar `r2` (o disco do Render é apagado a cada deploy) |
 | Teste de integração não roda localmente | Docker parado | Subir o Docker (Testcontainers) |
