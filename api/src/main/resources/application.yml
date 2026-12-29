@@ -7,7 +7,7 @@ spring:
     password: ${DATABASE_PASSWORD:agrojem}
     hikari:
       minimum-idle: 0 # sem conexão fixa: o Neon só acorda quando há tráfego real
-      maximum-pool-size: 5
+      maximum-pool-size: ${DB_POOL_MAX:5} # 5 cabe no Neon grátis; na VPS com Postgres local, 10-20 (teste de carga 28/12/2026)
       connection-timeout: 15000
       idle-timeout: 180000 # 3 min (< max-lifetime): solta conexões ociosas antes do auto-suspend do Neon
       max-lifetime: 240000 # 4 min (< 5 min do auto-suspend do Neon): evita usar conexão morta
@@ -30,8 +30,9 @@ server:
     force: true
 
 management.endpoints.web.exposure.include: health
-# o health check do Render bate aqui a cada poucos segundos; checar o banco mantinha o Neon sempre acordado e estourava a cota
-management.health.db.enabled: false
+# health com banco desligado por padrão: no Render + Neon grátis o health check a cada poucos segundos mantinha o banco
+# sempre acordado e estourou a cota. Na VPS (Postgres próprio) defina HEALTH_DB=true para banco fora = DOWN no monitor.
+management.health.db.enabled: ${HEALTH_DB:false}
 
 springdoc.swagger-ui.path: /docs
 

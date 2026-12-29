@@ -23,6 +23,9 @@ services:
       # Flyway já aplica/valida o schema e o CI roda ddl-auto=validate; desligar no Render evita várias queries de catálogo no Neon no boot
       - key: JPA_DDL_AUTO
         value: none
+      # health check sem banco: com o Neon grátis, testar o banco a cada poucos segundos estourou a cota (28/12/2026)
+      - key: HEALTH_DB
+        value: "false"
       # documentação da API (Swagger) fechada em produção
       - key: SPRINGDOC_API_DOCS_ENABLED
         value: "false"
