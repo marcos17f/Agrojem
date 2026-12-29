@@ -31,6 +31,32 @@ class ClienteIT extends TesteIntegracao {
     }
 
     @Test
+    void lgpdExportaEAnonimizaAPedidoDoTitularSoGestor() throws Exception {
+        Cookie admin = admin();
+        String numero = numeroFicticio();
+        long id = criar(admin, cliente("Titular LGPD", numero));
+        Cookie vendedor = novoUsuario("VENDEDOR", "DRONES");
+        mvc.perform(get("/v1/admin/crm/clientes/" + id + "/exportar").cookie(vendedor)).andExpect(status().isForbidden());
+        mvc.perform(post("/v1/admin/crm/clientes/" + id + "/anonimizar").cookie(vendedor)).andExpect(status().isForbidden());
+
+        mvc.perform(get("/v1/admin/crm/clientes/" + id + "/exportar").cookie(admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.cliente.nome").value("Titular LGPD"))
+                .andExpect(jsonPath("$.cliente.whatsapp").value("55" + numero.replaceAll("\\D", "")))
+                .andExpect(jsonPath("$.mensagens").isArray())
+                .andExpect(jsonPath("$.compromissos").isArray());
+
+        mvc.perform(post("/v1/admin/crm/clientes/" + id + "/anonimizar").cookie(admin))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.nome").value("Cliente anonimizado"))
+                .andExpect(jsonPath("$.cidade").value("-"))
+                .andExpect(jsonPath("$.aceitaPromocoes").value(false))
+                .andExpect(jsonPath("$.arquivado").value(true));
+        // o número some: um cadastro novo com o mesmo WhatsApp não esbarra no anonimizado
+        criar(admin, cliente("Titular voltou", numero));
+    }
+
+    @Test
     void mesmoWhatsappEscritoDeOutroJeitoNaoDuplica() throws Exception {
         Cookie admin = admin();
         String numero = numeroFicticio();

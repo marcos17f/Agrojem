@@ -67,6 +67,8 @@ Toda gravação no catálogo dispara a revalidação do site depois do commit.
 | GET / PUT | `/v1/admin/crm/clientes/{id}` | Detalhe e edição |
 | PATCH | `/v1/admin/crm/clientes/{id}/arquivado` | Arquivar (nunca apaga) |
 | PUT | `/v1/admin/crm/clientes/{id}/carteira` | Transferir de vendedor (ADMIN/GERENTE; grava histórico) |
+| GET | `/v1/admin/crm/clientes/{id}/exportar` | LGPD: tudo sobre o cliente em JSON (ADMIN/GERENTE) |
+| POST | `/v1/admin/crm/clientes/{id}/anonimizar` | LGPD: anonimiza a pedido do titular, sem volta (ADMIN/GERENTE) |
 | GET | `/v1/admin/crm/vendedores` | Vendedores e frentes |
 | GET / POST | `/v1/admin/crm/orcamentos` | Funil e criação manual |
 | GET / PUT | `/v1/admin/crm/orcamentos/{id}` | Detalhe e edição |

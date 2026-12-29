@@ -5,6 +5,7 @@ import br.com.agrojem.api.crm.ClienteDtos.CarteiraForm;
 import br.com.agrojem.api.crm.ClienteDtos.ClienteDto;
 import br.com.agrojem.api.crm.ClienteDtos.ClienteForm;
 import br.com.agrojem.api.crm.ClienteDtos.ClienteResumo;
+import br.com.agrojem.api.crm.ClienteDtos.ExportacaoDto;
 import br.com.agrojem.api.crm.ClienteDtos.VendedorDto;
 import jakarta.validation.Valid;
 import java.util.List;
@@ -58,6 +59,18 @@ public class ClienteController {
     @PatchMapping("/v1/admin/crm/clientes/{id}/arquivado")
     public ClienteDto arquivar(@PathVariable long id, @RequestBody ArquivadoForm form) {
         return servico.arquivar(id, form.arquivado());
+    }
+
+    /** LGPD: exportação a pedido do titular (JSON). */
+    @GetMapping("/v1/admin/crm/clientes/{id}/exportar")
+    public ExportacaoDto exportar(@PathVariable long id) {
+        return servico.exportar(id);
+    }
+
+    /** LGPD: anonimização a pedido do titular. Não tem volta. */
+    @PostMapping("/v1/admin/crm/clientes/{id}/anonimizar")
+    public ClienteDto anonimizar(@PathVariable long id) {
+        return servico.anonimizar(id);
     }
 
     @GetMapping("/v1/admin/crm/vendedores")

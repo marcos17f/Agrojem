@@ -89,6 +89,8 @@ Outros domínios liberados no CORS da API: `www.agrojemmultigraos.com.br`, `agro
 | `IMAGENS_PASTA`, `IMAGENS_TAMANHO_MAXIMO`, `IMAGENS_URL_PUBLICA` | Fotos | Em R2, a URL pública do bucket |
 | `R2_BUCKET`, `R2_ENDPOINT`, `R2_ACCESS_KEY`, `R2_SECRET_KEY` | Cloudflare R2 | Token com permissão só no bucket |
 | `JPA_DDL_AUTO` | `none` em produção | O Flyway cuida do schema |
+| `DB_POOL_MAX` | Conexões com o banco | Padrão 5 (Neon grátis). VPS com Postgres local: 15 |
+| `HEALTH_DB` | Health check testa o banco | Padrão `false` (Neon grátis). VPS: `true` |
 | `SPRINGDOC_API_DOCS_ENABLED`, `SPRINGDOC_SWAGGER_UI_ENABLED` | Swagger | `false` em produção |
 | `JAVA_TOOL_OPTIONS` | Memória e boot | Definida no `render.yaml` |
 
@@ -121,7 +123,19 @@ flowchart LR
 - `API_URL`, `NEXT_PUBLIC_SITE_URL` e `REVALIDATE_SECRET` no projeto.
 - O `prebuild` gera as imagens (`scripts/imagens.mjs`).
 
+### VPS (planejado)
+
+- **Máquina:** 2 vCPU ou mais e 2 GB+ de RAM (API ~1 GB, Postgres, site). No teste de carga de 28/12/2026, meia CPU com 5 conexões engasgou com 20 pessoas no painel; 2 CPUs com 20 conexões aguentaram 200 sem erro.
+- **API:** `HEALTH_DB=true`, `DB_POOL_MAX=15`, `JAVA_TOOL_OPTIONS="-Dfile.encoding=UTF-8 -XX:MaxRAMPercentage=70"` (sem o `TieredStopAtLevel=1` do Render: ele acelera o boot e corta a vazão). `SITE_URL` pode ser `http://127.0.0.1:3000`: a revalidação usa HTTP/1.1 fixo.
+- **Uma instância só:** rate limit, cache de fotos e agendadores ficam em memória; duas instâncias mandariam campanha em dobro.
+- **HTTPS:** proxy reverso (Caddy ou Nginx + Certbot) com renovação automática; o monitor abaixo também avisa certificado vencendo.
+- **Backup:** `scripts/backup-banco.sh` no cron às 03:00 com `BACKUP_REMOTO` apontando para fora da VPS (rclone para R2/Drive). Sem cópia externa, perder a VPS é perder os dados.
+- **Monitor externo:** UptimeRobot (grátis) a cada 5 min em `https://<api>/actuator/health` (com `HEALTH_DB=true`, banco fora = alerta) e na home do site; alerta por e-mail/WhatsApp e de vencimento do certificado.
+- **Antes de virar o DNS:** restaurar o dump do Neon, subir a API (o Flyway confere as migrações), rodar o smoke do rollback (passo 4) e homologar.
+
 ### Rollback (voltar para a versão anterior)
+
+**Quando acionar:** login do painel, pedido de orçamento do site ou recebimento do WhatsApp quebrados por mais de 10 minutos depois de um deploy, ou erro 5xx em mais de 5% das chamadas. **Quem decide:** o Marcos. **Metas:** voltar em até 2 h (RTO) e perder no máximo 24 h de dados (RPO, backup diário).
 
 1. **Antes de subir:** anote o commit que está no ar (`git log -1 main`) e faça um `pg_dump` (seção 7) se a versão traz migração nova.
 2. **Código sem migração nova:** `git revert <commit>` em uma branch, PR e merge em `main`. O deploy refaz a versão anterior. No Render e na Vercel também dá para clicar em **Rollback** no deploy anterior (mais rápido, mas o `main` continua com o código novo: faça o revert depois).

@@ -18,6 +18,9 @@ public interface MensagemWhatsappRepository extends JpaRepository<MensagemWhatsa
     /** Últimas 200 mensagens do cliente (mais recentes primeiro; o serviço inverte para ordem cronológica). */
     List<MensagemWhatsapp> findTop200ByClienteIdOrderByCriadaEmDesc(long clienteId);
 
+    /** Exportação LGPD: o histórico inteiro, do mais antigo ao mais novo. */
+    List<MensagemWhatsapp> findByClienteIdOrderByCriadaEm(long clienteId);
+
     @Modifying
     @Query("update MensagemWhatsapp m set m.lida = true where m.cliente.id = :clienteId and m.entrada = true and m.lida = false")
     void marcarLidas(@Param("clienteId") long clienteId);

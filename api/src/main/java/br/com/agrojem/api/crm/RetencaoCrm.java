@@ -40,15 +40,21 @@ public class RetencaoCrm {
                         Cliente.class)
                 .setParameter("corte", corte).getResultList();
         if (!alvos.isEmpty()) {
-            em.createQuery("update Orcamento o set o.arquivado = true, o.observacao = null where o.cliente in :alvos")
-                    .setParameter("alvos", alvos).executeUpdate();
-            em.createQuery("update Compromisso cp set cp.observacao = null where cp.cliente in :alvos")
-                    .setParameter("alvos", alvos).executeUpdate();
-            em.createQuery("delete from MensagemWhatsapp m where m.cliente in :alvos")
-                    .setParameter("alvos", alvos).executeUpdate();
-            for (Cliente c : alvos) c.anonimizar();
+            anonimizar(alvos);
             log.info("Retenção do CRM: {} cliente(s) anonimizado(s).", alvos.size());
         }
         return alvos.size();
+    }
+
+    /** Também usado no pedido do titular (LGPD): arquiva os orçamentos, apaga o chat e as observações, anonimiza o cadastro. */
+    @Transactional
+    void anonimizar(List<Cliente> alvos) {
+        em.createQuery("update Orcamento o set o.arquivado = true, o.observacao = null where o.cliente in :alvos")
+                .setParameter("alvos", alvos).executeUpdate();
+        em.createQuery("update Compromisso cp set cp.observacao = null where cp.cliente in :alvos")
+                .setParameter("alvos", alvos).executeUpdate();
+        em.createQuery("delete from MensagemWhatsapp m where m.cliente in :alvos")
+                .setParameter("alvos", alvos).executeUpdate();
+        for (Cliente c : alvos) c.anonimizar();
     }
 }

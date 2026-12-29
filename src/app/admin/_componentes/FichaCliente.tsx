@@ -64,6 +64,30 @@ export function FichaCliente({ id }: { id: string }) {
     }
   }
 
+  // LGPD: pedido do titular para receber os dados ou ser esquecido
+  async function exportar() {
+    try {
+      const dados = await api<unknown>(`/admin/crm/clientes/${id}/exportar`);
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: "application/json" }));
+      link.download = `cliente-${id}-dados-lgpd.json`;
+      link.click();
+      URL.revokeObjectURL(link.href);
+    } catch (e) {
+      avisar(mensagemDe(e), "erro");
+    }
+  }
+
+  async function anonimizar() {
+    if (!c || !(await confirmar(`Anonimizar ${c.nome}? Nome, WhatsApp, cidade e conversas são apagados para sempre (LGPD). Os números de vendas continuam. Não tem volta.`, "Anonimizar"))) return;
+    try {
+      setC(await api<Cliente>(`/admin/crm/clientes/${id}/anonimizar`, { metodo: "POST" }));
+      avisar("Cliente anonimizado.");
+    } catch (e) {
+      avisar(mensagemDe(e), "erro");
+    }
+  }
+
   if (!c) {
     if (erroCarga) {
       return (
@@ -168,6 +192,11 @@ export function FichaCliente({ id }: { id: string }) {
                 </select>
               </label>
               <button type="button" onClick={arquivar} className="btn w-full bg-palha text-tinta hover:bg-areia">{c.arquivado ? "Reativar cliente" : "Arquivar cliente"}</button>
+              <div className="space-y-2 border-t border-mata/10 pt-4">
+                <p className="text-xs font-bold text-tinta/60">LGPD (pedido do cliente)</p>
+                <button type="button" onClick={exportar} className="btn w-full bg-palha text-tinta hover:bg-areia">Exportar dados</button>
+                <button type="button" onClick={anonimizar} className="btn w-full bg-red-50 text-red-700 hover:bg-red-100">Anonimizar cliente</button>
+              </div>
             </section>
           )}
         </aside>

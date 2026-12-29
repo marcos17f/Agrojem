@@ -45,6 +45,10 @@ public final class ClienteDtos {
     }
 
     /** Ficha completa. Os orçamentos do cliente vêm na mesma resposta (montados pelo serviço do funil). */
+    /** Exportação LGPD (pedido do titular): cadastro, orçamentos, carteira, chat e agenda. */
+    public record ExportacaoDto(ClienteDto cliente, List<ConversaService.MensagemDto> mensagens,
+                                List<AgendaService.CompromissoDto> compromissos, Instant geradoEm) {}
+
     public record ClienteDto(Long id, String nome, String whatsapp, String cidade, String uf, String fazendas,
                              List<Cultura> culturas, BigDecimal areaHa, Origem origem, PessoaDto vendedor,
                              boolean aceitaPromocoes, Instant consentimentoEm, String consentimentoCanal,

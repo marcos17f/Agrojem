@@ -4,6 +4,7 @@ import br.com.agrojem.api.comum.CampoInvalidoException;
 import br.com.agrojem.api.comum.NaoEncontradoException;
 import br.com.agrojem.api.comum.RegraException;
 import br.com.agrojem.api.crm.ClienteDtos.ClienteDto;
+import br.com.agrojem.api.crm.ClienteDtos.ExportacaoDto;
 import br.com.agrojem.api.crm.ClienteDtos.ClienteForm;
 import br.com.agrojem.api.crm.ClienteDtos.ClienteResumo;
 import br.com.agrojem.api.crm.ClienteDtos.TransferenciaDto;
@@ -11,6 +12,7 @@ import br.com.agrojem.api.crm.ClienteDtos.VendedorDto;
 import br.com.agrojem.api.usuario.Usuario;
 import br.com.agrojem.api.usuario.Usuario.Perfil;
 import br.com.agrojem.api.usuario.UsuarioRepository;
+import java.time.Instant;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
@@ -33,14 +35,21 @@ public class ClienteService {
     private final CarteiraTransferenciaRepository transferencias;
     private final UsuarioRepository usuarios;
     private final OrcamentoRepository orcamentos;
+    private final MensagemWhatsappRepository mensagens;
+    private final CompromissoRepository compromissos;
+    private final RetencaoCrm retencao;
     private final Logado logado;
 
     ClienteService(ClienteRepository clientes, CarteiraTransferenciaRepository transferencias, UsuarioRepository usuarios,
-                   OrcamentoRepository orcamentos, Logado logado) {
+                   OrcamentoRepository orcamentos, MensagemWhatsappRepository mensagens, CompromissoRepository compromissos,
+                   RetencaoCrm retencao, Logado logado) {
         this.clientes = clientes;
         this.transferencias = transferencias;
         this.orcamentos = orcamentos;
         this.usuarios = usuarios;
+        this.mensagens = mensagens;
+        this.compromissos = compromissos;
+        this.retencao = retencao;
         this.logado = logado;
     }
 
@@ -107,6 +116,24 @@ public class ClienteService {
     public ClienteDto arquivar(long id, boolean arquivado) {
         if (!Logado.admin(logado.usuario())) throw new RegraException(HttpStatus.FORBIDDEN, "Só o administrador arquiva clientes.");
         buscar(id).setArquivado(arquivado);
+        clientes.flush();
+        return ficha(id);
+    }
+
+    /** LGPD (pedido do titular): tudo o que o sistema guarda sobre o cliente. Só administrador ou gerente. */
+    @Transactional(readOnly = true)
+    public ExportacaoDto exportar(long id) {
+        if (!Logado.admin(logado.usuario())) throw new RegraException(HttpStatus.FORBIDDEN, "Só o administrador exporta dados de clientes.");
+        return new ExportacaoDto(ficha(id),
+                mensagens.findByClienteIdOrderByCriadaEm(id).stream().map(ConversaService.MensagemDto::de).toList(),
+                compromissos.doCliente(id).stream().map(AgendaService.CompromissoDto::de).toList(),
+                Instant.now());
+    }
+
+    /** LGPD (pedido do titular): mesma anonimização da retenção automática. Não tem volta. Só administrador ou gerente. */
+    public ClienteDto anonimizar(long id) {
+        if (!Logado.admin(logado.usuario())) throw new RegraException(HttpStatus.FORBIDDEN, "Só o administrador anonimiza clientes.");
+        retencao.anonimizar(List.of(buscar(id)));
         clientes.flush();
         return ficha(id);
     }

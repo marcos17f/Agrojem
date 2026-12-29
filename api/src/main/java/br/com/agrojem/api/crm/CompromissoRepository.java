@@ -14,6 +14,13 @@ public interface CompromissoRepository extends JpaRepository<Compromisso, Long> 
             where c.status = :status order by c.quando""")
     List<Compromisso> porStatus(@Param("status") Compromisso.Status status);
 
+    /** Exportação LGPD: todos os compromissos do cliente, com vendedor e orçamento. */
+    @Query("""
+            select c from Compromisso c
+            join fetch c.cliente left join fetch c.vendedor left join fetch c.orcamento
+            where c.cliente.id = :clienteId order by c.quando""")
+    List<Compromisso> doCliente(@Param("clienteId") long clienteId);
+
     @Query("""
             select count(c) from Compromisso c
             where c.status = br.com.agrojem.api.crm.Compromisso$Status.AGENDADO
