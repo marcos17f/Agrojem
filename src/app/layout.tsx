@@ -17,6 +17,10 @@ import { site } from "@/lib/site";
 import { carregarSite } from "@/lib/loja";
 import { promocoesAtivas } from "@/lib/promocoes";
 
+// ISR de 1 h em todas as páginas mesmo quando a API cai no build (aí a página nasce com a reserva e não
+// registraria revalidação nenhuma: ficaria com dados velhos até o próximo deploy). Mesmo valor de buscarApi.
+export const revalidate = 3600;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
