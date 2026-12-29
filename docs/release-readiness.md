@@ -1,6 +1,6 @@
 # Prontidão para entrega — Agrojem & Multigrãos
 
-Auditoria de 28/12/2026, branch `fix/revisao-geral` (commits `e2c434e`, `f410f40` + alterações ainda não commitadas em `api/pom.xml`, `docs/OPERACAO.md`, `CHANGELOG.md`). Contexto: produção (Render + Neon + Vercel) fora do ar desde 28/12 por cota do Neon; a próxima entrega é a migração para uma VPS.
+Auditoria de 28/12/2026, atualizada no fim da Fase 4. `main` = `a6468b0` (enviado para produção a pedido do Marcos; publicação na Vercel/Render **não confirmada**). Branch `fix/revisao-geral` = `4f3f6ab` (LGPD, backup e roteiro da VPS ainda fora do `main`). Contexto: produção (Render + Neon + Vercel) fora do ar desde 28/12 por cota do Neon; a próxima entrega é a migração para uma VPS.
 
 ## 1. O projeto
 
@@ -56,15 +56,15 @@ Legenda: FEITO · PARCIAL · FALTANDO · NÃO VERIFICADO · NÃO SE APLICA
 | Segredos no código e no histórico | FEITO | Gitleaks em todo o histórico: nenhum vazamento; `.env*` fora do Git | — | — |
 | LGPD: base legal, política, consentimento | FEITO | `src/app/privacidade/page.tsx`; banner de cookies; opt-in de promoções no formulário; opt-out "SAIR" | — | — |
 | LGPD: retenção | FEITO | `RetencaoCrm` (anonimiza após `retencaoMeses`), `RetencaoCliques` (400 dias) | — | — |
-| LGPD: exportação e exclusão a pedido do titular | FALTANDO | Nenhuma ação de exportar ou anonimizar um cliente sob demanda | Médio | P1: botão "anonimizar cliente" + exportação JSON na ficha |
+| LGPD: exportação e exclusão a pedido do titular | FEITO | `GET /clientes/{id}/exportar` e `POST /clientes/{id}/anonimizar` (ADMIN/GERENTE), botões na ficha; `ClienteIT.lgpdExportaEAnonimizaAPedidoDoTitularSoGestor` (falhou antes da implementação) | — | — |
 | Logs sem dados sensíveis | FEITO | IP só como HMAC (`Limitador`); senha nunca logada | — | — |
 
 ### D) Performance
 | Item | Status | Evidência | Risco | O que fazer |
 |---|---|---|---|---|
 | Carga e estresse | FEITO | k6, API em container com limites do plano Starter (512 MB). Painel realista (pausa de 2-5 s): 0,5 CPU + 5 conexões → p95 de 1 a 6 s já com 20 usuários. 2 CPUs + 5 conexões → p95 abaixo de 0,3 s com 20 usuários, trava em ~14 req/s. 2 CPUs + 20 conexões → 0 erros com 200 usuários, 33 req/s | Alto se a VPS tiver pouca CPU | VPS com 2+ vCPU; pool de conexões por variável |
-| Pool de conexões | FALTANDO | `maximum-pool-size: 5` fixo em `application.yml` (dimensionado para o Neon grátis); fila de até 142 requisições no teste | Alto | P1: `${DB_POOL_MAX:5}` e 10-20 na VPS |
-| JVM | PARCIAL | `-XX:TieredStopAtLevel=1` no `render.yaml` (bom para boot, ruim para vazão) | Médio | Tirar na VPS |
+| Pool de conexões | FEITO | `maximum-pool-size: ${DB_POOL_MAX:5}` (`a6468b0`); VPS: 15 em `docs/OPERACAO.md` | — | Definir `DB_POOL_MAX=15` na VPS |
+| JVM | FEITO | `JAVA_TOOL_OPTIONS` da VPS sem `TieredStopAtLevel=1` documentado em `docs/OPERACAO.md` (seção VPS) | — | Aplicar na VPS |
 | Índices e N+1 | FEITO | `V15__indices_crm.sql`; `@BatchSize` e `join fetch` no funil | — | — |
 | Timeouts em chamadas externas | FEITO | Evolution 5 s conexão / 20 s leitura; revalidação 5/10 s; proxy 55 s | — | — |
 | Mais de uma instância | PARCIAL | Rate limit e cache de fotos em memória; agendadores (`@Scheduled`) rodariam em cada instância (campanha enviaria em dobro) | Baixo (1 instância) | Documentado; manter 1 instância |
@@ -77,7 +77,7 @@ Legenda: FEITO · PARCIAL · FALTANDO · NÃO VERIFICADO · NÃO SE APLICA
 | Migração em banco vazio | FEITO | Testcontainers e e2e sobem do zero | — | — |
 | Migração em cópia com dados | PARCIAL | Banco local com 222 produtos sobe com a versão atual; cópia do Neon indisponível até 01/01 | Médio | Restaurar o dump do Neon na VPS e subir a API antes de virar o DNS |
 | Expand and contract | FEITO | Esta entrega não tem migração | — | — |
-| Backup automático e cópia fora do servidor | FALTANDO | Nenhum agendamento na VPS (ainda não existe) | **Alto** | P0: cron de `pg_dump` + cópia para fora da VPS |
+| Backup automático e cópia fora do servidor | PARCIAL | `scripts/backup-banco.sh` (dump + conferência + retenção + rclone), testado contra o banco local: sucesso, limpeza de antigos e falha sem deixar arquivo parcial | **Alto** até instalar | P0: instalar no cron da VPS com `BACKUP_REMOTO` definido |
 | Restauração testada | FEITO | `pg_dump -Fc` → `pg_restore` em banco vazio: 23 tabelas com a mesma contagem, MD5 dos produtos igual | — | Repetir com o dump do Neon |
 | Dados no rollback | FEITO | `docs/OPERACAO.md` §5 (Flyway não desfaz; restaurar dump se precisar) | — | — |
 
@@ -95,15 +95,15 @@ Legenda: FEITO · PARCIAL · FALTANDO · NÃO VERIFICADO · NÃO SE APLICA
 | Item | Status | Evidência | Risco | O que fazer |
 |---|---|---|---|---|
 | Plano de rollback | PARCIAL | Escrito em `docs/OPERACAO.md` §5; não testado em homologação | Médio | Ensaiar uma vez na VPS |
-| Critério de acionamento e quem decide | FALTANDO | — | Médio | Sugestão: login ou pedido do site quebrados por mais de 10 min → rollback; decide o Marcos |
+| Critério de acionamento e quem decide | FEITO | `docs/OPERACAO.md` §5: 10 min de login/pedido/WhatsApp quebrado ou 5xx > 5%; decide o Marcos | — | Confirmar |
 | Estratégia (rolling/blue-green) | NÃO SE APLICA | 1 instância; proporcional | — | — |
 | Recuperação após falha | PARCIAL | Banco fora: a API responde 503; o site público continua no cache. Evolution fora: só o envio falha (timeout). Reinício: campanha retoma sozinha | — | — |
-| RTO / RPO | FALTANDO | — | Médio | Sugestão: RTO 2 h, RPO 24 h (backup diário) |
+| RTO / RPO | FEITO | RTO 2 h, RPO 24 h em `docs/OPERACAO.md` §5 | — | Confirmar |
 
 ### H) Monitoramento e operação
 | Item | Status | Evidência | Risco | O que fazer |
 |---|---|---|---|---|
-| Health check | PARCIAL | `/actuator/health` sem banco (`b57ee83`, por causa do Neon) | Alto na VPS | Reativar `management.health.db.enabled` na VPS |
+| Health check | PARCIAL | `management.health.db.enabled: ${HEALTH_DB:false}` (`a6468b0`); padrão desligado para não estourar o Neon | Alto na VPS | `HEALTH_DB=true` na VPS |
 | Monitor externo e alertas | FALTANDO | — | **Alto** | P0 na VPS: UptimeRobot (grátis) em `/actuator/health` e no site |
 | Logs e métricas | PARCIAL | Logs de aplicação; métricas de negócio no painel; sem rastreio de erros | Médio | P2 |
 | Alerta de custo | NÃO SE APLICA | VPS com preço fixo; sem IA | — | — |
@@ -160,7 +160,19 @@ Legenda: FEITO · PARCIAL · FALTANDO · NÃO VERIFICADO · NÃO SE APLICA
 - Login do `gh` (`! gh auth login`) para validar a proteção de branch e a CI.
 - Liberar a leitura de arquivos no Codex, se quiser a revisão dele como segundo revisor.
 
-## 5. Parecer
+## 5. Fase 4 — o que foi feito
+
+| Commit | O quê | Testes |
+|---|---|---|
+| `5559a52` | Dependências corrigidas (Trivy 13C/16A → 5C/2A), rollback, CHANGELOG, este relatório | Suíte completa verde |
+| `a6468b0` | `DB_POOL_MAX` e `HEALTH_DB` por variável, padrões de hoje mantidos | `AuthIT` 7/7 |
+| `4f3f6ab` | LGPD exportar/anonimizar (API + painel), `scripts/backup-banco.sh`, seção VPS, critério de rollback, RTO/RPO | 65 unitários + 58 integração, 17 front, tsc/lint limpos |
+
+`main` foi enviado para produção (`a6468b0`) a pedido do Marcos. Até 22:21, o site ainda servia a versão anterior (`/api/saude` = 503) e a API do Render não respondia: a publicação **não foi confirmada**.
+
+**Pendente:** instalar backup e monitor na VPS, homologação, levar `4f3f6ab` ao `main` e conferir a publicação nos painéis da Vercel e do Render. P2 ficou de fora, como combinado.
+
+## 6. Parecer
 
 **NO-GO para a migração à VPS hoje.** O código está saudável:
 - 122 testes Java, 17 do front e 4 e2e passando;
@@ -168,3 +180,5 @@ Legenda: FEITO · PARCIAL · FALTANDO · NÃO VERIFICADO · NÃO SE APLICA
 - autorização testada, restauração de backup testada.
 
 O que falta é operação: não há backup automático fora do servidor, monitor nem alerta, a homologação não foi feita e a branch com as correções não está no `main`. Com os 4 P0 resolvidos, o parecer passa a **GO**.
+
+**Atualização no fim da Fase 4:** continua **NO-GO para a VPS**, agora só por itens que dependem da VPS e de você: instalar backup com cópia externa e monitor, homologar e levar `4f3f6ab` ao `main`. Tudo o que dependia de código foi feito e testado.
